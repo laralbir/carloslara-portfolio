@@ -64,10 +64,11 @@ export const AiCalloutBanner: React.FC = () => {
           <div className="flex items-start gap-4 sm:gap-5 flex-1">
             {/* Glowing Bot Icon */}
             <div className="relative shrink-0 mt-1">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary via-cyan-500 to-emerald-400 p-[1px] shadow-lg shadow-primary/20">
-                <div className="w-full h-full rounded-[11px] bg-background/90 flex items-center justify-center text-primary">
-                  <Bot className="w-6 h-6 animate-pulse" />
-                </div>
+              <div
+                data-testid="ai-bot-icon"
+                className="w-12 h-12 rounded-xl bg-card/95 dark:bg-background/95 border border-primary/50 ring-1 ring-cyan-400/20 shadow-lg shadow-primary/20 flex items-center justify-center text-primary"
+              >
+                <Bot className="w-6 h-6 animate-pulse" />
               </div>
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

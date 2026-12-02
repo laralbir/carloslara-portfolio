@@ -54,6 +54,17 @@ export const ProjectsSection: React.FC = () => {
 
   const projects: ProjectItem[] = [
     {
+      id: "personal5",
+      titleKey: "projects.personal5.title",
+      tagKey: "projects.personal5.tag",
+      problemKey: "projects.personal5.problem",
+      solutionKey: "projects.personal5.solution",
+      impactKey: "projects.personal5.impact",
+      githubUrl: "https://github.com/laralbir/japan-travel-tools",
+      tags: ["Android Kotlin", "Jetpack Compose", "Offline-First", "Gemini AI & ML Kit OCR", "SDD & TDD"],
+      featured: true,
+    },
+    {
       id: "personal6",
       titleKey: "projects.personal6.title",
       tagKey: "projects.personal6.tag",
@@ -73,17 +84,6 @@ export const ProjectsSection: React.FC = () => {
       impactKey: "projects.personal7.impact",
       githubUrl: "https://github.com/laralbir/img2asciiIM",
       tags: ["Android Kotlin", "Jetpack Compose", "Offline-First", "Braille & ASCII", "SDD & TDD"],
-      featured: true,
-    },
-    {
-      id: "personal5",
-      titleKey: "projects.personal5.title",
-      tagKey: "projects.personal5.tag",
-      problemKey: "projects.personal5.problem",
-      solutionKey: "projects.personal5.solution",
-      impactKey: "projects.personal5.impact",
-      githubUrl: "https://github.com/laralbir/japan-travel-tools",
-      tags: ["Android Kotlin", "Jetpack Compose", "Offline-First", "Gemini AI & ML Kit OCR", "SDD & TDD"],
       featured: true,
     },
     {
@@ -430,10 +430,10 @@ export const ProjectsSection: React.FC = () => {
                   className="min-w-[28px] min-h-[28px] inline-flex items-center justify-center rounded-full cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span
-                    className={`block h-2 rounded-full transition-all duration-300 ${
+                    className={`block h-2.5 rounded-full transition-all duration-300 ${
                       isActive
                         ? "w-7 bg-primary ring-2 ring-primary/30"
-                        : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70"
+                        : "w-2.5 bg-slate-400 hover:bg-slate-600 dark:bg-slate-600 dark:hover:bg-slate-400 border border-slate-500/40 dark:border-slate-400/30"
                     }`}
                   />
                 </button>

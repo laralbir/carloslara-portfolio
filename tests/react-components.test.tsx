@@ -178,12 +178,19 @@ describe("React Portfolio Components", () => {
 
     const slides = container.querySelectorAll("[aria-roledescription='slide']");
     expect(slides.length).toBe(6);
+    expect(slides[0].textContent).toContain("Japan Travel Tools");
 
     const markersNav = container.querySelector("[data-testid='projects-carousel-markers']") as HTMLElement | null;
     expect(markersNav).not.toBeNull();
     const markers = Array.from(markersNav?.querySelectorAll("button") || []);
     expect(markers.length).toBe(6);
     expect(markers[0].getAttribute("aria-current")).toBe("true");
+
+    const inactiveDotSpan = markers[1].querySelector("span");
+    expect(inactiveDotSpan).not.toBeNull();
+    expect(inactiveDotSpan?.className).toContain("bg-slate-400");
+    expect(inactiveDotSpan?.className).toContain("dark:bg-slate-600");
+    expect(inactiveDotSpan?.className).not.toContain("bg-muted-foreground");
 
     const statusRegion = carouselRegion?.querySelector("[role='status'][aria-live='polite']") as HTMLElement | null;
     expect(statusRegion).not.toBeNull();
@@ -305,6 +312,12 @@ describe("React Portfolio Components", () => {
       );
     });
 
+    // Bot icon container is a crisp single bordered rounded-xl box without mismatched rounded-[11px] inner div
+    const botIconBox = container.querySelector("[data-testid='ai-bot-icon']") as HTMLElement | null;
+    expect(botIconBox).not.toBeNull();
+    expect(botIconBox?.className).toContain("rounded-xl");
+    expect(container.querySelector(".rounded-\\[11px\\]")).toBeNull();
+
     // Contains 100% agentic disclosure, Harness Engineering, and zero hallucinations badge
     expect(container.textContent).toContain("100% IA Agéntica & SDD");
     expect(container.textContent).toContain("Harness Engineering");
@@ -344,7 +357,7 @@ describe("React Portfolio Components", () => {
     expect(document.querySelector("#sdd-modal-title")).toBeNull();
   });
 
-  it("SddSection renders compact SDD & Harness Engineering pipeline and GitHub specs link", async () => {
+  it("SddSection renders compact Split Engineering Blueprint without repetitive bottom banner", async () => {
     const { MotionConfig } = await import("framer-motion");
     const { SddSection } = await import("../src/components/SddSection");
     const root = createRoot(container);
@@ -367,9 +380,26 @@ describe("React Portfolio Components", () => {
     expect(container.textContent).toContain("FASE 02");
     expect(container.textContent).toContain("FASE 03");
     expect(container.textContent).toContain("FASE 04");
+    expect(container.textContent).not.toContain("Specs, guardarraíles y contexto viven versionados");
 
-    const specsLink = container.querySelector("a[href*='github.com/laralbir/carloslara-portfolio']") as HTMLAnchorElement | null;
-    expect(specsLink).not.toBeNull();
+    const rail = container.querySelector("[data-testid='sdd-pipeline-rail']") as HTMLElement | null;
+    expect(rail).not.toBeNull();
+    const stepBtns = Array.from(rail?.querySelectorAll("button[type='button']") || []);
+    expect(stepBtns.length).toBe(4);
+    expect(stepBtns[0].getAttribute("aria-pressed")).toBe("true");
+
+    const inspector = container.querySelector("[data-testid='sdd-harness-inspector']") as HTMLElement | null;
+    expect(inspector).not.toBeNull();
+    expect(inspector?.className).toContain("dark");
+    expect(inspector?.textContent).toContain("specs/01-analisis/SPEC-01.md");
+
+    await act(async () => {
+      stepBtns[3].click();
+    });
+
+    expect(stepBtns[3].getAttribute("aria-pressed")).toBe("true");
+    expect(inspector?.textContent).toContain("tests/*.test.ts & src/");
+    expect(inspector?.textContent).toContain("harness.verify");
   });
 
   it("ExperienceTimeline renders real <strong> DOM elements and never exposes literal <strong> tags as text", async () => {
