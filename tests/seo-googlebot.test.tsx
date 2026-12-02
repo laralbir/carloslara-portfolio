@@ -65,6 +65,7 @@ describe("Googlebot Indexing, Sitemap & Technical SEO", () => {
 
     expect(html).toContain('<link rel="canonical" href="https://carloslara.dev/">');
     expect(html).toContain('<meta name="robots" content="index, follow, max-image-preview:large">');
+    expect(html).toContain('<meta name="google-site-verification" content="qJtj8Mlvr7_Lxyp9kapJML9qwNkwq5_NsWShNjVwuJ4" />');
     expect(html).toContain('property="og:image:alt"');
     expect(html).toContain('property="og:locale"');
 
