@@ -60,7 +60,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onWelcomeComplete 
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 overflow-hidden bg-background flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-[110] overflow-hidden bg-background flex items-center justify-center p-4">
         {/* Skip button in top right */}
         <button
           onClick={handleSkip}

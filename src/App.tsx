@@ -19,18 +19,32 @@ import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
 import { printConsoleEasterEgg } from "./scripts/visual/nerd-tech";
 
+const BOT_UA_REGEX =
+  /googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|facebot|linkedinbot|twitterbot|applebot|lighthouse|chrome-lighthouse|headlesschrome|gptbot|claudebot|perplexitybot/i;
+
+function shouldSkipIntro(): boolean {
+  if (typeof window === "undefined") return true;
+  if (window.location.hash || window.location.search.includes("skipIntro")) return true;
+  if (typeof navigator !== "undefined") {
+    if (BOT_UA_REGEX.test(navigator.userAgent || "") || Boolean((navigator as any).webdriver)) {
+      return true;
+    }
+  }
+  if (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export const AppContent: React.FC = () => {
   useEffect(() => {
     printConsoleEasterEgg();
   }, []);
 
-  const [welcomeComplete, setWelcomeComplete] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      // If URL has a hash or query param (e.g. #projects or ?skipIntro=true), skip intro
-      return Boolean(window.location.hash || window.location.search.includes("skipIntro"));
-    }
-    return false;
-  });
+  const [welcomeComplete, setWelcomeComplete] = useState<boolean>(() => shouldSkipIntro());
 
   return (
     <div className="min-h-screen bg-background text-foreground relative selection:bg-primary/30 selection:text-primary overflow-x-clip w-full max-w-full">
@@ -40,34 +54,33 @@ export const AppContent: React.FC = () => {
       {/* Global Toast System */}
       <Toaster />
 
-      {!welcomeComplete ? (
+      {/* Dismissible intro splash rendered as overlay so <main> is immediately mounted for crawlers & LCP */}
+      {!welcomeComplete && (
         <WelcomeScreen onWelcomeComplete={() => setWelcomeComplete(true)} />
-      ) : (
-        <>
-          {/* Top Telemetry Diagnostic Ticker */}
-          <TelemetryTicker />
-
-          {/* Sticky Navigation Bar */}
-          <Navbar />
-
-          {/* Main Sections */}
-          <main id="main-content">
-            <HeroSection />
-            <AiCalloutBanner />
-            <AboutSection />
-            <SddSection />
-            <ProjectsSection />
-            <SkillsSection />
-            <ExperienceTimeline />
-            <EducationSection />
-            <OffTopicSection />
-            <ContactSection />
-          </main>
-
-          {/* Footer */}
-          <Footer />
-        </>
       )}
+
+      {/* Top Telemetry Diagnostic Ticker */}
+      <TelemetryTicker />
+
+      {/* Sticky Navigation Bar */}
+      <Navbar />
+
+      {/* Main Sections */}
+      <main id="main-content">
+        <HeroSection />
+        <AiCalloutBanner />
+        <AboutSection />
+        <SddSection />
+        <ProjectsSection />
+        <SkillsSection />
+        <ExperienceTimeline />
+        <EducationSection />
+        <OffTopicSection />
+        <ContactSection />
+      </main>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
