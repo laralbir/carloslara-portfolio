@@ -84,6 +84,11 @@ export const AiCalloutBanner: React.FC = () => {
                   <span>{t("aiCallout.tag") || "100% IA Agéntica & SDD"}</span>
                 </div>
 
+                {/* Harness Engineering Badge */}
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300 font-mono text-[11px] font-semibold">
+                  {t("aiCallout.badgeHarness") || "Harness Engineering"}
+                </span>
+
                 {/* 0 Hallucinations Badge */}
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-semibold">
                   <ShieldCheck className="w-3 h-3" />
@@ -105,7 +110,7 @@ export const AiCalloutBanner: React.FC = () => {
               {/* Message */}
               <p className="text-sm sm:text-[15px] text-foreground/90 font-sans leading-relaxed max-w-3xl">
                 {t("aiCallout.message") ||
-                  "Esta web no la piqué a mano línea a línea: la modelé, especifiqué y programé con agentes autónomos (Claude Code + Antigravity) siguiendo Spec-Driven Development estricto. Cero alucinaciones, 100% código verificado."}
+                  "Esta web no la piqué a mano línea a línea: la diseñé y programé con agentes autónomos (Claude Code + Antigravity) aplicando Spec-Driven Development y Harness Engineering (guardarraíles, tests TDD y bucles de verificación automáticos)."}
               </p>
             </div>
           </div>
@@ -168,7 +173,7 @@ export const AiCalloutBanner: React.FC = () => {
                     id="sdd-modal-title"
                     className="text-lg sm:text-xl font-bold text-foreground"
                   >
-                    {t("aiCallout.modalTitle") || "Cómo se parió esta web con IA & SDD"}
+                    {t("aiCallout.modalTitle") || "Cómo se parió esta web con IA, SDD & Harness Engineering"}
                   </h3>
                 </div>
                 <button
@@ -183,7 +188,7 @@ export const AiCalloutBanner: React.FC = () => {
               {/* Description */}
               <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
                 {t("aiCallout.modalDesc") ||
-                  "En Spec-Driven Development (SDD), el código no es donde empieza el trabajo: es el resultado final de pensar y especificar muy bien el problema. Nada de 'pruébate esto a ver si compila'; aquí cada commit responde a una tarea atómica con criterios de aceptación claros."}
+                  "Con Spec-Driven Development (SDD) y Harness Engineering, el código no es el punto de partida: es el resultado verificado de especificaciones claras, guardarraíles automáticos y feedback continuo."}
               </p>
 
               {/* 4 Steps Breakdown */}

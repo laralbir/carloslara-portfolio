@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
             </div>
             <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
               {t("footer.desc") ||
-                "Agentic Engineer & Senior Backend Architect. Diseñando sistemas distribuidos resilientes, sincronización en tiempo real y flujos agénticos guiados por Spec-Driven Development (SDD)."}
+                "Agentic Engineer & Senior Backend Architect. Sistemas distribuidos resilientes, sincronización en tiempo real y flujos agénticos guiados por SDD y Harness Engineering."}
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a

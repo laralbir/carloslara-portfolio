@@ -1,17 +1,13 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Code,
   ExternalLink,
-  Server,
-  Bot,
-  Layers,
   Sparkles,
   ArrowRight,
   ArrowUpRight,
-  ShieldAlert,
-  Lightbulb,
+  ChevronLeft,
+  ChevronRight,
   CheckCircle,
   X,
 } from "lucide-react";
@@ -20,22 +16,24 @@ import { useLanguage } from "@/context/LanguageContext";
 
 interface ProjectItem {
   id: string;
-  category: "enterprise" | "personal";
   titleKey: string;
   tagKey: string;
   problemKey: string;
   solutionKey: string;
   impactKey: string;
   githubUrl?: string;
-  demoUrl?: string;
   tags: string[];
   featured?: boolean;
 }
 
 export const ProjectsSection: React.FC = () => {
   const { t } = useLanguage();
-  const [filter, setFilter] = useState<"all" | "enterprise" | "personal">("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [statusAnnouncement, setStatusAnnouncement] = useState("");
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const pendingTargetRef = useRef<number | null>(null);
+  const lastAnnouncedRef = useRef<number>(0);
 
   // Close modal on Escape key and lock body scroll
   useEffect(() => {
@@ -55,10 +53,30 @@ export const ProjectsSection: React.FC = () => {
   }, [selectedProject]);
 
   const projects: ProjectItem[] = [
-    // Personal / AI First (highlights latest work)
+    {
+      id: "personal6",
+      titleKey: "projects.personal6.title",
+      tagKey: "projects.personal6.tag",
+      problemKey: "projects.personal6.problem",
+      solutionKey: "projects.personal6.solution",
+      impactKey: "projects.personal6.impact",
+      githubUrl: "https://github.com/laralbir/ext2drive",
+      tags: ["Android Kotlin", "Jetpack Compose", "Google Drive API", "USB OTG / SD", "SDD & TDD"],
+      featured: true,
+    },
+    {
+      id: "personal7",
+      titleKey: "projects.personal7.title",
+      tagKey: "projects.personal7.tag",
+      problemKey: "projects.personal7.problem",
+      solutionKey: "projects.personal7.solution",
+      impactKey: "projects.personal7.impact",
+      githubUrl: "https://github.com/laralbir/img2asciiIM",
+      tags: ["Android Kotlin", "Jetpack Compose", "Offline-First", "Braille & ASCII", "SDD & TDD"],
+      featured: true,
+    },
     {
       id: "personal5",
-      category: "personal",
       titleKey: "projects.personal5.title",
       tagKey: "projects.personal5.tag",
       problemKey: "projects.personal5.problem",
@@ -70,7 +88,6 @@ export const ProjectsSection: React.FC = () => {
     },
     {
       id: "personal4",
-      category: "personal",
       titleKey: "projects.personal4.title",
       tagKey: "projects.personal4.tag",
       problemKey: "projects.personal4.problem",
@@ -81,30 +98,7 @@ export const ProjectsSection: React.FC = () => {
       featured: true,
     },
     {
-      id: "case1",
-      category: "enterprise",
-      titleKey: "projects.case1.title",
-      tagKey: "projects.case1.tag",
-      problemKey: "projects.case1.problem",
-      solutionKey: "projects.case1.solution",
-      impactKey: "projects.case1.impact",
-      tags: ["Model Context Protocol (MCP)", "Next.js", "Hexagonal", "MongoDB", "SQL Server"],
-      featured: true,
-    },
-    {
-      id: "case3",
-      category: "enterprise",
-      titleKey: "projects.case3.title",
-      tagKey: "projects.case3.tag",
-      problemKey: "projects.case3.problem",
-      solutionKey: "projects.case3.solution",
-      impactKey: "projects.case3.impact",
-      tags: ["AWS SQS", "AWS SNS", "TypeScript", "Event-Driven EDA", "PCI-DSS"],
-      featured: true,
-    },
-    {
       id: "personal2",
-      category: "personal",
       titleKey: "projects.personal2.title",
       tagKey: "projects.personal2.tag",
       problemKey: "projects.personal2.problem",
@@ -115,7 +109,6 @@ export const ProjectsSection: React.FC = () => {
     },
     {
       id: "personal3",
-      category: "personal",
       titleKey: "projects.personal3.title",
       tagKey: "projects.personal3.tag",
       problemKey: "projects.personal3.problem",
@@ -126,17 +119,125 @@ export const ProjectsSection: React.FC = () => {
     },
   ];
 
-  const filtered =
-    filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  const getNearestSlideIndex = useCallback((track: HTMLDivElement): number => {
+    const slides = Array.from(track.children) as HTMLElement[];
+    if (!slides.length) return 0;
+
+    const currentScroll = track.scrollLeft;
+    let nearestIdx = 0;
+    let minDistance = Infinity;
+
+    slides.forEach((slide, idx) => {
+      const slideStart = slide.offsetLeft - track.offsetLeft;
+      const dist = Math.abs(currentScroll - slideStart);
+      if (dist < minDistance) {
+        minDistance = dist;
+        nearestIdx = idx;
+      }
+    });
+
+    return nearestIdx;
+  }, []);
+
+  const formatSlideLabel = useCallback(
+    (index: number) => {
+      const template = t("projects.carouselSlideLabel");
+      const base = template && template !== "projects.carouselSlideLabel" ? template : "{current} de {total}";
+      return base
+        .replace("{current}", String(index + 1))
+        .replace("{total}", String(projects.length));
+    },
+    [t, projects.length]
+  );
+
+  const scrollToSlide = useCallback(
+    (targetIdx: number) => {
+      const bounded = ((targetIdx % projects.length) + projects.length) % projects.length;
+      pendingTargetRef.current = bounded;
+      setActiveIndex(bounded);
+      lastAnnouncedRef.current = bounded;
+      setStatusAnnouncement(`${formatSlideLabel(bounded)}: ${t(projects[bounded].titleKey)}`);
+
+      const track = trackRef.current;
+      if (!track) return;
+
+      const slideEl = track.children[bounded] as HTMLElement | undefined;
+      const targetLeft = slideEl ? Math.max(0, slideEl.offsetLeft - track.offsetLeft) : 0;
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (typeof track.scrollTo === "function") {
+        track.scrollTo({
+          left: targetLeft,
+          behavior: prefersReduced ? "auto" : "smooth",
+        });
+      }
+    },
+    [projects, formatSlideLabel, t]
+  );
+
+  // Sync active marker on native scroll (throttled with rAF) and announce only on settle
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let rafId: number | null = null;
+    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+    const supportsScrollEnd = typeof window !== "undefined" && "onscrollend" in window;
+
+    const handleSettle = () => {
+      if (pendingTargetRef.current !== null) {
+        pendingTargetRef.current = null;
+        return;
+      }
+      const settled = getNearestSlideIndex(track);
+      setActiveIndex((prev) => (prev !== settled ? settled : prev));
+      if (settled !== lastAnnouncedRef.current) {
+        lastAnnouncedRef.current = settled;
+        setStatusAnnouncement(`${formatSlideLabel(settled)}: ${t(projects[settled].titleKey)}`);
+      }
+    };
+
+    const handleScroll = () => {
+      if (pendingTargetRef.current === null && rafId === null) {
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          const nearest = getNearestSlideIndex(track);
+          setActiveIndex((prev) => (prev !== nearest ? nearest : prev));
+        });
+      }
+
+      if (!supportsScrollEnd) {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(handleSettle, 120);
+      }
+    };
+
+    track.addEventListener("scroll", handleScroll, { passive: true });
+    if (supportsScrollEnd) {
+      track.addEventListener("scrollend", handleSettle);
+    }
+
+    return () => {
+      track.removeEventListener("scroll", handleScroll);
+      if (supportsScrollEnd) {
+        track.removeEventListener("scrollend", handleSettle);
+      }
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (debounceTimer) clearTimeout(debounceTimer);
+    };
+  }, [getNearestSlideIndex, formatSlideLabel, projects, t]);
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="projects" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>{t("projects.tag") || "CASOS DE ESTUDIO & PROYECTOS"}</span>
+            <span>{t("projects.tag") || "PROYECTOS PROPIOS & OPEN SOURCE"}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             {t("projects.titlePrefix") || "Cosas Interesantes "}
@@ -146,152 +247,199 @@ export const ProjectsSection: React.FC = () => {
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
             {t("projects.subtitle") ||
-              "Problemas complejos resueltos con arquitectura limpia, sistemas desacoplados e innovación agéntica."}
+              "Proyectos propios de Android, IA agéntica, hardware y sistemas embebidos en código abierto."}
           </p>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 max-w-full px-1">
-          <button
-            onClick={() => setFilter("all")}
-            className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-              filter === "all"
-                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                : "bg-card/60 border border-border/60 text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {t("projects.filterAll") || "Todos"} ({projects.length})
-          </button>
-          <button
-            onClick={() => setFilter("enterprise")}
-            className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
-              filter === "enterprise"
-                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                : "bg-card/60 border border-border/60 text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Server className="w-4 h-4 shrink-0" />
-            <span>{t("projects.filterEnterprise") || "Backend de Empresa & EDA"}</span>
-          </button>
-          <button
-            onClick={() => setFilter("personal")}
-            className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
-              filter === "personal"
-                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                : "bg-card/60 border border-border/60 text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Bot className="w-4 h-4 shrink-0" />
-            <span>{t("projects.filterPersonal") || "Proyectos IA & Hardware"}</span>
-          </button>
-        </div>
+        {/* Accessible Horizontal Looping Carousel */}
+        <div
+          data-testid="projects-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={t("projects.carouselAria") || "Carrusel de proyectos propios"}
+          className="relative"
+        >
+          {/* Previous / Next Controls placed before the track in DOM order */}
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <span className="text-xs font-mono text-muted-foreground px-3 py-1 rounded-full bg-card/70 border border-border/60">
+              {activeIndex + 1} / {projects.length}
+            </span>
 
-        {/* Projects Cards Grid: Compact 3-Column on Large Screens */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence>
-            {filtered.map((proj) => (
-              <motion.article
-                key={proj.id}
-                layout
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
-                onClick={() => setSelectedProject(proj)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedProject(proj);
-                  }
-                }}
-                aria-label={`Ver ficha detallada de ${t(proj.titleKey)}`}
-                className="p-6 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md hover:border-primary/60 transition-all card-hover flex flex-col justify-between text-left group relative overflow-hidden cursor-pointer select-none shadow-md hover:shadow-xl"
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                data-direction="previous"
+                onClick={() => scrollToSlide(activeIndex - 1)}
+                aria-label={t("projects.carouselPrev") || "Proyecto anterior"}
+                className="w-10 h-10 rounded-full bg-card/90 border border-border/80 hover:border-primary/60 text-foreground hover:text-primary flex items-center justify-center shadow-sm transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <div>
-                  {/* Category Pill & Expand Hint */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium">
-                      {t(proj.tagKey)}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      {proj.featured && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 dark:text-amber-400 font-semibold">
-                          {t("projects.featured") || "★ Destacado"}
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                data-direction="next"
+                onClick={() => scrollToSlide(activeIndex + 1)}
+                aria-label={t("projects.carouselNext") || "Siguiente proyecto"}
+                className="w-10 h-10 rounded-full bg-card/90 border border-border/80 hover:border-primary/60 text-foreground hover:text-primary flex items-center justify-center shadow-sm transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Native Scroll-Snap Carousel Track */}
+          <div
+            ref={trackRef}
+            data-testid="projects-carousel-track"
+            className="projects-carousel-track py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-2xl"
+            tabIndex={0}
+            role="group"
+            aria-label={t("projects.carouselTrackAria") || "Lista de proyectos propios"}
+          >
+            {projects.map((proj, idx) => (
+              <div
+                key={proj.id}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={formatSlideLabel(idx)}
+                className="projects-carousel-slide"
+              >
+                <article
+                  onClick={() => setSelectedProject(proj)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedProject(proj);
+                    }
+                  }}
+                  aria-label={`Ver ficha detallada de ${t(proj.titleKey)}`}
+                  className="h-full p-6 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md hover:border-primary/60 transition-all card-hover flex flex-col justify-between text-left group relative overflow-hidden cursor-pointer select-none shadow-md hover:shadow-xl"
+                >
+                  <div>
+                    {/* Category Pill & Expand Hint */}
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium">
+                        {t(proj.tagKey)}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {proj.featured && (
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 dark:text-amber-400 font-semibold">
+                            {t("projects.featured") || "★ Destacado"}
+                          </span>
+                        )}
+                        <span className="p-1 rounded-full text-muted-foreground group-hover:text-primary transition-colors">
+                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors mb-3 line-clamp-2">
+                      {t(proj.titleKey)}
+                    </h3>
+
+                    {/* Concise Summary (Problem & Scope) */}
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4">
+                      {t(proj.problemKey)}
+                    </p>
+
+                    {/* Audited Impact Callout */}
+                    <div className="project-impact-box p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 dark:bg-emerald-950/40 dark:border-emerald-500/30 mb-4">
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold mb-1 flex items-center gap-1">
+                        <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{t("projects.auditedImpact") || "Impacto Auditado:"}</span>
+                      </div>
+                      <p className="text-xs text-emerald-900 dark:text-emerald-200 font-medium line-clamp-2">
+                        {t(proj.impactKey)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Footer with Tags and Buttons */}
+                  <div>
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/40 mb-4">
+                      {proj.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-background/80 border border-border/50 text-muted-foreground"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {proj.tags.length > 3 && (
+                        <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono text-muted-foreground bg-muted/40">
+                          +{proj.tags.length - 3}
                         </span>
                       )}
-                      <span className="p-1 rounded-full text-muted-foreground group-hover:text-primary transition-colors">
-                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-primary group-hover:text-cyan-400 flex items-center gap-1 transition-colors">
+                        <span>{t("projects.viewDetails") || "Ver ficha detallada"}</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                       </span>
+
+                      {proj.githubUrl && (
+                        <a
+                          href={proj.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="p-1.5 rounded-lg bg-card border border-border/60 hover:border-primary/50 text-muted-foreground hover:text-foreground transition-all flex items-center gap-1 text-[11px] font-mono"
+                          aria-label={`Ver código de ${t(proj.titleKey)} en GitHub`}
+                          title="Ver repositorio en GitHub"
+                        >
+                          <GithubIcon className="w-3.5 h-3.5" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
                     </div>
                   </div>
-
-                  {/* Title */}
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors mb-3 line-clamp-2">
-                    {t(proj.titleKey)}
-                  </h3>
-
-                  {/* Concise Summary (Problem & Scope) */}
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4">
-                    {t(proj.problemKey)}
-                  </p>
-
-                  {/* Audited Impact Callout */}
-                  <div className="project-impact-box p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 dark:bg-emerald-950/40 dark:border-emerald-500/30 mb-4">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold mb-1 flex items-center gap-1">
-                      <CheckCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{t("projects.auditedImpact") || "Impacto Auditado:"}</span>
-                    </div>
-                    <p className="text-xs text-emerald-900 dark:text-emerald-200 font-medium line-clamp-2">
-                      {t(proj.impactKey)}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Footer with Tags and Buttons */}
-                <div>
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/40 mb-4">
-                    {proj.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-background/80 border border-border/50 text-muted-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                    {proj.tags.length > 3 && (
-                      <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono text-muted-foreground bg-muted/40">
-                        +{proj.tags.length - 3}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-primary group-hover:text-cyan-400 flex items-center gap-1 transition-colors">
-                      <span>{t("projects.viewDetails") || "Ver ficha detallada"}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </span>
-
-                    {proj.githubUrl && (
-                      <a
-                        href={proj.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-1.5 rounded-lg bg-card border border-border/60 hover:border-primary/50 text-muted-foreground hover:text-foreground transition-all flex items-center gap-1 text-[11px] font-mono"
-                        aria-label={`Ver código de ${t(proj.titleKey)} en GitHub`}
-                        title="Ver repositorio en GitHub"
-                      >
-                        <GithubIcon className="w-3.5 h-3.5" />
-                        <span>GitHub</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
+                </article>
+              </div>
             ))}
-          </AnimatePresence>
+          </div>
+
+          {/* Visually hidden polite live region updated after user navigation/scroll settles */}
+          <p className="sr-only" role="status" aria-live="polite">
+            {statusAnnouncement}
+          </p>
+
+          {/* Direct Slide Marker Buttons (>=28x28px hit target, width+color active state) */}
+          <nav
+            data-testid="projects-carousel-markers"
+            aria-label={t("projects.carouselMarkersAria") || "Seleccionar proyecto"}
+            className="mt-6 flex items-center justify-center gap-1.5"
+          >
+            {projects.map((proj, idx) => {
+              const isActive = idx === activeIndex;
+              const goToTemplate = t("projects.carouselGoTo");
+              const goToBase =
+                goToTemplate && goToTemplate !== "projects.carouselGoTo"
+                  ? goToTemplate
+                  : "Ir a {title}";
+              return (
+                <button
+                  key={proj.id}
+                  type="button"
+                  onClick={() => scrollToSlide(idx)}
+                  aria-current={isActive ? "true" : undefined}
+                  aria-label={goToBase.replace("{title}", t(proj.titleKey))}
+                  className="min-w-[28px] min-h-[28px] inline-flex items-center justify-center rounded-full cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-7 bg-primary ring-2 ring-primary/30"
+                        : "w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
         {/* Project Detail Modal rendered in top-level Portal to avoid section z-index stacking context overlap */}

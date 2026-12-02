@@ -18,7 +18,7 @@
   - *Cloud Architecture & AWS (SQS, SNS, EventBridge):* 7+ years.
   - *Databases (MongoDB, SQL Server, MySQL, PostgreSQL):* 15+ years.
   - *Modern PHP & Hexagonal Architecture:* 10+ years.
-  - *Agentic AI Engineering (Claude Code, MCP, SDD):* Pioneer / Early adopter.
+  - *Agentic AI Engineering (Claude Code, MCP, SDD, Harness Engineering):* Pioneer / Early adopter.
 - **Languages:**
   - Spanish: Native / Bilingual.
   - Catalan / Valencian: Native / Bilingual.
@@ -33,7 +33,7 @@
 
 Senior Backend Engineer with over 20 years of experience designing and operating mission-critical distributed systems, high-concurrency event-driven architectures, and real-time synchronization engines for global travel platforms. Proven track record handling millions of daily transactions across leading OTAs (Booking.com, Airbnb, Expedia, VRBO, Marriott) with zero overbooking and high availability.
 
-Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in the terminal, authoring custom Model Context Protocol (MCP) diagnostic servers, and enforcing Spec-Driven Development (SDD) to accelerate software delivery with 100% verified test suites, zero guesswork, and zero production reverts.
+Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in the terminal, authoring custom Model Context Protocol (MCP) diagnostic servers, and enforcing Spec-Driven Development (SDD) with Harness Engineering (guardrails, TDD suites, and automated verification loops) to accelerate software delivery with zero production reverts.
 
 ---
 
@@ -45,7 +45,7 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 | **Distributed Architecture** | Event-Driven Architecture (EDA), Microservices, Hexagonal Architecture, Domain-Driven Design (DDD), Idempotency, Dead Letter Queues (DLQ), Eventual Consistency, Circuit Breaking, Fault Tolerance, PCI-DSS Security |
 | **Cloud & Event Messaging** | AWS (SQS, SNS, EventBridge, EC2, S3, RDS), GitHub Actions & Pages, Docker, Linux / Ubuntu / LAMP, REST APIs, JSON APIs, Webhooks, Message Brokers, Pub/Sub |
 | **Databases & Storage** | MongoDB (Aggregation Pipelines, Compound Index Tuning, High-Volume Data Modeling), Microsoft SQL Server, MySQL, PostgreSQL, Redis (Caching, In-Memory) |
-| **AI & Developer Tooling** | Claude Code (CLI), Model Context Protocol (MCP), Spec-Driven Development (SDD), Test-Driven Development (TDD), Vitest, Opengrep Static Analysis, Grafana Telemetry, Prometheus, Jira/Tempo APIs, GitHub Actions, CI/CD |
+| **AI & Developer Tooling** | Claude Code (CLI), Model Context Protocol (MCP), Spec-Driven Development (SDD), Harness Engineering, Test-Driven Development (TDD), Vitest, Opengrep Static Analysis, Grafana Telemetry, Prometheus, Jira/Tempo APIs, GitHub Actions, CI/CD |
 
 ---
 
@@ -84,20 +84,25 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 
 ## Featured Engineering Projects
 
-### 1. Production Model Context Protocol (MCP) Diagnostic Server
-- **Context/Problem:** Resolving multi-channel booking anomalies across 6 OTAs required manual database log queries across gigabytes of distributed records, consuming 15 to 60 minutes per incident.
-- **Action/Solution:** Architected an in-house Model Context Protocol server using hexagonal architecture in Next.js, equipped with 25+ read-only tools querying MongoDB and SQL Server. Engineers can query and reconstruct complete transaction histories via natural language in seconds.
-- **Quantified Result/Impact:** Reduced diagnostic investigation times by 98% (from 60 minutes down to less than 30 seconds).
+### 1. Ext2Drive — Smart SD / USB OTG Backups to Google Drive
+- **Context/Problem:** Backing up camera SD cards (Nikon, GoPro, Insta360) and USB OTG drives while traveling typically requires a laptop and error-prone manual copies.
+- **Action/Solution:** Engineered an open-source native Android application (Apache 2.0) in Kotlin and Jetpack Compose under strict SDD and TDD. Features automatic camera/source routing, configurable parallel uploads (1–6 files) with SQLite + OkHttp, FileZilla-style conflict resolution, and non-destructive Google Drive folder navigation.
+- **Quantified Result/Impact:** PC-free field backups with automatic camera detection, live telemetry, instant abort, and signed GitHub Releases ([github.com/laralbir/ext2drive](https://github.com/laralbir/ext2drive)).
 
-### 2. Japan Travel Tools — Offline-First Android & AI Travel Suite
+### 2. img2asciiIM — Offline Image to ASCII / Braille for Messaging
+- **Context/Problem:** In-flight "Free Messaging" Wi-Fi plans and restricted cellular networks permit plain-text messaging over WhatsApp, Telegram, or Instagram DM while blocking photo uploads to media CDNs.
+- **Action/Solution:** Engineered a 100% offline native Android application (zero `INTERNET` permission) in Kotlin and Jetpack Compose under strict SDD + TDD. Converts gallery, camera, or Google Drive photos into compact ASCII and Unicode Braille art tuned to each platform's exact character and layout limits.
+- **Quantified Result/Impact:** Enables image sharing as plain text on flights and restricted networks, backed by a pure-Kotlin engine verified with JVM, Turbine, and Robolectric tests ([github.com/laralbir/img2asciiIM](https://github.com/laralbir/img2asciiIM)).
+
+### 3. Japan Travel Tools — Offline-First Android & AI Travel Suite
 - **Context/Problem:** Traveling across Japan requires coordinating itineraries, Shinkansen trains, currency exchange, Tax-Free receipts, sign/menu translation, and critical ID documents even with zero cellular signal.
 - **Action/Solution:** Engineered a 100% offline-first native Android application in Kotlin and Jetpack Compose under strict SDD and TDD. Features hybrid AI receipt & Tax-Free scanning (Gemini Cloud + trilingual ML Kit OCR), biometric document vault, multimodal transit planner, and bidirectional voice translator.
 - **Quantified Result/Impact:** Shipped production-ready v1.2.0 suite with zero network dependency, Nippon Dentōshoku aesthetics, and 100% TDD test coverage ([github.com/laralbir/japan-travel-tools](https://github.com/laralbir/japan-travel-tools)).
 
-### 3. High-Throughput Real-Time OTA Synchronization Engine
-- **Context/Problem:** Preventing overbookings and rate mismatches across millions of transactions distributed among Booking.com, Airbnb, Expedia, and VRBO.
-- **Action/Solution:** Built an Event-Driven Architecture (EDA) with TypeScript/Node.js microservices decoupled via AWS SQS FIFO queues and SNS fan-out, enforcing cryptographic idempotency, Dead Letter Queues, and PCI-DSS compliance.
-- **Quantified Result/Impact:** Drove overbookings to virtually zero while maintaining 99.99% uptime under peak seasonal traffic.
+### 4. MD GitHub Navigator — AI-Orchestrated GitHub Markdown eReader
+- **Context/Problem:** Reading and navigating extensive technical books, architecture specs, and Markdown docs in GitHub repositories from mobile devices is fragmented and friction-heavy.
+- **Action/Solution:** Built a native Android application (Kotlin, Jetpack Compose, Material 3, Clean Architecture + MVI) 100% orchestrated with AI agents under strict SDD, featuring full GFM rendering, Mermaid diagrams, reading progress persistence, and offline caching.
+- **Quantified Result/Impact:** Polished mobile eReader experience verified end-to-end with multi-agent SDD workflows ([github.com/laralbir/md-gh-navigator](https://github.com/laralbir/md-gh-navigator)).
 
 ---
 
@@ -120,6 +125,6 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 
 ## Methodological Philosophy
 
-- **Spec-Driven Development (SDD):** Code is the verified output of explicit, unambiguous specifications, not the starting point. All feature work follows 4 phase gates: Analysis (`SPEC-01`) → Architecture & Plan (`PLAN-01`) → Atomic Task Breakdown (`TASK-01`) → Implementation with automated test verification (`TDD`).
+- **Spec-Driven Development (SDD) & Harness Engineering:** Code is the verified output of explicit specifications paired with deterministic harness guardrails (repo contracts, TDD, static analysis, automated feedback loops). Work follows 4 phase gates: Analysis (`SPEC-01`) → Architecture & Plan (`PLAN-01`) → Atomic Task Breakdown (`TASK-01`) → Implementation with automated test verification (`TDD`).
 - **Test-Driven Development (TDD):** Red → Green → Refactor with Vitest and unit/integration coverage before shipping.
 - **Continuous Deployment:** Static assets and automated builds deployed on GitHub Pages via GitHub Actions with zero production reverts.

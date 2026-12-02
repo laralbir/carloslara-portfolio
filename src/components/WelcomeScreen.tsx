@@ -18,7 +18,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onWelcomeComplete 
   const welcomeMessages = [
     t("welcome.msg1") || "Ingeniería Agéntica & Arquitectura Backend",
     t("welcome.msg2") || "Más de 20 Años en Sistemas Distribuidos de Alta Concurrencia",
-    t("welcome.msg3") || "Metodología SDD Estricta · 0 Reverts",
+    t("welcome.msg3") || "SDD & Harness Engineering · 0 Reverts",
   ];
 
   useEffect(() => {

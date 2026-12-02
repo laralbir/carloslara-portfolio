@@ -71,13 +71,13 @@ export const AboutSection: React.FC = () => {
     methodology: {
       title:
         t("strengths.tabs.sddTitle") ||
-        "Spec-Driven Development: Cero alucinaciones, 100% código verificado",
+        "SDD & Harness Engineering: Cero alucinaciones, 100% verificado",
       p1:
         t("strengths.tabs.sddP1") ||
-        "Bajo la metodología SDD, el código es el subproducto de una especificación impecable. Antes de tirar una sola línea, completamos Análisis, Plan de Arquitectura y Desglose Atómico de Tareas.",
+        "Bajo SDD y Harness Engineering, el código es el resultado final de especificaciones claras y un entorno de control (reglas de repositorio, TDD y análisis estático) que guía al agente sin margen de error.",
       p2:
         t("strengths.tabs.sddP2") ||
-        "Cada pull request pasa por pruebas automatizadas TDD (Red -> Green -> Refactor), análisis de seguridad y verificación de rendimiento antes de llegar a producción.",
+        "Cada pull request supera pruebas automatizadas TDD (Red -> Green -> Refactor), guardarraíles Opengrep y validación de rendimiento antes de llegar a producción.",
     },
   };
 
@@ -158,7 +158,7 @@ export const AboutSection: React.FC = () => {
                   : "text-muted-foreground hover:text-foreground hover:bg-card"
               }`}
             >
-              {t("strengths.tabs.sddTab") || "🛠️ SDD & Flujos Agénticos"}
+              {t("strengths.tabs.sddTab") || "🛠️ SDD & Harness Engineering"}
             </button>
           </div>
 

@@ -100,7 +100,7 @@ export const HeroSection: React.FC = () => {
     "  name: 'Carlos Lara Albir',",
     "  title: 'Agentic Engineer & Senior Backend Architect',",
     "  experience: '20+ years mission-critical systems',",
-    "  pillars: ['Distributed EDA', 'Claude Code & MCP', 'Strict SDD'],",
+    "  pillars: ['Distributed EDA', 'Claude Code & MCP', 'SDD & Harness Engineering'],",
     "  metrics: { devVelocity: '10x', auditedReverts: 0 },",
     "  status: 'Open to Senior / Staff opportunities'",
     "});",
@@ -413,7 +413,7 @@ export const HeroSection: React.FC = () => {
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-slate-400 font-medium">SDD Verified</span>
+                    <span className="text-slate-400 font-medium">SDD &amp; Harness Verified</span>
                   </div>
                 </div>
               </div>
@@ -499,7 +499,7 @@ export const HeroSection: React.FC = () => {
                     <span>{t("hero.photoModal.location") || "Valencia, España · 20+ Años en Producción"}</span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
-                    {t("hero.photoModal.tagline") || "Sistemas distribuidos de alta concurrencia + desarrollo agéntico con IA (Claude Code, MCP y SDD)."}
+                    {t("hero.photoModal.tagline") || "Sistemas distribuidos de alta concurrencia + SDD, Harness Engineering e IA agéntica."}
                   </p>
                 </div>
               </div>

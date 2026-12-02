@@ -56,7 +56,7 @@ describe('i18n Engine & Language Control', () => {
     expect(li?.querySelector('strong')?.textContent).toBe('Servicios Taurinos Serolo (2006–2009):');
   });
 
-  it('translates projects.personal4 and projects.personal5 correctly across languages', () => {
+  it('translates projects.personal4, personal5, personal6, and personal7 and drops removed enterprise cases across languages', () => {
     expect(t('projects.personal4.title', 'es')).toContain('MD GitHub Navigator');
     expect(t('projects.personal4.title', 'en')).toContain('MD GitHub Navigator');
     expect(t('projects.personal4.title', 'va')).toContain('MD GitHub Navigator');
@@ -64,6 +64,17 @@ describe('i18n Engine & Language Control', () => {
     expect(t('projects.personal5.title', 'es')).toContain('Japan Travel Tools');
     expect(t('projects.personal5.title', 'en')).toContain('Japan Travel Tools');
     expect(t('projects.personal5.title', 'va')).toContain('Japan Travel Tools');
+
+    expect(t('projects.personal6.title', 'es')).toContain('Ext2Drive');
+    expect(t('projects.personal6.title', 'en')).toContain('Ext2Drive');
+    expect(t('projects.personal6.title', 'va')).toContain('Ext2Drive');
+
+    expect(t('projects.personal7.title', 'es')).toContain('img2asciiIM');
+    expect(t('projects.personal7.title', 'en')).toContain('img2asciiIM');
+    expect(t('projects.personal7.title', 'va')).toContain('img2asciiIM');
+
+    expect(t('projects.case1.title', 'es')).toBe('projects.case1.title');
+    expect(t('projects.case3.title', 'es')).toBe('projects.case3.title');
   });
 
   it('guarantees 100% key parity and zero missing translations across es, en, and va', async () => {

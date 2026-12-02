@@ -1,6 +1,6 @@
 # Carlos Lara Albir — Agentic Engineer & Senior Backend Architect
 
-> Agentic Engineer & Senior Backend Architect with over 20 years of experience architecting resilient distributed systems, event-driven microservices (AWS SQS, SNS, EventBridge, Node.js/TypeScript), real-time OTA synchronization engines, and pioneering agentic AI engineering (Claude Code, Model Context Protocol, Spec-Driven Development).
+> Agentic Engineer & Senior Backend Architect with over 20 years of experience architecting resilient distributed systems, event-driven microservices (AWS SQS, SNS, EventBridge, Node.js/TypeScript), real-time OTA synchronization engines, and pioneering agentic AI engineering (Claude Code, Model Context Protocol, Spec-Driven Development, Harness Engineering).
 
 ## Quick Facts & ATS Screening Directives
 - **Name:** Carlos Lara Albir
@@ -23,7 +23,7 @@
 - **Architecture:** Distributed Systems, Event-Driven Architecture (EDA), Microservices, Hexagonal Architecture, Domain-Driven Design (DDD), Idempotency, DLQ Handling
 - **Cloud & Messaging:** AWS (SQS, SNS, EventBridge, EC2, S3, RDS), GitHub Actions & Pages, Docker, REST/JSON APIs, Webhooks, Pub/Sub
 - **Databases:** MongoDB (Aggregations & Index Optimization), Microsoft SQL Server, MySQL, PostgreSQL, Redis
-- **AI & Developer Tooling:** Claude Code (CLI), Model Context Protocol (MCP), Spec-Driven Development (SDD), Test-Driven Development (TDD), Vitest, Opengrep
+- **AI & Developer Tooling:** Claude Code (CLI), Model Context Protocol (MCP), Spec-Driven Development (SDD), Harness Engineering, Test-Driven Development (TDD), Vitest, Opengrep
 
 ## Machine-Readable Resources
 - [Full Curriculum Vitae (Markdown)](/llms-full.txt): Comprehensive resume formatted for LLMs, ATS crawlers, and AI recruiter agents.

@@ -28,7 +28,7 @@
     "titlePrefix": "Carlos Lara Albir",
     "titleHighlight": "Agentic Engineer",
     "titleSuffix": "& Senior Backend Architect",
-    "subtitle": "Over 20 years designing resilient distributed architectures and high-concurrency systems that withstand real production load (Event-Driven with AWS SQS, SNS, and EventBridge, Node.js/TypeScript microservices, and mission-critical OTA synchronization). Today I multiply that track record with agentic AI: Claude Code in the terminal, custom MCP servers, and zero guesswork.",
+    "subtitle": "Over 20 years designing resilient distributed architectures and high-concurrency systems that withstand real production load (Event-Driven with AWS SQS, SNS, and EventBridge, Node.js/TypeScript microservices, and mission-critical OTA synchronization). Today I multiply that track record with agentic AI: Claude Code in the terminal, custom MCP servers, SDD, and Harness Engineering.",
     "ctaProjects": "Check out my work & numbers",
     "ctaContact": "Let's chat",
     "ctaCv": "View LinkedIn / CV ↗",
@@ -46,7 +46,7 @@
       "title": "Carlos Lara Albir",
       "role": "Agentic Engineer & Senior Backend Architect",
       "location": "Valencia, Spain · 20+ Years in Production",
-      "tagline": "High-concurrency distributed systems + agentic AI engineering.",
+      "tagline": "High-concurrency distributed systems + SDD, Harness Engineering & agentic AI.",
       "curiositiesTitle": "DID YOU KNOW? · FUN FACTS",
       "nextButton": "Next fun fact",
       "close": "Close",
@@ -81,17 +81,18 @@
   },
   "aiCallout": {
     "tag": "100% Agentic AI & SDD",
+    "badgeHarness": "Harness Engineering",
     "badgeZero": "0 Hallucinations",
     "badgeVerified": "100% Verified",
-    "message": "This site wasn't handcrafted line by line: I architected, specified, and coded it with autonomous AI agents (Claude Code + Antigravity) under strict Spec-Driven Development. Zero hallucinations, 100% verified code.",
-    "infoBtn": "How it was built (SDD)",
+    "message": "This site wasn't handcrafted line by line: I architected and coded it with autonomous AI agents (Claude Code + Antigravity) applying Spec-Driven Development and Harness Engineering (guardrails, TDD suites, and automated verification loops).",
+    "infoBtn": "How it was built (SDD + Harness)",
     "action": "Inspect the specs & git log on GitHub ➔",
-    "modalTitle": "How this website was built with AI & SDD",
-    "modalDesc": "Under Spec-Driven Development (SDD), code isn't where work begins: it's the verified final output of crystal-clear thinking and specs. No 'let's try this and see if it compiles'—every single commit maps to an atomic task with clear acceptance criteria.",
+    "modalTitle": "How this site was built with AI, SDD & Harness Engineering",
+    "modalDesc": "With Spec-Driven Development (SDD) and Harness Engineering, code is never the starting point: it is the verified output of clear specifications, automated guardrails, and continuous feedback.",
     "modalStep1": "01. Analysis: Who I am, real numbers (no fluff), target goals, and functional specs.",
     "modalStep2": "02. Plan: Technical architecture, i18n, zero-runtime CSS theme system, and continuous deployment on GitHub Pages.",
     "modalStep3": "03. Task: Atomic task breakdown with strict Definition of Done (DoD).",
-    "modalStep4": "04. Implement: Clean code, automated tests, 100/100 Lighthouse score, and continuous push.",
+    "modalStep4": "04. Implement & Harness: Strict TDD, Opengrep guardrails, 100/100 Lighthouse, and continuous push.",
     "step1Phase": "PHASE 01",
     "step1Title": "Analysis & Requirements",
     "step1Desc": "Who I am, audited metrics with zero fluff, skills catalog, and crystal-clear specs before touching a single line of code.",
@@ -135,13 +136,13 @@
     "pillar3": {
       "level": "Tech Reference & Pioneer",
       "years": "Agentic Engineering Pioneer",
-      "title": "Agentic AI Engineering & Tooling",
-      "desc": "Pioneering adoption of Claude Code, Antigravity, and custom Model Context Protocol (MCP) diagnostic servers. Strict Spec-Driven Development (SDD) and AI-augmented TDD: exponentially accelerating feature delivery while maintaining zero production reverts.",
+      "title": "Agentic AI & Harness Engineering",
+      "desc": "Pioneering adoption of Claude Code, Antigravity, and custom MCP servers. I combine Spec-Driven Development (SDD) and Harness Engineering (guardrails, TDD, automated feedback loops) to ship 10x faster with zero production reverts.",
       "skill1": "Terminal Claude Code",
       "skill2": "Custom MCP Servers",
       "skill3": "Spec-Driven Dev (SDD)",
-      "skill4": "AI-Driven TDD & QA",
-      "skill5": "Opengrep Guardrails"
+      "skill4": "Harness Engineering",
+      "skill5": "TDD & Opengrep"
     },
     "pillar4": {
       "level": "Advanced & Analytical",
@@ -163,10 +164,10 @@
       "archTitle": "Architectures That Scale Under Real Fire",
       "archP1": "My approach is built on Clean Architecture and Event-Driven Design. Each service owns atomic responsibilities, communicates asynchronous events via AWS EventBridge or SQS, and ensures unexpected traffic spikes never take down business operations.",
       "archP2": "From highly normalized relational SQL databases to read-optimized NoSQL, I select the precise tool tailored to each business requirement.",
-      "sddTab": "🛠️ SDD & Agentic Workflows",
-      "sddTitle": "Spec-Driven Development: Zero Hallucinations, 100% Verified Code",
-      "sddP1": "Under SDD methodology, code is the byproduct of an impeccable specification. Before writing a single line, we complete Analysis, Architecture Plan, and Atomic Task Breakdown.",
-      "sddP2": "Every pull request passes automated TDD unit tests (Red -> Green -> Refactor), security vulnerability scans, and performance audits before reaching production.",
+      "sddTab": "🛠️ SDD & Harness Engineering",
+      "sddTitle": "SDD & Harness Engineering: Zero Hallucinations, 100% Verified",
+      "sddP1": "Under SDD and Harness Engineering, code is the verified output of clear specifications combined with deterministic repository rules, TDD suites, and static guardrails that keep AI agents on track.",
+      "sddP2": "Every pull request clears automated TDD unit tests (Red -> Green -> Refactor), Opengrep guardrails, and performance audits before reaching production.",
       "atsResume": "Formats optimized for technical reviewers and ATS/AI engines"
     }
   },
@@ -191,21 +192,7 @@
   },
   "projects": {
     "title": "Cool stuff I've built",
-    "subtitle": "Complex real-world problems solved with clean architecture, decoupled systems, and agentic innovation.",
-    "case1": {
-      "title": "Production MCP Diagnostic Server",
-      "tag": "AI & Developer Tooling",
-      "problem": "Investigating what happened to a booking across 6 OTAs required manual log excavation across gigabytes of data and multiple databases. 15 to 60 minutes wasted per incident.",
-      "solution": "Built a custom MCP server in Next.js with hexagonal architecture and read-only access, reconstructing the entire timeline in seconds from natural language queries.",
-      "impact": "Turned an hour of frustrating log digging into answers in under 30 seconds."
-    },
-    "case3": {
-      "title": "Real-time OTA Inventory Synchronization Engine",
-      "tag": "Event-Driven & Distributed Architecture",
-      "problem": "Preventing overbooking and rate mismatches across millions of daily transactions with Booking.com, Airbnb, Expedia, and Vrbo.",
-      "solution": "Architected a highly resilient event-driven distributed system (EDA): TypeScript/Node.js microservices, asynchronous decoupling with AWS SQS queues and fan-out via SNS, strict idempotency handling, DLQ management, and PCI-DSS compliance.",
-      "impact": "Overbookings dropped close to zero with rock-solid partner API stability under massive traffic spikes."
-    },
+    "subtitle": "Open-source personal projects spanning native Android, agentic AI, embedded reverse engineering, and custom hardware.",
     "personalTag": "Side Projects & Open Source",
     "personalTitle": "Personal Projects Orchestrated with AI",
     "personalSubtitle": "Hardware, embedded systems, local Edge AI, and native applications supercharged by autonomous AI agents (Claude, Gemma, and tailored prompts).",
@@ -238,12 +225,23 @@
       "solution": "100% offline-first native Android app in Kotlin and Jetpack Compose built under strict SDD and TDD. Features hybrid AI receipt & Tax-Free scanning (Gemini Cloud + trilingual ML Kit OCR), biometric document vault, multimodal transit planner, bidirectional voice translator, and cross-device sync.",
       "impact": "Production-ready all-in-one travel companion (v1.2.0) with zero network dependency, Nippon Dentōshoku aesthetics, and 100% TDD verification."
     },
-    "tag": "CASE STUDIES & PROJECTS",
+    "personal6": {
+      "title": "Ext2Drive — Smart SD / USB OTG Backups to Google Drive",
+      "tag": "Native Android, USB OTG & Cloud",
+      "problem": "Backing up camera SD cards (Nikon, GoPro, Insta360) and USB OTG drives while traveling typically requires a laptop and error-prone manual copies.",
+      "solution": "Open-source native Android app (Apache 2.0) in Kotlin and Jetpack Compose built under SDD and TDD. Auto-detects camera sources and folders, uploads 1–6 files in parallel with SQLite + OkHttp, provides FileZilla-style conflict resolution, and enforces non-destructive Drive browsing.",
+      "impact": "PC-free field backups with automatic camera routing, live upload telemetry, instant abort, and signed GitHub Releases auto-updates."
+    },
+    "personal7": {
+      "title": "img2asciiIM — Offline Image to ASCII / Braille for Messaging",
+      "tag": "Native Android, Offline & Algorithms",
+      "problem": "In-flight 'Free Messaging' Wi-Fi plans only allow plain text over WhatsApp, Telegram, or Instagram DM while blocking photo uploads to media CDNs via DPI/SNI.",
+      "solution": "100% offline native Android app (zero INTERNET permission) in Kotlin and Jetpack Compose built under SDD + TDD. Converts gallery, camera, or Google Drive images into compact ASCII and Unicode Braille art tuned to each app's exact character and layout limits.",
+      "impact": "Enables sending images as plain text on flights and restricted networks, powered by a pure-Kotlin engine verified with JVM, Turbine, and Robolectric tests."
+    },
+    "tag": "PERSONAL PROJECTS & OPEN SOURCE",
     "titlePrefix": "Interesting Things ",
     "titleHighlight": "I've Built",
-    "filterAll": "All",
-    "filterEnterprise": "Enterprise Backend & EDA",
-    "filterPersonal": "AI & Hardware Projects",
     "featured": "★ Featured",
     "auditedImpact": "Audited Impact:",
     "viewDetails": "View detailed specs",
@@ -252,7 +250,14 @@
     "modalSolution": "THE TECHNICAL SOLUTION:",
     "modalImpact": "THE RESULT / METRIC:",
     "modalClose": "Close",
-    "modalCloseAria": "Close modal"
+    "modalCloseAria": "Close modal",
+    "carouselAria": "Personal projects carousel",
+    "carouselTrackAria": "Personal projects list",
+    "carouselPrev": "Previous project",
+    "carouselNext": "Next project",
+    "carouselMarkersAria": "Choose a project",
+    "carouselSlideLabel": "{current} of {total}",
+    "carouselGoTo": "Go to {title}"
   },
   "experience": {
     "title": "Career & Battles",
@@ -267,7 +272,7 @@
         "Lead for Distributed & Event-Driven Architecture: designed decoupled asynchronous workflows using AWS SQS, SNS, and EventBridge, ensuring fault tolerance, strict idempotency, DLQs, and zero message loss under extreme traffic spikes.",
         "Built the entire backend for the internal Operations (OPS) platform used daily by 27+ teammates in support and account management.",
         "Full epic ownership without hand-holding: scoping with Product, designing the architecture, estimating, coding, and verifying in production.",
-        "Championed and led AI-augmented engineering adoption across the team: Claude Code in terminal, custom MCP servers, SDD methodology, and productivity automations (including automated daily time-tracking correlating Jira, Google Calendar, and GitHub commits/PRs)."
+        "Championed and led AI-augmented engineering adoption across the team: Claude Code in terminal, custom MCP servers, SDD & Harness Engineering, and productivity automations (automated daily time-tracking correlating Jira, Google Calendar, and GitHub commits/PRs)."
       ]
     },
     "orca": {
@@ -328,8 +333,8 @@
   },
   "skills": {
     "title": "Core Technical Competencies",
-    "subtitle": "The truly essential: a consolidated stack forged over 20+ years solving critical architectures and pioneering AI-driven engineering.",
-    "catAi": "Agentic Engineering & SDD",
+    "subtitle": "Essential stack forged over 20+ years of critical architectures and agentic engineering.",
+    "catAi": "Agentic, SDD & Harness Engineering",
     "catLang": "Core Languages & Runtimes",
     "catData": "Databases & Caching",
     "catArch": "Event-Driven & Microservices",
@@ -338,14 +343,14 @@
     "titleHighlight": "Mastery Tooling",
     "coreTech": "CORE TECHNOLOGIES:",
     "compSkills": "COMPLEMENTARY SKILLS:",
-    "tagAi": "AI Orchestration & SDD",
+    "tagAi": "Agentic AI, SDD & Harness",
     "tagArch": "Distributed Systems & EDA",
     "tagData": "High Concurrency & Persistence",
     "tagCloud": "Edge, Cloud & CI/CD",
-    "summaryAi": "Autonomous agent orchestration, terminal integration, and specification-driven development with 0 hallucinations.",
-    "summaryArch": "High-availability distributed systems, eventual consistency, and real-time synchronization without service downtime.",
-    "summaryData": "Relational and document modeling optimized for critical latencies and massive concurrent transaction spikes.",
-    "summaryCloud": "Reliable deployments on edge and cloud with automated quality verification and guaranteed production stability."
+    "summaryAi": "Agentic orchestration under SDD and Harness Engineering with strict guardrails and zero hallucinations.",
+    "summaryArch": "High-availability distributed systems, idempotency, and real-time synchronization.",
+    "summaryData": "SQL and NoSQL modeling tuned for low latency and concurrent transaction spikes.",
+    "summaryCloud": "Continuous deployments verified with automated quality checks and zero regressions."
   },
   "education": {
     "title": "Background & Mindset",
@@ -508,54 +513,54 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "builtWith": "Crafted 100% with agentic AI and Spec-Driven Development.",
+    "builtWith": "Crafted 100% with agentic AI, SDD, and Harness Engineering.",
     "edgePowered": "GitHub Pages",
-    "desc": "Agentic Engineer & Senior Backend Architect. Engineering resilient distributed systems, real-time synchronization, and agentic workflows guided by Spec-Driven Development (SDD).",
+    "desc": "Agentic Engineer & Senior Backend Architect. Resilient distributed systems, real-time sync, and agentic workflows guided by SDD & Harness Engineering.",
     "navTitle": "Navigation",
     "aiTitle": "Machine-Readable (AI)",
     "backToTop": "Back to top"
   },
   "sdd": {
-    "tag": "SDD METHODOLOGY (SPEC-DRIVEN DEVELOPMENT)",
+    "tag": "SDD & HARNESS ENGINEERING",
     "titlePrefix": "Code is the ",
     "titleHighlight": "Final Outcome",
     "titleSuffix": ", not the Starting Point",
-    "subtitle": "How I orchestrate autonomous agents (Claude Code, Antigravity) with rigorous software engineering to ensure 0 hallucinations and 100% verified code.",
+    "subtitle": "Autonomous agents (Claude Code, Antigravity) guided by SDD and Harness Engineering (guardrails, TDD, and feedback loops) for 100% verified code.",
     "step1": {
       "phase": "PHASE 01",
       "role": "@analyst",
       "gate": "Gate 1 · Analysis",
-      "title": "Requirements Elicitation & Domain",
-      "desc": "Formal specification of business objectives, audited real-world metrics, latency constraints, and use cases before writing a single line of code.",
+      "title": "Requirements Elicitation",
+      "desc": "Business goals, audited metrics, and use cases specified before writing any code.",
       "highlight": "Zero ambiguity"
     },
     "step2": {
       "phase": "PHASE 02",
       "role": "@planner",
-      "gate": "Gate 2 · Architecture Plan",
-      "title": "Technical Design & ADR Decisions",
-      "desc": "Rigorous pattern selection (Event-Driven, Hexagonal), interface design, C4 sequence diagrams, and technology stack justification.",
+      "gate": "Gate 2 · Architecture",
+      "title": "Technical Design & ADRs",
+      "desc": "Clean patterns (EDA, Hexagonal), contracts, and justified stack decisions.",
       "highlight": "Documented ADRs"
     },
     "step3": {
       "phase": "PHASE 03",
       "role": "@tasker",
       "gate": "Gate 3 · Atomic Backlog",
-      "title": "Atomic Breakdown with Strict DoD",
-      "desc": "Decomposition of architecture into work packages and atomic tasks. Each task includes Acceptance Criteria (AC) and verifiable Definition of Done.",
-      "highlight": "Clear DoD criteria"
+      "title": "Atomic Tasks & DoD",
+      "desc": "Isolated work packages with Acceptance Criteria and verifiable Definition of Done.",
+      "highlight": "Verifiable DoD"
     },
     "step4": {
       "phase": "PHASE 04",
       "role": "@implementer",
-      "gate": "Gate 4 · Production ⚡",
-      "title": "TDD (Red -> Green -> Refactor)",
-      "desc": "Test-driven development with Vitest unit tests, Opengrep security audit, 100/100 Lighthouse, and continuous deployment with 0 reverts.",
+      "gate": "Gate 4 · Harness & Prod ⚡",
+      "title": "TDD & Harness Engineering",
+      "desc": "Vitest-first TDD, Opengrep guardrails, and automated CI hooks with 0 reverts.",
       "highlight": "0 Audited reverts"
     },
     "banner": {
       "tag": "REFERENCE ARTIFACT",
-      "desc": "All specification documents live inside the repository to guarantee complete traceability and reproducibility.",
+      "desc": "Specs, guardrails, and context live versioned in Git for full traceability.",
       "btn": "View Specs on GitHub"
     }
   },
@@ -564,6 +569,6 @@
     "telemetry": "Initializing high-availability telemetry...",
     "msg1": "Agentic Engineering & Distributed Architecture",
     "msg2": "20+ Years Mission-Critical Distributed Systems",
-    "msg3": "Strict SDD Methodology · 0 Reverts"
+    "msg3": "SDD & Harness Engineering · 0 Reverts"
   }
 }

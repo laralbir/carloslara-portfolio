@@ -290,3 +290,43 @@
     background: var(--scrollbar-track);
   }
 }
+
+/* Personal Projects Horizontal Scroll-Snap Carousel */
+.projects-carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+
+.projects-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.projects-carousel-slide {
+  flex: 0 0 88%;
+  scroll-snap-align: center;
+}
+
+@media (min-width: 768px) {
+  .projects-carousel-slide {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-carousel-slide {
+    flex: 0 0 calc((100% - 3rem) / 3);
+    scroll-snap-align: start;
+  }
+}

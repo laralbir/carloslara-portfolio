@@ -57,7 +57,7 @@ export const ExperienceTimeline: React.FC = () => {
   const experiences: ExperienceItemConfig[] = [
     {
       id: "avantio",
-      technologies: ["Node.js", "TypeScript", "AWS SQS/SNS", "PHP Moderno", "MongoDB", "SQL Server", "Claude Code", "MCP", "SDD"],
+      technologies: ["Node.js", "TypeScript", "AWS SQS/SNS", "PHP Moderno", "MongoDB", "SQL Server", "Claude Code", "MCP", "SDD", "Harness Engineering"],
     },
     {
       id: "orca",

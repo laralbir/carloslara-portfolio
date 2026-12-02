@@ -129,15 +129,18 @@ describe("React Portfolio Components", () => {
     });
 
     expect(container.textContent).toContain("Claude Code CLI");
+    expect(container.textContent).toContain("Harness Engineering");
     expect(container.textContent).toContain("Model Context Protocol (MCP)");
     expect(container.textContent).toContain("Node.js & TypeScript");
     expect(container.textContent).toContain("AWS SQS & SNS");
     expect(container.textContent).toContain("PostgreSQL");
     expect(container.textContent).toContain("GitHub Actions & Pages");
     expect(container.textContent).not.toContain("Cloudflare");
+    expect(container.textContent).not.toContain("TECNOLOGÍAS PRINCIPALES:");
+    expect(container.textContent).not.toContain("COMPETENCIAS COMPLEMENTARIAS:");
   });
 
-  it("ProjectsSection renders projects and supports category filtering", async () => {
+  it("ProjectsSection renders personal projects in an accessible looping carousel and opens detail modal via Portal", async () => {
     const root = createRoot(container);
     await act(async () => {
       root.render(
@@ -150,25 +153,57 @@ describe("React Portfolio Components", () => {
     });
 
     expect(container.textContent).toContain("Cosas Interesantes");
-    expect(container.textContent).toContain("MD GitHub Navigator");
+    expect(container.textContent).toContain("Ext2Drive");
+    expect(container.textContent).toContain("img2asciiIM");
     expect(container.textContent).toContain("Japan Travel Tools");
+    expect(container.textContent).toContain("MD GitHub Navigator");
+    expect(container.textContent).not.toContain("Servidor MCP de Diagnóstico Operativo");
+    expect(container.textContent).not.toContain("Motor de Sincronización OTA en Tiempo Real");
     expect(container.textContent).not.toContain("Conciliador de Disponibilidad");
     expect(container.textContent).not.toContain("AgroAI");
 
-    // Filter buttons exist
-    const buttons = Array.from(container.querySelectorAll("button"));
-    const personalBtn = buttons.find((b) => b.textContent?.includes("Proyectos IA"));
-    expect(personalBtn).toBeDefined();
+    // Accessible carousel region, controls, track, 6 slides, markers, and live status region
+    const carouselRegion = container.querySelector("[data-testid='projects-carousel']") as HTMLElement | null;
+    expect(carouselRegion).not.toBeNull();
+    expect(carouselRegion?.getAttribute("role")).toBe("region");
+    expect(carouselRegion?.getAttribute("aria-roledescription")).toBe("carousel");
 
-    if (personalBtn) {
-      await act(async () => {
-        personalBtn.click();
-      });
-      // Should show personal projects
-      expect(container.textContent).toContain("MD GitHub Navigator");
-      expect(container.textContent).toContain("Japan Travel Tools");
-      expect(container.textContent).not.toContain("AgroAI");
-    }
+    const prevBtn = container.querySelector("button[type='button'][data-direction='previous']") as HTMLButtonElement | null;
+    const nextBtn = container.querySelector("button[type='button'][data-direction='next']") as HTMLButtonElement | null;
+    expect(prevBtn).not.toBeNull();
+    expect(nextBtn).not.toBeNull();
+
+    const track = container.querySelector("[data-testid='projects-carousel-track']") as HTMLElement | null;
+    expect(track).not.toBeNull();
+
+    const slides = container.querySelectorAll("[aria-roledescription='slide']");
+    expect(slides.length).toBe(6);
+
+    const markersNav = container.querySelector("[data-testid='projects-carousel-markers']") as HTMLElement | null;
+    expect(markersNav).not.toBeNull();
+    const markers = Array.from(markersNav?.querySelectorAll("button") || []);
+    expect(markers.length).toBe(6);
+    expect(markers[0].getAttribute("aria-current")).toBe("true");
+
+    const statusRegion = carouselRegion?.querySelector("[role='status'][aria-live='polite']") as HTMLElement | null;
+    expect(statusRegion).not.toBeNull();
+
+    // Navigate Next -> marker 1 becomes active
+    await act(async () => {
+      nextBtn?.click();
+    });
+    expect(markers[1].getAttribute("aria-current")).toBe("true");
+    expect(markers[0].getAttribute("aria-current")).not.toBe("true");
+
+    // Navigate Previous twice from index 1 -> wraps smoothly to index 5 (last slide)
+    await act(async () => {
+      prevBtn?.click();
+    });
+    expect(markers[0].getAttribute("aria-current")).toBe("true");
+    await act(async () => {
+      prevBtn?.click();
+    });
+    expect(markers[5].getAttribute("aria-current")).toBe("true");
 
     // Clicking on a project article opens the expanded modal via Portal in document.body with high z-index
     const projectCard = container.querySelector("article");
@@ -270,8 +305,9 @@ describe("React Portfolio Components", () => {
       );
     });
 
-    // Contains 100% agentic disclosure and zero hallucinations badge
+    // Contains 100% agentic disclosure, Harness Engineering, and zero hallucinations badge
     expect(container.textContent).toContain("100% IA Agéntica & SDD");
+    expect(container.textContent).toContain("Harness Engineering");
     expect(container.textContent).toContain("0 Alucinaciones");
     expect(container.textContent).toContain("100% Verificado");
     expect(container.textContent).toContain("GitHub Pages");
@@ -306,6 +342,34 @@ describe("React Portfolio Components", () => {
     });
 
     expect(document.querySelector("#sdd-modal-title")).toBeNull();
+  });
+
+  it("SddSection renders compact SDD & Harness Engineering pipeline and GitHub specs link", async () => {
+    const { MotionConfig } = await import("framer-motion");
+    const { SddSection } = await import("../src/components/SddSection");
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MotionConfig reducedMotion="always">
+          <ThemeProvider>
+            <LanguageProvider>
+              <SddSection />
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionConfig>
+      );
+    });
+
+    expect(container.textContent).toContain("SDD & HARNESS ENGINEERING");
+    expect(container.textContent).toContain("Resultado Final");
+    expect(container.textContent).toContain("Harness Engineering");
+    expect(container.textContent).toContain("FASE 01");
+    expect(container.textContent).toContain("FASE 02");
+    expect(container.textContent).toContain("FASE 03");
+    expect(container.textContent).toContain("FASE 04");
+
+    const specsLink = container.querySelector("a[href*='github.com/laralbir/carloslara-portfolio']") as HTMLAnchorElement | null;
+    expect(specsLink).not.toBeNull();
   });
 
   it("ExperienceTimeline renders real <strong> DOM elements and never exposes literal <strong> tags as text", async () => {

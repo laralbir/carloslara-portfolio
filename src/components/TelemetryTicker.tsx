@@ -15,7 +15,7 @@ export const TelemetryTicker: React.FC = () => {
           </span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold shrink-0">
             <Bot className="w-3 h-3 text-cyan-400 animate-pulse" />
-            <span className="hidden sm:inline">100% AI AGENTS (SDD)</span>
+            <span className="hidden sm:inline">100% AI AGENTS (SDD + HARNESS)</span>
             <span className="sm:hidden">100% IA (SDD)</span>
           </span>
           <span className="inline-flex items-center gap-1 shrink-0">
