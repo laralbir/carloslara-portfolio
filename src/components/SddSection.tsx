@@ -6,8 +6,14 @@ import {
   FileCode2,
   Terminal,
   ChevronRight,
+  Compass,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+
+interface DeliverableRow {
+  label: string;
+  detail: string;
+}
 
 interface PhaseStep {
   num: string;
@@ -18,9 +24,10 @@ interface PhaseStep {
   desc: string;
   artifact: string;
   highlight: string;
+  topAccent: string;
   badgeStyle: string;
   nodeStyle: string;
-  previewLines: string[];
+  deliverables: DeliverableRow[];
 }
 
 export const SddSection: React.FC = () => {
@@ -39,13 +46,22 @@ export const SddSection: React.FC = () => {
         "Objetivos de negocio, métricas auditadas y casos de uso antes de escribir código.",
       artifact: "specs/01-analisis/SPEC-01.md",
       highlight: t("sdd.step1.highlight") || "Cero ambigüedad",
-      badgeStyle: "bg-teal-500/15 border-teal-500/40 text-teal-300",
-      nodeStyle: "border-teal-500/60 bg-teal-500/15 text-teal-600 dark:text-teal-300",
-      previewLines: [
-        "# SPEC-01 · Scope & Audited Metrics",
-        "status: APPROVED ✓",
-        "goal: 'Eliminar ambigüedad antes de picar código'",
-        "contracts: ['KPIs reales', 'Restricciones SLA', 'Edge cases']",
+      topAccent: "from-teal-500 to-cyan-400",
+      badgeStyle: "bg-teal-500/10 border-teal-500/35 text-teal-700 dark:text-teal-300",
+      nodeStyle: "border-teal-500/60 bg-teal-500/15 text-teal-700 dark:text-teal-300",
+      deliverables: [
+        {
+          label: "Alcance & Métricas",
+          detail: "KPIs auditados y límites operativos explícitos antes de diseñar.",
+        },
+        {
+          label: "Contratos de Dominio",
+          detail: "Casos de uso y restricciones SLA documentadas sin ambigüedad.",
+        },
+        {
+          label: "Criterio de Salida",
+          detail: "Especificación aprobada y validada antes de pasar a arquitectura.",
+        },
       ],
     },
     {
@@ -59,13 +75,22 @@ export const SddSection: React.FC = () => {
         "Patrones limpios (EDA, Hexagonal), interfaces y stack justificado sin improvisar.",
       artifact: "specs/02-plan/PLAN-01.md",
       highlight: t("sdd.step2.highlight") || "ADRs documentadas",
-      badgeStyle: "bg-cyan-500/15 border-cyan-500/40 text-cyan-300",
-      nodeStyle: "border-cyan-500/60 bg-cyan-500/15 text-cyan-600 dark:text-cyan-300",
-      previewLines: [
-        "# PLAN-01 · Architecture & ADR Contract",
-        "pattern: 'Event-Driven + Hexagonal Architecture'",
-        "boundaries: ['Domain puro', 'Ports & Adapters', 'i18n parity']",
-        "gate_2: PASSED ✓",
+      topAccent: "from-cyan-500 to-blue-400",
+      badgeStyle: "bg-cyan-500/10 border-cyan-500/35 text-cyan-700 dark:text-cyan-300",
+      nodeStyle: "border-cyan-500/60 bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
+      deliverables: [
+        {
+          label: "Arquitectura",
+          detail: "Patrones Event-Driven y Hexagonal desacoplados con límites claros.",
+        },
+        {
+          label: "Decisiones ADR",
+          detail: "Stack y compromisos técnicos justificados y versionados en el repo.",
+        },
+        {
+          label: "Contratos & i18n",
+          detail: "Interfaces tipadas y paridad garantizada antes del reparto de tareas.",
+        },
       ],
     },
     {
@@ -79,13 +104,22 @@ export const SddSection: React.FC = () => {
         "Despiece en tareas independientes con Criterios de Aceptación y DoD verificable.",
       artifact: "specs/03-task/TASK-01.md",
       highlight: t("sdd.step3.highlight") || "DoD verificable",
-      badgeStyle: "bg-amber-500/15 border-amber-500/40 text-amber-300",
-      nodeStyle: "border-amber-500/60 bg-amber-500/15 text-amber-600 dark:text-amber-300",
-      previewLines: [
-        "# TASK-01 · Atomic Slices & DoD",
-        "slices: 'Atómicas, aisladas y testables'",
-        "criteria: ['Given / When / Then', 'TDD Red -> Green']",
-        "gate_3: READY_FOR_TDD ✓",
+      topAccent: "from-amber-500 to-orange-400",
+      badgeStyle: "bg-amber-500/10 border-amber-500/35 text-amber-700 dark:text-amber-300",
+      nodeStyle: "border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300",
+      deliverables: [
+        {
+          label: "Vertical Slices",
+          detail: "Paquetes de trabajo pequeños, aislados y listos para TDD estricto.",
+        },
+        {
+          label: "Criterios AC",
+          detail: "Condiciones Given / When / Then verificables por cada unidad.",
+        },
+        {
+          label: "Definition of Done",
+          detail: "Checklist determinista que bloquea código incompleto o sin cobertura.",
+        },
       ],
     },
     {
@@ -99,14 +133,22 @@ export const SddSection: React.FC = () => {
         "Tests Vitest previos, guardarraíles Opengrep y hooks CI automáticos con 0 reverts.",
       artifact: "tests/*.test.ts & src/",
       highlight: t("sdd.step4.highlight") || "0 Reverts auditados",
-      badgeStyle: "bg-emerald-500/15 border-emerald-500/40 text-emerald-300",
-      nodeStyle: "border-emerald-500/60 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300",
-      previewLines: [
-        "await harness.verify({",
-        "  tdd: 'Red -> Green -> Refactor',",
-        "  guardrails: ['Vitest', 'Opengrep', 'CI'],",
-        "  reverts: 0",
-        "});",
+      topAccent: "from-emerald-500 to-teal-400",
+      badgeStyle: "bg-emerald-500/10 border-emerald-500/35 text-emerald-700 dark:text-emerald-300",
+      nodeStyle: "border-emerald-500/60 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+      deliverables: [
+        {
+          label: "Ciclo TDD Estricto",
+          detail: "Red → Green → Refactor con Vitest antes de tocar lógica productiva.",
+        },
+        {
+          label: "Guardarraíles Harness",
+          detail: "Reglas de repo, Opengrep y feedback automático validando cada cambio.",
+        },
+        {
+          label: "Entrega Continua",
+          detail: "Build verificado y 0 reverts auditados al desplegar en producción.",
+        },
       ],
     },
   ];
@@ -118,7 +160,6 @@ export const SddSection: React.FC = () => {
       id="sdd"
       className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden"
     >
-      {/* Subtle architectural backdrop glow */}
       <div className="max-w-7xl mx-auto relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left Column: Compact Editorial Header + Connected Vertical Pipeline Rail */}
@@ -208,35 +249,44 @@ export const SddSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Always-Dark Spec & Harness Inspector Console */}
+          {/* Right Column: Adaptive Architectural Blueprint Sheet (distinct from Hero terminal) */}
           <div className="lg:col-span-7 flex">
             <div
-              data-testid="sdd-harness-inspector"
-              className="dark w-full bg-slate-950/95 border border-slate-800/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between text-left"
+              data-testid="sdd-blueprint-sheet"
+              className="w-full bg-card/85 backdrop-blur-md border border-border/80 rounded-2xl shadow-xl overflow-hidden flex flex-col justify-between text-left relative"
             >
-              {/* Console Header Bar */}
-              <div className="px-4 sm:px-5 py-3 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="flex items-center gap-1.5 mr-1 shrink-0" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                  </div>
-                  <FileCode2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                  <span className="font-mono text-xs text-slate-200 truncate">
-                    {current.artifact}
+              {/* Top phase accent gradient bar */}
+              <div className={`h-1 w-full bg-gradient-to-r ${current.topAccent}`} />
+
+              {/* Subtle architectural watermark phase number */}
+              <span
+                aria-hidden="true"
+                className="text-6xl sm:text-7xl font-black font-mono text-primary/10 select-none pointer-events-none absolute top-4 right-5 leading-none"
+              >
+                {current.num}
+              </span>
+
+              <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between gap-5 relative z-10">
+                {/* Sheet Header Metadata Row */}
+                <div className="flex flex-wrap items-center gap-2 pr-14">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary/10 border border-primary/25 text-primary font-mono text-[11px] font-semibold">
+                    <Compass className="w-3.5 h-3.5" />
+                    <span>{current.phase} · {current.role}</span>
+                  </span>
+
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-background/80 border border-border/70 text-foreground font-mono text-[11px]">
+                    <FileCode2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span>{current.artifact}</span>
+                  </span>
+
+                  <span
+                    className={`inline-flex items-center px-2.5 py-1 rounded-full border font-mono text-[11px] font-semibold ${current.badgeStyle}`}
+                  >
+                    {current.gate}
                   </span>
                 </div>
 
-                <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full border font-mono text-[11px] font-semibold shrink-0 ${current.badgeStyle}`}
-                >
-                  {current.gate}
-                </span>
-              </div>
-
-              {/* Animated Inspector Body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+                {/* Animated Active Phase Content & Structured Deliverables */}
                 <motion.div
                   key={current.num}
                   initial={{ opacity: 0, y: 4 }}
@@ -245,51 +295,49 @@ export const SddSection: React.FC = () => {
                   className="space-y-4"
                 >
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-1">
-                      <span>{current.phase}</span>
-                      <span className="text-slate-600">/</span>
-                      <span className="text-slate-400">{current.role}</span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-100">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-foreground">
                       {current.title}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
                       {current.desc}
                     </p>
                   </div>
 
-                  {/* Live Spec / Harness Code Preview */}
-                  <pre className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 font-mono text-xs leading-relaxed text-slate-200 overflow-x-auto">
-                    <code>
-                      {current.previewLines.map((line, i) => (
-                        <span key={i} className="block">
-                          {line.startsWith("#") ? (
-                            <span className="text-cyan-400">{line}</span>
-                          ) : line.includes("✓") || line.includes("reverts: 0") ? (
-                            <span className="text-emerald-400">{line}</span>
-                          ) : (
-                            line
-                          )}
-                        </span>
-                      ))}
-                    </code>
-                  </pre>
+                  {/* 3 Structured Deliverable / Contract Rows */}
+                  <div className="space-y-2.5">
+                    {current.deliverables.map((item) => (
+                      <div
+                        key={item.label}
+                        className="p-3 rounded-xl bg-background/70 border border-border/60 flex items-start gap-3"
+                      >
+                        <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <div className="text-xs font-mono font-bold text-foreground">
+                            {item.label}
+                          </div>
+                          <div className="text-xs text-muted-foreground leading-relaxed mt-0.5">
+                            {item.detail}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </motion.div>
 
-                {/* Minimal Console Status Footer */}
-                <div className="pt-3 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                {/* Minimal Blueprint Status Strip */}
+                <div className="pt-3 border-t border-border/50 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-semibold">
                       <CheckCircle className="w-3.5 h-3.5" />
                       <span>{current.highlight}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-slate-300">
-                      <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 font-semibold">
+                      <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Harness Guardrails: ON</span>
                     </span>
                   </div>
 
-                  <span className="text-slate-400 font-semibold">
+                  <span className="text-muted-foreground font-semibold">
                     {current.num} / 04
                   </span>
                 </div>

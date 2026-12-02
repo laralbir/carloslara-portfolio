@@ -141,6 +141,9 @@ describe("React Portfolio Components", () => {
   });
 
   it("ProjectsSection renders personal projects in an accessible looping carousel and opens detail modal via Portal", async () => {
+    // Desktop width (3 cards visible -> 6 - 3 + 1 = 4 reachable scroll steps)
+    Object.defineProperty(window, "innerWidth", { value: 1280, configurable: true, writable: true });
+
     const root = createRoot(container);
     await act(async () => {
       root.render(
@@ -153,16 +156,17 @@ describe("React Portfolio Components", () => {
     });
 
     expect(container.textContent).toContain("Cosas Interesantes");
+    expect(container.textContent).toContain("Japan Travel Tools");
+    expect(container.textContent).toContain("Ámbar");
     expect(container.textContent).toContain("Ext2Drive");
     expect(container.textContent).toContain("img2asciiIM");
-    expect(container.textContent).toContain("Japan Travel Tools");
     expect(container.textContent).toContain("MD GitHub Navigator");
     expect(container.textContent).not.toContain("Servidor MCP de Diagnóstico Operativo");
     expect(container.textContent).not.toContain("Motor de Sincronización OTA en Tiempo Real");
     expect(container.textContent).not.toContain("Conciliador de Disponibilidad");
     expect(container.textContent).not.toContain("AgroAI");
 
-    // Accessible carousel region, controls, track, 6 slides, markers, and live status region
+    // Accessible carousel region, controls, track, 6 slides (with Japan first & Ámbar second), 4 reachable markers, and live status region
     const carouselRegion = container.querySelector("[data-testid='projects-carousel']") as HTMLElement | null;
     expect(carouselRegion).not.toBeNull();
     expect(carouselRegion?.getAttribute("role")).toBe("region");
@@ -179,11 +183,12 @@ describe("React Portfolio Components", () => {
     const slides = container.querySelectorAll("[aria-roledescription='slide']");
     expect(slides.length).toBe(6);
     expect(slides[0].textContent).toContain("Japan Travel Tools");
+    expect(slides[1].textContent).toContain("Ámbar");
 
     const markersNav = container.querySelector("[data-testid='projects-carousel-markers']") as HTMLElement | null;
     expect(markersNav).not.toBeNull();
     const markers = Array.from(markersNav?.querySelectorAll("button") || []);
-    expect(markers.length).toBe(6);
+    expect(markers.length).toBe(4);
     expect(markers[0].getAttribute("aria-current")).toBe("true");
 
     const inactiveDotSpan = markers[1].querySelector("span");
@@ -202,7 +207,7 @@ describe("React Portfolio Components", () => {
     expect(markers[1].getAttribute("aria-current")).toBe("true");
     expect(markers[0].getAttribute("aria-current")).not.toBe("true");
 
-    // Navigate Previous twice from index 1 -> wraps smoothly to index 5 (last slide)
+    // Navigate Previous twice from index 1 -> wraps smoothly to index 3 (last reachable desktop step)
     await act(async () => {
       prevBtn?.click();
     });
@@ -210,7 +215,7 @@ describe("React Portfolio Components", () => {
     await act(async () => {
       prevBtn?.click();
     });
-    expect(markers[5].getAttribute("aria-current")).toBe("true");
+    expect(markers[3].getAttribute("aria-current")).toBe("true");
 
     // Clicking on a project article opens the expanded modal via Portal in document.body with high z-index
     const projectCard = container.querySelector("article");
@@ -388,18 +393,20 @@ describe("React Portfolio Components", () => {
     expect(stepBtns.length).toBe(4);
     expect(stepBtns[0].getAttribute("aria-pressed")).toBe("true");
 
-    const inspector = container.querySelector("[data-testid='sdd-harness-inspector']") as HTMLElement | null;
-    expect(inspector).not.toBeNull();
-    expect(inspector?.className).toContain("dark");
-    expect(inspector?.textContent).toContain("specs/01-analisis/SPEC-01.md");
+    const blueprint = container.querySelector("[data-testid='sdd-blueprint-sheet']") as HTMLElement | null;
+    expect(blueprint).not.toBeNull();
+    expect(blueprint?.className).not.toContain("dark ");
+    expect(blueprint?.querySelector("pre")).toBeNull();
+    expect(blueprint?.textContent).toContain("specs/01-analisis/SPEC-01.md");
+    expect(blueprint?.textContent).toContain("Alcance & Métricas");
 
     await act(async () => {
       stepBtns[3].click();
     });
 
     expect(stepBtns[3].getAttribute("aria-pressed")).toBe("true");
-    expect(inspector?.textContent).toContain("tests/*.test.ts & src/");
-    expect(inspector?.textContent).toContain("harness.verify");
+    expect(blueprint?.textContent).toContain("tests/*.test.ts & src/");
+    expect(blueprint?.textContent).toContain("Guardarraíles Harness");
   });
 
   it("ExperienceTimeline renders real <strong> DOM elements and never exposes literal <strong> tags as text", async () => {

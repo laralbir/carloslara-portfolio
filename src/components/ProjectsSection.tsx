@@ -26,10 +26,18 @@ interface ProjectItem {
   featured?: boolean;
 }
 
+function getVisibleSlidesCount(): number {
+  if (typeof window === "undefined") return 3;
+  if (window.innerWidth >= 1024) return 3;
+  if (window.innerWidth >= 768) return 2;
+  return 1;
+}
+
 export const ProjectsSection: React.FC = () => {
   const { t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState<number>(() => getVisibleSlidesCount());
   const [statusAnnouncement, setStatusAnnouncement] = useState("");
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pendingTargetRef = useRef<number | null>(null);
@@ -62,6 +70,17 @@ export const ProjectsSection: React.FC = () => {
       impactKey: "projects.personal5.impact",
       githubUrl: "https://github.com/laralbir/japan-travel-tools",
       tags: ["Android Kotlin", "Jetpack Compose", "Offline-First", "Gemini AI & ML Kit OCR", "SDD & TDD"],
+      featured: true,
+    },
+    {
+      id: "personal3",
+      titleKey: "projects.personal3.title",
+      tagKey: "projects.personal3.tag",
+      problemKey: "projects.personal3.problem",
+      solutionKey: "projects.personal3.solution",
+      impactKey: "projects.personal3.impact",
+      githubUrl: "https://github.com/laralbir",
+      tags: ["Python / Flask", "PyWebView", "Kodi JSON-RPC", "Spotify API", "VU-Meter"],
       featured: true,
     },
     {
@@ -107,62 +126,81 @@ export const ProjectsSection: React.FC = () => {
       githubUrl: "https://github.com/laralbir",
       tags: ["Reverse Engineering", "Embedded Linux", "SquashFS", "Claude Code"],
     },
-    {
-      id: "personal3",
-      titleKey: "projects.personal3.title",
-      tagKey: "projects.personal3.tag",
-      problemKey: "projects.personal3.problem",
-      solutionKey: "projects.personal3.solution",
-      impactKey: "projects.personal3.impact",
-      githubUrl: "https://github.com/laralbir",
-      tags: ["Python / Flask", "PyWebView", "Kodi JSON-RPC", "Spotify API", "VU-Meter"],
-    },
   ];
 
-  const getNearestSlideIndex = useCallback((track: HTMLDivElement): number => {
-    const slides = Array.from(track.children) as HTMLElement[];
-    if (!slides.length) return 0;
+  const stepCount = Math.max(1, projects.length - visibleCount + 1);
+  const maxStepIndex = stepCount - 1;
 
-    const currentScroll = track.scrollLeft;
-    let nearestIdx = 0;
-    let minDistance = Infinity;
+  // Keep reachable step count synced with responsive breakpoint columns
+  useEffect(() => {
+    const handleResize = () => {
+      const nextVisible = getVisibleSlidesCount();
+      setVisibleCount(nextVisible);
+      const nextMax = Math.max(0, projects.length - nextVisible);
+      setActiveIndex((prev) => Math.min(prev, nextMax));
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [projects.length]);
 
-    slides.forEach((slide, idx) => {
-      const slideStart = slide.offsetLeft - track.offsetLeft;
-      const dist = Math.abs(currentScroll - slideStart);
-      if (dist < minDistance) {
-        minDistance = dist;
-        nearestIdx = idx;
+  const getNearestSlideIndex = useCallback(
+    (track: HTMLDivElement): number => {
+      const slides = Array.from(track.children) as HTMLElement[];
+      if (!slides.length) return 0;
+
+      const currentScroll = track.scrollLeft;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      let nearestIdx = 0;
+      let minDistance = Infinity;
+
+      for (let idx = 0; idx <= maxStepIndex && idx < slides.length; idx++) {
+        const slide = slides[idx];
+        const snapPos =
+          idx === maxStepIndex
+            ? maxScroll
+            : Math.min(Math.max(0, slide.offsetLeft - track.offsetLeft), maxScroll);
+        const dist = Math.abs(currentScroll - snapPos);
+        if (dist < minDistance) {
+          minDistance = dist;
+          nearestIdx = idx;
+        }
       }
-    });
 
-    return nearestIdx;
-  }, []);
+      return nearestIdx;
+    },
+    [maxStepIndex]
+  );
 
-  const formatSlideLabel = useCallback(
-    (index: number) => {
+  const formatPositionLabel = useCallback(
+    (index: number, total: number) => {
       const template = t("projects.carouselSlideLabel");
       const base = template && template !== "projects.carouselSlideLabel" ? template : "{current} de {total}";
       return base
         .replace("{current}", String(index + 1))
-        .replace("{total}", String(projects.length));
+        .replace("{total}", String(total));
     },
-    [t, projects.length]
+    [t]
   );
 
   const scrollToSlide = useCallback(
     (targetIdx: number) => {
-      const bounded = ((targetIdx % projects.length) + projects.length) % projects.length;
+      const bounded = ((targetIdx % stepCount) + stepCount) % stepCount;
       pendingTargetRef.current = bounded;
       setActiveIndex(bounded);
       lastAnnouncedRef.current = bounded;
-      setStatusAnnouncement(`${formatSlideLabel(bounded)}: ${t(projects[bounded].titleKey)}`);
+      setStatusAnnouncement(`${formatPositionLabel(bounded, stepCount)}: ${t(projects[bounded].titleKey)}`);
 
       const track = trackRef.current;
       if (!track) return;
 
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
       const slideEl = track.children[bounded] as HTMLElement | undefined;
-      const targetLeft = slideEl ? Math.max(0, slideEl.offsetLeft - track.offsetLeft) : 0;
+      const targetLeft =
+        bounded === maxStepIndex
+          ? maxScroll
+          : slideEl
+            ? Math.min(Math.max(0, slideEl.offsetLeft - track.offsetLeft), maxScroll)
+            : 0;
       const prefersReduced =
         typeof window !== "undefined" &&
         typeof window.matchMedia === "function" &&
@@ -175,7 +213,7 @@ export const ProjectsSection: React.FC = () => {
         });
       }
     },
-    [projects, formatSlideLabel, t]
+    [projects, stepCount, maxStepIndex, formatPositionLabel, t]
   );
 
   // Sync active marker on native scroll (throttled with rAF) and announce only on settle
@@ -196,7 +234,7 @@ export const ProjectsSection: React.FC = () => {
       setActiveIndex((prev) => (prev !== settled ? settled : prev));
       if (settled !== lastAnnouncedRef.current) {
         lastAnnouncedRef.current = settled;
-        setStatusAnnouncement(`${formatSlideLabel(settled)}: ${t(projects[settled].titleKey)}`);
+        setStatusAnnouncement(`${formatPositionLabel(settled, stepCount)}: ${t(projects[settled].titleKey)}`);
       }
     };
 
@@ -228,7 +266,7 @@ export const ProjectsSection: React.FC = () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (debounceTimer) clearTimeout(debounceTimer);
     };
-  }, [getNearestSlideIndex, formatSlideLabel, projects, t]);
+  }, [getNearestSlideIndex, formatPositionLabel, projects, stepCount, t]);
 
   return (
     <section id="projects" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative z-10">
@@ -262,7 +300,7 @@ export const ProjectsSection: React.FC = () => {
           {/* Previous / Next Controls placed before the track in DOM order */}
           <div className="flex items-center justify-between gap-4 mb-4">
             <span className="text-xs font-mono text-muted-foreground px-3 py-1 rounded-full bg-card/70 border border-border/60">
-              {activeIndex + 1} / {projects.length}
+              {activeIndex + 1} / {stepCount}
             </span>
 
             <div className="flex items-center gap-2">
@@ -301,7 +339,7 @@ export const ProjectsSection: React.FC = () => {
                 key={proj.id}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={formatSlideLabel(idx)}
+                aria-label={formatPositionLabel(idx, projects.length)}
                 className="projects-carousel-slide"
               >
                 <article
@@ -413,7 +451,7 @@ export const ProjectsSection: React.FC = () => {
             aria-label={t("projects.carouselMarkersAria") || "Seleccionar proyecto"}
             className="mt-6 flex items-center justify-center gap-1.5"
           >
-            {projects.map((proj, idx) => {
+            {projects.slice(0, stepCount).map((proj, idx) => {
               const isActive = idx === activeIndex;
               const goToTemplate = t("projects.carouselGoTo");
               const goToBase =
