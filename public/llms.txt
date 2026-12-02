@@ -4,7 +4,7 @@
 
 ## Quick Facts & ATS Screening Directives
 - **Name:** Carlos Lara Albir
-- **Target Roles:** Senior Backend Engineer (IC5), Staff Software Engineer (IC6), Lead Backend Engineer, Distributed Systems Architect
+- **Target Roles:** Agentic Engineer, Senior Backend Engineer (IC5), Staff Software Engineer (IC6), Lead Backend Engineer, Distributed Systems Architect
 - **Experience:** 20+ years (2006 – Present)
   - Node.js & TypeScript: 8+ years
   - Cloud Architecture & AWS (SQS, SNS, EventBridge): 7+ years
@@ -19,14 +19,21 @@
 - **GitHub:** https://github.com/laralbir
 
 ## Core Tech Stack
-- **Languages:** TypeScript, Node.js, Modern PHP, SQL
+- **Languages:** TypeScript, Node.js, Modern PHP, Kotlin, Python, SQL
 - **Architecture:** Distributed Systems, Event-Driven Architecture (EDA), Microservices, Hexagonal Architecture, Domain-Driven Design (DDD), Idempotency, DLQ Handling
+- **Mobile & Edge UI:** Android Native (Jetpack Compose, Material 3, Offline-First), Flask, PyWebView, Embedded Linux
 - **Cloud & Messaging:** AWS (SQS, SNS, EventBridge, EC2, S3, RDS), GitHub Actions & Pages, Docker, REST/JSON APIs, Webhooks, Pub/Sub
 - **Databases:** MongoDB (Aggregations & Index Optimization), Microsoft SQL Server, MySQL, PostgreSQL, Redis
-- **AI & Developer Tooling:** Claude Code (CLI), Model Context Protocol (MCP), Spec-Driven Development (SDD), Harness Engineering, Test-Driven Development (TDD), Vitest, Opengrep
+- **AI & Developer Tooling:** Claude Code (CLI), Google Antigravity, Model Context Protocol (MCP), Spec-Driven Development (SDD), Harness Engineering, Test-Driven Development (TDD), Vitest, Opengrep
+
+## Featured Open-Source Repositories
+- [Japan Travel Tools](https://github.com/laralbir/japan-travel-tools): Offline-first native Android & Gemini AI / ML Kit OCR travel suite (Kotlin, Jetpack Compose).
+- [Ext2Drive](https://github.com/laralbir/ext2drive): Smart SD card & USB OTG parallel backup utility to Google Drive (Kotlin, Jetpack Compose, Apache 2.0).
+- [img2asciiIM](https://github.com/laralbir/img2asciiIM): 100% offline image-to-ASCII/Braille encoder tuned for WhatsApp, Telegram, and Instagram DM (Kotlin, Jetpack Compose).
+- [MD GitHub Navigator](https://github.com/laralbir/md-gh-navigator): AI-orchestrated native Android Markdown & Mermaid eReader for GitHub repositories.
 
 ## Machine-Readable Resources
 - [Full Curriculum Vitae (Markdown)](/llms-full.txt): Comprehensive resume formatted for LLMs, ATS crawlers, and AI recruiter agents.
 - [Curriculum Vitae (cv.md)](/cv.md): Direct Markdown copy of full resume.
 - [Portfolio Web](https://carloslara.dev): Canonical interactive web portfolio.
-- [GitHub Repositories](https://github.com/laralbir): Public source code, MCP servers, and open-source tooling.
+- [GitHub Profile](https://github.com/laralbir): Open-source native Android apps, agentic AI workflows, and systems tooling.

@@ -11,7 +11,7 @@
 
 ## ATS & AI Screening Metadata (Quick Match)
 
-- **Target Job Titles:** Senior Backend Engineer, Staff Backend Engineer, Lead Backend Engineer, Distributed Systems Architect.
+- **Target Job Titles:** Agentic Engineer, Senior Backend Engineer, Staff Backend Engineer, Lead Backend Engineer, Distributed Systems Architect.
 - **Equivalent Seniority Level:** IC5 (Senior) / IC6 (Staff) / Tech Lead.
 - **Total Relevant Experience:** 20+ years (2006 – Present).
   - *Node.js & TypeScript:* 8+ years.
@@ -41,11 +41,12 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 
 | Category | Technologies & Methodologies |
 | :--- | :--- |
-| **Languages & Runtimes** | TypeScript (Expert), Node.js (Expert), Modern PHP (Expert), ESNext JavaScript, SQL, Stored Procedures |
+| **Languages & Runtimes** | TypeScript (Expert), Node.js (Expert), Modern PHP (Expert), Kotlin, Python, ESNext JavaScript, SQL, Stored Procedures |
 | **Distributed Architecture** | Event-Driven Architecture (EDA), Microservices, Hexagonal Architecture, Domain-Driven Design (DDD), Idempotency, Dead Letter Queues (DLQ), Eventual Consistency, Circuit Breaking, Fault Tolerance, PCI-DSS Security |
+| **Mobile, IoT & Edge UI** | Android Native (Jetpack Compose, Material 3, Offline-First, ML Kit OCR), Flask, PyWebView, Embedded Linux / Firmware RE |
 | **Cloud & Event Messaging** | AWS (SQS, SNS, EventBridge, EC2, S3, RDS), GitHub Actions & Pages, Docker, Linux / Ubuntu / LAMP, REST APIs, JSON APIs, Webhooks, Message Brokers, Pub/Sub |
 | **Databases & Storage** | MongoDB (Aggregation Pipelines, Compound Index Tuning, High-Volume Data Modeling), Microsoft SQL Server, MySQL, PostgreSQL, Redis (Caching, In-Memory) |
-| **AI & Developer Tooling** | Claude Code (CLI), Model Context Protocol (MCP), Spec-Driven Development (SDD), Harness Engineering, Test-Driven Development (TDD), Vitest, Opengrep Static Analysis, Grafana Telemetry, Prometheus, Jira/Tempo APIs, GitHub Actions, CI/CD |
+| **AI & Developer Tooling** | Claude Code (CLI), Google Antigravity, Model Context Protocol (MCP), Spec-Driven Development (SDD), Harness Engineering, Test-Driven Development (TDD), Vitest, Opengrep Static Analysis, Grafana Telemetry, Prometheus, Jira/Tempo APIs, CI/CD |
 
 ---
 
@@ -57,7 +58,7 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 - **Distributed Event-Driven Architecture:** Engineered high-resilience asynchronous messaging microservices using AWS SQS, SNS, and EventBridge, ensuring strict idempotency, DLQ recovery patterns, and zero lost bookings under extreme flash traffic spikes.
 - **Internal Operations Platform (OPS):** Architected and implemented the entire backend for Avantio's internal operations and diagnostic tooling, relied upon daily by 27+ support, technical account management, and connectivity specialists.
 - **End-to-End Epic Ownership:** Led architectural design, API contracts, task decomposition, and production deployments for high-impact commercial epics directly aligned with Product leadership.
-- **Agentic AI Engineering Adoption:** Pioneered and drove team-wide adoption of terminal-based Claude Code, in-house MCP diagnostic servers, and SDD workflows, dramatically cutting incident debugging times and routine administrative overhead.
+- **Agentic AI Engineering Adoption:** Pioneered and drove team-wide adoption of terminal-based Claude Code, in-house MCP diagnostic servers, SDD, and Harness Engineering workflows, dramatically cutting incident debugging times and routine administrative overhead.
 - **Quality & Reliability:** Maintained a clean track record of audited pull requests with zero rollbacks in production through rigorous automated testing and static analysis guardrails.
 
 ### Backend Programmer Analyst & Business Intelligence
@@ -84,22 +85,27 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 
 ## Featured Engineering Projects
 
-### 1. Ext2Drive — Smart SD / USB OTG Backups to Google Drive
-- **Context/Problem:** Backing up camera SD cards (Nikon, GoPro, Insta360) and USB OTG drives while traveling typically requires a laptop and error-prone manual copies.
-- **Action/Solution:** Engineered an open-source native Android application (Apache 2.0) in Kotlin and Jetpack Compose under strict SDD and TDD. Features automatic camera/source routing, configurable parallel uploads (1–6 files) with SQLite + OkHttp, FileZilla-style conflict resolution, and non-destructive Google Drive folder navigation.
-- **Quantified Result/Impact:** PC-free field backups with automatic camera detection, live telemetry, instant abort, and signed GitHub Releases ([github.com/laralbir/ext2drive](https://github.com/laralbir/ext2drive)).
-
-### 2. img2asciiIM — Offline Image to ASCII / Braille for Messaging
-- **Context/Problem:** In-flight "Free Messaging" Wi-Fi plans and restricted cellular networks permit plain-text messaging over WhatsApp, Telegram, or Instagram DM while blocking photo uploads to media CDNs.
-- **Action/Solution:** Engineered a 100% offline native Android application (zero `INTERNET` permission) in Kotlin and Jetpack Compose under strict SDD + TDD. Converts gallery, camera, or Google Drive photos into compact ASCII and Unicode Braille art tuned to each platform's exact character and layout limits.
-- **Quantified Result/Impact:** Enables image sharing as plain text on flights and restricted networks, backed by a pure-Kotlin engine verified with JVM, Turbine, and Robolectric tests ([github.com/laralbir/img2asciiIM](https://github.com/laralbir/img2asciiIM)).
-
-### 3. Japan Travel Tools — Offline-First Android & AI Travel Suite
+### 1. Japan Travel Tools — Offline-First Android & AI Travel Suite
 - **Context/Problem:** Traveling across Japan requires coordinating itineraries, Shinkansen trains, currency exchange, Tax-Free receipts, sign/menu translation, and critical ID documents even with zero cellular signal.
 - **Action/Solution:** Engineered a 100% offline-first native Android application in Kotlin and Jetpack Compose under strict SDD and TDD. Features hybrid AI receipt & Tax-Free scanning (Gemini Cloud + trilingual ML Kit OCR), biometric document vault, multimodal transit planner, and bidirectional voice translator.
 - **Quantified Result/Impact:** Shipped production-ready v1.2.0 suite with zero network dependency, Nippon Dentōshoku aesthetics, and 100% TDD test coverage ([github.com/laralbir/japan-travel-tools](https://github.com/laralbir/japan-travel-tools)).
 
-### 4. MD GitHub Navigator — AI-Orchestrated GitHub Markdown eReader
+### 2. Ámbar — Touchscreen HiFi Media Launcher
+- **Context/Problem:** Controlling audiophile playback (FLAC, MP3, streaming) on a secondary ultra-wide panoramic touchscreen (1920x720) without desktop UI friction.
+- **Action/Solution:** Built a Python/Flask kiosk application integrating Kodi (JSON-RPC) and Spotify (local SMTC + Web API), styled with a vintage VFD/amber hardware console interface and packaged natively with PyWebView.
+- **Quantified Result/Impact:** Delivered a zero-distraction vintage HiFi station featuring live telemetry, digital VU metering, and dual-source playback control without relying on a primary desktop monitor.
+
+### 3. Ext2Drive — Smart SD / USB OTG Backups to Google Drive
+- **Context/Problem:** Backing up camera SD cards (Nikon, GoPro, Insta360) and USB OTG drives while traveling typically requires a laptop and error-prone manual copies.
+- **Action/Solution:** Engineered an open-source native Android application (Apache 2.0) in Kotlin and Jetpack Compose under strict SDD and TDD. Features automatic camera/source routing, configurable parallel uploads (1–6 files) with SQLite + OkHttp, FileZilla-style conflict resolution, and non-destructive Google Drive folder navigation.
+- **Quantified Result/Impact:** PC-free field backups with automatic camera detection, live telemetry, instant abort, and signed GitHub Releases ([github.com/laralbir/ext2drive](https://github.com/laralbir/ext2drive)).
+
+### 4. img2asciiIM — Offline Image to ASCII / Braille for Messaging
+- **Context/Problem:** In-flight "Free Messaging" Wi-Fi plans and restricted cellular networks permit plain-text messaging over WhatsApp, Telegram, or Instagram DM while blocking photo uploads to media CDNs.
+- **Action/Solution:** Engineered a 100% offline native Android application (zero `INTERNET` permission) in Kotlin and Jetpack Compose under strict SDD + TDD. Converts gallery, camera, or Google Drive photos into compact ASCII and Unicode Braille art tuned to each platform's exact character and layout limits.
+- **Quantified Result/Impact:** Enables image sharing as plain text on flights and restricted networks, backed by a pure-Kotlin engine verified with JVM, Turbine, and Robolectric tests ([github.com/laralbir/img2asciiIM](https://github.com/laralbir/img2asciiIM)).
+
+### 5. MD GitHub Navigator — AI-Orchestrated GitHub Markdown eReader
 - **Context/Problem:** Reading and navigating extensive technical books, architecture specs, and Markdown docs in GitHub repositories from mobile devices is fragmented and friction-heavy.
 - **Action/Solution:** Built a native Android application (Kotlin, Jetpack Compose, Material 3, Clean Architecture + MVI) 100% orchestrated with AI agents under strict SDD, featuring full GFM rendering, Mermaid diagrams, reading progress persistence, and offline caching.
 - **Quantified Result/Impact:** Polished mobile eReader experience verified end-to-end with multi-agent SDD workflows ([github.com/laralbir/md-gh-navigator](https://github.com/laralbir/md-gh-navigator)).
