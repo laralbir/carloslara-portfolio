@@ -343,17 +343,7 @@ export const ProjectsSection: React.FC = () => {
                 className="projects-carousel-slide"
               >
                 <article
-                  onClick={() => setSelectedProject(proj)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setSelectedProject(proj);
-                    }
-                  }}
-                  aria-label={`Ver ficha detallada de ${t(proj.titleKey)}`}
-                  className="h-full p-6 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md hover:border-primary/60 transition-all card-hover flex flex-col justify-between text-left group relative overflow-hidden cursor-pointer select-none shadow-md hover:shadow-xl"
+                  className="h-full p-6 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md hover:border-primary/60 transition-all card-hover flex flex-col justify-between text-left group relative overflow-hidden select-none shadow-md hover:shadow-xl"
                 >
                   <div>
                     {/* Category Pill & Expand Hint */}
@@ -363,7 +353,7 @@ export const ProjectsSection: React.FC = () => {
                       </span>
                       <div className="flex items-center gap-1.5">
                         {proj.featured && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 dark:text-amber-400 font-semibold">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-semibold">
                             {t("projects.featured") || "★ Destacado"}
                           </span>
                         )}
@@ -414,18 +404,22 @@ export const ProjectsSection: React.FC = () => {
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-primary group-hover:text-cyan-400 flex items-center gap-1 transition-colors">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(proj)}
+                        aria-label={`Ver ficha detallada de ${t(proj.titleKey)}`}
+                        className="text-xs font-semibold text-primary group-hover:text-primary/80 flex items-center gap-1 transition-colors cursor-pointer after:content-[''] after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-md"
+                      >
                         <span>{t("projects.viewDetails") || "Ver ficha detallada"}</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                      </span>
+                      </button>
 
                       {proj.githubUrl && (
                         <a
                           href={proj.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="p-1.5 rounded-lg bg-card border border-border/60 hover:border-primary/50 text-muted-foreground hover:text-foreground transition-all flex items-center gap-1 text-[11px] font-mono"
+                          className="relative z-10 p-1.5 rounded-lg bg-card border border-border/60 hover:border-primary/50 text-muted-foreground hover:text-foreground transition-all flex items-center gap-1 text-[11px] font-mono"
                           aria-label={`Ver código de ${t(proj.titleKey)} en GitHub`}
                           title="Ver repositorio en GitHub"
                         >

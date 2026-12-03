@@ -167,6 +167,10 @@ export const OffTopicSection: React.FC = () => {
                         <img
                           src={card.photoUrl}
                           alt={card.title}
+                          loading="lazy"
+                          decoding="async"
+                          width={800}
+                          height={600}
                           style={{ objectPosition: card.photoPosition || "center" }}
                           className={`w-full h-full object-cover transition-transform duration-700 ${card.photoScale || "scale-100 group-hover/photo:scale-105"}`}
                           onError={(e) => {

@@ -269,11 +269,19 @@ export const HeroSection: React.FC = () => {
                   <div className="relative rounded-[calc(1.75rem-2px)] overflow-hidden bg-slate-950 aspect-[4/5]">
                     {/* High-Impact Portrait with Soft Bottom Fade Mask */}
                     <img
-                      src="/assets/carlos-lara.webp"
+                      src="/assets/carlos-lara-480.webp"
+                      srcSet="/assets/carlos-lara-480.webp 480w, /assets/carlos-lara.webp 764w"
+                      sizes="(max-width: 640px) 256px, (max-width: 768px) 288px, 320px"
+                      width={320}
+                      height={400}
+                      fetchPriority="high"
+                      decoding="async"
                       alt="Carlos Lara Albir"
                       className="w-full h-full object-cover object-top scale-[1.03] group-hover/avatar:scale-110 transition-transform duration-700 ease-out [-webkit-mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)] [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
                       onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = "/assets/carlos-lara.jpg";
+                        const img = e.currentTarget as HTMLImageElement;
+                        img.srcset = "";
+                        img.src = "/assets/carlos-lara.jpg";
                       }}
                     />
 
@@ -294,7 +302,7 @@ export const HeroSection: React.FC = () => {
 
                     {/* Top Telemetry Pill */}
                     <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between pointer-events-none">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-primary/40 text-[10px] font-mono text-primary font-bold tracking-wider uppercase shadow-md">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-teal-400/40 text-[10px] font-mono text-teal-300 font-bold tracking-wider uppercase shadow-md">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         ID // ARCHITECT
                       </span>
@@ -306,7 +314,7 @@ export const HeroSection: React.FC = () => {
                     {/* Bottom HUD Identity Bar */}
                     <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent flex items-end justify-between gap-2">
                       <div>
-                        <div className="text-sm sm:text-base font-extrabold text-white tracking-tight flex items-center gap-1.5 group-hover/avatar:text-primary transition-colors">
+                        <div className="text-sm sm:text-base font-extrabold text-white tracking-tight flex items-center gap-1.5 group-hover/avatar:text-teal-300 transition-colors">
                           <span>Carlos Lara Albir</span>
                         </div>
                         <div className="text-[10px] sm:text-[11px] font-mono text-cyan-300/90">
@@ -314,7 +322,7 @@ export const HeroSection: React.FC = () => {
                         </div>
                       </div>
                       <div className="flex flex-col items-end shrink-0">
-                        <span className="px-2 py-0.5 rounded-md bg-primary/20 border border-primary/50 text-[10px] font-mono text-primary font-bold">
+                        <span className="px-2 py-0.5 rounded-md bg-teal-400/20 border border-teal-400/50 text-[10px] font-mono text-teal-300 font-bold">
                           + INFO
                         </span>
                       </div>

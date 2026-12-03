@@ -217,12 +217,24 @@ describe("React Portfolio Components", () => {
     });
     expect(markers[3].getAttribute("aria-current")).toBe("true");
 
-    // Clicking on a project article opens the expanded modal via Portal in document.body with high z-index
-    const projectCard = container.querySelector("article");
-    expect(projectCard).not.toBeNull();
+    // Clicking on a project detail button opens the expanded modal via Portal in document.body with high z-index
+    const projectCards = Array.from(container.querySelectorAll("article"));
+    expect(projectCards.length).toBeGreaterThan(0);
+    for (const card of projectCards) {
+      expect(card.getAttribute("role")).not.toBe("button");
+      expect(card.getAttribute("tabindex")).not.toBe("0");
+    }
+
+    const detailButton = projectCards[0].querySelector("button[type='button']") as HTMLButtonElement | null;
+    expect(detailButton).not.toBeNull();
+    expect(detailButton?.getAttribute("aria-label")).toMatch(/Ver ficha detallada/i);
+
+    const githubLink = projectCards[0].querySelector("a[href*='github.com']") as HTMLAnchorElement | null;
+    expect(githubLink).not.toBeNull();
+    expect(githubLink?.closest("button")).toBeNull();
 
     await act(async () => {
-      projectCard?.click();
+      detailButton?.click();
     });
 
     const projectModalOverlay = document.body.querySelector("[data-testid='project-detail-modal']") as HTMLElement | null;

@@ -45,6 +45,7 @@
   --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
   --bg-badge: rgba(0, 187, 167, 0.08);
+  --accent-primary: #007065;
   --bg-code: #f8fafc;
 
   --border-subtle: rgba(0, 0, 0, 0.05);
@@ -78,6 +79,7 @@
   --bg-card: rgba(24, 24, 27, 0.75);
   --bg-card-hover: rgba(33, 33, 36, 0.9);
   --bg-badge: rgba(0, 187, 167, 0.12);
+  --accent-primary: #00bba7;
   --bg-code: #0b0b0d;
 
   --border-subtle: rgba(255, 255, 255, 0.05);

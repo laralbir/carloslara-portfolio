@@ -58,9 +58,9 @@ export const Footer: React.FC = () => {
 
           {/* Quick Nav */}
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold mb-4">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold mb-4">
               {t("footer.navTitle") || "Navegación"}
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <a href="#about" className="hover:text-primary transition-colors">
@@ -97,10 +97,10 @@ export const Footer: React.FC = () => {
 
           {/* AI & Machine-Readable Resumes */}
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold mb-4 flex items-center gap-1.5">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold mb-4 flex items-center gap-1.5">
               <Bot className="w-3.5 h-3.5 text-primary" />
               <span>{t("footer.aiTitle") || "Machine-Readable (AI)"}</span>
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-muted-foreground font-mono text-xs">
               <li>
                 <a
@@ -160,8 +160,8 @@ export const Footer: React.FC = () => {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 text-emerald-400 font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
               <span>{t("footer.edgePowered") || "GitHub Pages"}</span>
             </span>
             <button

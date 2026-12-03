@@ -84,65 +84,60 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onWelcomeComplete 
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Phase 0: Badge pill */}
-          {phase >= 0 && (
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs sm:text-sm font-mono mb-6"
-            >
-              <Cpu className="h-4 w-4 animate-spin text-primary" style={{ animationDuration: "6s" }} />
-              <span>{welcomeMessages[phase % welcomeMessages.length]}</span>
-            </motion.div>
-          )}
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs sm:text-sm font-mono mb-6"
+          >
+            <Cpu className="h-4 w-4 animate-spin text-primary" style={{ animationDuration: "6s" }} />
+            <span>{welcomeMessages[phase % welcomeMessages.length]}</span>
+          </motion.div>
 
-          {/* Phase 1: Name and greeting */}
-          {phase >= 1 && (
-            <motion.div
-              initial={{ y: 25, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-3"
-            >
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight">
-                <span className="text-foreground">Carlos Lara Albir</span>
-              </h1>
-              <div className="text-lg sm:text-2xl font-mono text-primary font-medium tracking-wide">
-                Agentic Engineer &amp; Senior Backend Architect
-              </div>
-            </motion.div>
-          )}
+          {/* Phase 1: Name and greeting (always mounted to prevent CLS) */}
+          <motion.div
+            initial={false}
+            animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : 12 }}
+            transition={{ duration: 0.5 }}
+            aria-hidden={phase < 1}
+            className="space-y-3"
+          >
+            <p className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight">
+              <span className="text-foreground">Carlos Lara Albir</span>
+            </p>
+            <div className="text-lg sm:text-2xl font-mono text-primary font-medium tracking-wide">
+              Agentic Engineer &amp; Senior Backend Architect
+            </div>
+          </motion.div>
 
-          {/* Phase 2: Terminal URL typing */}
-          {phase >= 2 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="mt-6"
-            >
-              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border/80 bg-card/80 backdrop-blur-md font-mono text-sm sm:text-base text-cyan-400 shadow-xl">
-                <Terminal className="h-4 w-4 text-primary" />
-                <span>{typedText}</span>
-                <span className="w-2 h-4 bg-primary inline-block animate-pulse" />
-              </div>
-            </motion.div>
-          )}
+          {/* Phase 2: Terminal URL typing (always mounted to prevent CLS) */}
+          <motion.div
+            initial={false}
+            animate={{ opacity: phase >= 2 ? 1 : 0, y: phase >= 2 ? 0 : 12 }}
+            transition={{ duration: 0.4 }}
+            aria-hidden={phase < 2}
+            className="mt-6"
+          >
+            <div className="inline-flex items-center justify-center min-w-[240px] gap-2 px-5 py-2.5 rounded-xl border border-border/80 bg-card/80 backdrop-blur-md font-mono text-sm sm:text-base text-cyan-700 dark:text-cyan-400 shadow-xl">
+              <Terminal className="h-4 w-4 text-primary shrink-0" />
+              <span>{typedText || domainUrl}</span>
+              <span className="w-2 h-4 bg-primary inline-block animate-pulse shrink-0" />
+            </div>
+          </motion.div>
 
-          {/* Phase 3: Progress indicator */}
-          {phase >= 3 && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="mt-8"
-            >
-              <div className="h-1 w-24 mx-auto rounded-full bg-gradient-to-r from-primary via-cyan-400 to-primary animate-pulse" />
-              <p className="mt-3 text-xs font-mono text-muted-foreground">
-                {t("welcome.telemetry") || "Initializing high-availability telemetry..."}
-              </p>
-            </motion.div>
-          )}
+          {/* Phase 3: Progress indicator (always mounted to prevent CLS) */}
+          <motion.div
+            initial={false}
+            animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 10 }}
+            transition={{ duration: 0.4 }}
+            aria-hidden={phase < 3}
+            className="mt-8"
+          >
+            <div className="h-1 w-24 mx-auto rounded-full bg-gradient-to-r from-primary via-cyan-400 to-primary animate-pulse" />
+            <p className="mt-3 text-xs font-mono text-muted-foreground">
+              {t("welcome.telemetry") || "Initializing high-availability telemetry..."}
+            </p>
+          </motion.div>
         </motion.div>
       </div>
     </AnimatePresence>
