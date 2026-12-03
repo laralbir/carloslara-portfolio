@@ -720,6 +720,9 @@ describe("React Portfolio Components", () => {
     await act(async () => {
       arcadeToggle?.click();
     });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
 
     // ZX Spectrum ASCII Arcade is now rendered inside the terminal
     const spectrumScreen = container.querySelector("[data-testid='zx-spectrum-arcade']");

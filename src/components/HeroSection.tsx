@@ -23,7 +23,10 @@ import {
   Gamepad2,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { ZxSpectrumArcade } from "./ZxSpectrumArcade";
+
+const ZxSpectrumArcade = React.lazy(() =>
+  import("./ZxSpectrumArcade").then((m) => ({ default: m.ZxSpectrumArcade }))
+);
 
 export const HeroSection: React.FC = () => {
   const { t } = useLanguage();
@@ -365,10 +368,18 @@ export const HeroSection: React.FC = () => {
 
                 {/* Code Terminal Output OR ZX Spectrum 48K ASCII Arcade */}
                 {isArcadeMode ? (
-                  <ZxSpectrumArcade
-                    initialMode={arcadeInitialGame}
-                    onExit={() => setIsArcadeMode(false)}
-                  />
+                  <React.Suspense
+                    fallback={
+                      <div className="h-[305px] sm:h-[310px] rounded-xl bg-background/85 border border-border/40 flex items-center justify-center font-mono text-xs text-primary">
+                        Loading ZX Spectrum 48K ROM...
+                      </div>
+                    }
+                  >
+                    <ZxSpectrumArcade
+                      initialMode={arcadeInitialGame}
+                      onExit={() => setIsArcadeMode(false)}
+                    />
+                  </React.Suspense>
                 ) : (
                   <div
                     data-testid="terminal-scroll-body"

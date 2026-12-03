@@ -205,8 +205,93 @@ describe("PageSpeed Insights A11y, Agentic Navigation & Performance Guards", () 
     expect(src).toContain("text-cyan-700 dark:text-cyan-400");
   });
 
-  it("vite.config.ts enables source maps for first-party JS bundles", () => {
+  it("vite.config.ts enables source maps, async CSS transformation, and optimal manualChunks splitting", () => {
     const viteConfig = readFile("vite.config.ts");
     expect(viteConfig).toContain("sourcemap: true");
+    expect(viteConfig).toContain("asyncCssPlugin");
+    expect(viteConfig).toContain("manualChunks");
+    expect(viteConfig).toContain("'icons'");
+  });
+
+  it("ProjectsSection and EducationSection keep badges single-line with flex-wrap so labels never split awkwardly", async () => {
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MotionConfig reducedMotion="user">
+          <ThemeProvider>
+            <LanguageProvider>
+              <ProjectsSection />
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionConfig>
+      );
+    });
+
+    const articles = Array.from(container.querySelectorAll("article"));
+    expect(articles.length).toBe(6);
+
+    for (const article of articles) {
+      const spans = Array.from(article.querySelectorAll("span"));
+      const featuredBadge = spans.find((s) => s.textContent?.includes("Destacado"));
+      if (featuredBadge) {
+        expect(featuredBadge.className).toContain("whitespace-nowrap");
+        expect(featuredBadge.className).toContain("shrink-0");
+        expect(featuredBadge.parentElement?.className).toContain("flex-wrap");
+      }
+      const categoryBadge = spans.find((s) => s.className.includes("bg-primary/10"));
+      expect(categoryBadge).toBeDefined();
+      expect(categoryBadge?.className).toContain("whitespace-nowrap");
+    }
+
+    const eduSrc = readFile("src/components/EducationSection.tsx");
+    expect(eduSrc).toContain("whitespace-nowrap");
+  });
+
+  it("index.html embeds critical pre-paint shell inside #root without duplicate <h1> or breaking <noscript>", () => {
+    const html = readFile("index.html");
+    expect(html).toContain('<style id="critical-shell-css">');
+    expect(html).toContain('class="prepaint-shell"');
+    expect(html).toContain('id="ps-pill"');
+    expect(html).toContain('id="ps-foot"');
+
+    // No <h1> inside critical #root shell
+    const rootDivMatch = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<script>/);
+    expect(rootDivMatch).not.toBeNull();
+    expect(rootDivMatch![1]).not.toContain("<h1");
+    expect(rootDivMatch![1]).toContain("Carlos Lara Albir");
+
+    const noscriptMatch = html.match(/<noscript>([\s\S]*?)<\/noscript>/);
+    expect(noscriptMatch).not.toBeNull();
+    expect(noscriptMatch![1]).toContain("<main");
+  });
+
+  it("WelcomeScreen runs without framer-motion and starts immediately opaque for zero-flicker hydration", async () => {
+    const welcomeSrc = readFile("src/components/WelcomeScreen.tsx");
+    expect(welcomeSrc).not.toContain("framer-motion");
+
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <ThemeProvider>
+          <LanguageProvider>
+            <WelcomeScreen onWelcomeComplete={() => {}} />
+          </LanguageProvider>
+        </ThemeProvider>
+      );
+    });
+
+    const innerCard = container.querySelector(".opacity-100");
+    expect(innerCard).not.toBeNull();
+    expect(container.textContent).toContain("https://carloslara.dev");
+  });
+
+  it("HeroSection and OffTopicSection code-split heavy easter egg components via React.lazy", () => {
+    const heroSrc = readFile("src/components/HeroSection.tsx");
+    expect(heroSrc).toMatch(/React\.lazy\(\(\)\s*=>\s*import\(["']\.\/ZxSpectrumArcade["']\)/);
+
+    const offTopicSrc = readFile("src/components/offtopic/OffTopicSection.tsx");
+    expect(offTopicSrc).toMatch(/React\.lazy\(\(\)\s*=>\s*import\(["']\.\/ArcheryGame["']\)/);
+    expect(offTopicSrc).toMatch(/React\.lazy\(\(\)\s*=>\s*import\(["']\.\/HifiPlayer["']\)/);
+    expect(offTopicSrc).toMatch(/React\.lazy\(\(\)\s*=>\s*import\(["']\.\/MotoThrottle["']\)/);
   });
 });

@@ -107,7 +107,7 @@ export const EducationSection: React.FC = () => {
                       <span>{t(item.tagKey)}</span>
                     </span>
 
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-primary/10 border border-primary/20 text-primary font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-primary/10 border border-primary/20 text-primary font-semibold whitespace-nowrap max-w-full truncate">
                       {t(item.institutionKey)}
                     </span>
                   </div>

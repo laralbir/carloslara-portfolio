@@ -10,10 +10,17 @@ import {
   ArrowLeft,
   RotateCcw,
 } from "lucide-react";
-import { ArcheryGame } from "./ArcheryGame";
-import { HifiPlayer } from "./HifiPlayer";
-import { MotoThrottle } from "./MotoThrottle";
 import { useLanguage } from "@/context/LanguageContext";
+
+const ArcheryGame = React.lazy(() =>
+  import("./ArcheryGame").then((m) => ({ default: m.ArcheryGame }))
+);
+const HifiPlayer = React.lazy(() =>
+  import("./HifiPlayer").then((m) => ({ default: m.HifiPlayer }))
+);
+const MotoThrottle = React.lazy(() =>
+  import("./MotoThrottle").then((m) => ({ default: m.MotoThrottle }))
+);
 
 interface OffTopicCardData {
   id: "archery" | "hifi" | "moto";
@@ -205,9 +212,17 @@ export const OffTopicSection: React.FC = () => {
                         transition={{ duration: 0.35 }}
                         className="relative"
                       >
-                        {card.id === "archery" && <ArcheryGame />}
-                        {card.id === "hifi" && <HifiPlayer />}
-                        {card.id === "moto" && <MotoThrottle />}
+                        <React.Suspense
+                          fallback={
+                            <div className="h-64 rounded-2xl bg-card/60 border border-border/70 flex items-center justify-center font-mono text-xs text-muted-foreground">
+                              Loading...
+                            </div>
+                          }
+                        >
+                          {card.id === "archery" && <ArcheryGame />}
+                          {card.id === "hifi" && <HifiPlayer />}
+                          {card.id === "moto" && <MotoThrottle />}
+                        </React.Suspense>
 
                         {/* Return to Photo Bar */}
                         <div className="mt-2 text-center">

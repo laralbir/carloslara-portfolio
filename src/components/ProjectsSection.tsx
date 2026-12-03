@@ -347,20 +347,20 @@ export const ProjectsSection: React.FC = () => {
                 >
                   <div>
                     {/* Category Pill & Expand Hint */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium">
-                        {t(proj.tagKey)}
-                      </span>
-                      <div className="flex items-center gap-1.5">
+                    <div className="flex items-start justify-between gap-2 mb-3">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                         {proj.featured && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-semibold">
+                          <span className="inline-flex items-center text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-semibold whitespace-nowrap shrink-0">
                             {t("projects.featured") || "★ Destacado"}
                           </span>
                         )}
-                        <span className="p-1 rounded-full text-muted-foreground group-hover:text-primary transition-colors">
-                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <span className="inline-flex items-center text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium whitespace-nowrap max-w-full truncate">
+                          {t(proj.tagKey)}
                         </span>
                       </div>
+                      <span className="p-1 rounded-full text-muted-foreground group-hover:text-primary transition-colors shrink-0">
+                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </span>
                     </div>
 
                     {/* Title */}
