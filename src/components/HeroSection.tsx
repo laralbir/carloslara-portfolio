@@ -185,7 +185,7 @@ export const HeroSection: React.FC = () => {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-muted-foreground mt-6 leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-muted-foreground mt-6 leading-relaxed max-w-2xl">
               {t("hero.subtitle") ||
                 "Más de 20 años diseñando arquitecturas distribuidas de alta concurrencia que no se caen con tráfico real. Hoy multiplico esa experiencia con ingeniería agéntica e IA: Claude Code en la terminal, servidores MCP propios y Spec-Driven Development estricto."}
             </p>

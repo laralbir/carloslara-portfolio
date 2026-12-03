@@ -267,6 +267,14 @@ describe("PageSpeed Insights A11y, Agentic Navigation & Performance Guards", () 
     expect(shellSlice).not.toContain("<h1");
     expect(shellSlice).toContain("Carlos Lara Albir");
 
+    const summaryMatch = html.match(/<p id="ps-summary"[^>]*>([\s\S]*?)<\/p>/);
+    expect(summaryMatch).not.toBeNull();
+    expect(summaryMatch![1].trim().length).toBeGreaterThanOrEqual(350);
+    expect(html).toContain("font-size:1.125rem;line-height:1.7");
+    expect(html).toContain("white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;min-height:2rem");
+    expect(html).toContain("font-family:system-ui,-apple-system,BlinkMacSystemFont");
+    expect(html).toContain("!important");
+
     const noscriptMatch = html.match(/<noscript>([\s\S]*?)<\/noscript>/);
     expect(noscriptMatch).not.toBeNull();
     expect(noscriptMatch![1]).toContain("<main");
@@ -338,10 +346,11 @@ describe("PageSpeed Insights A11y, Agentic Navigation & Performance Guards", () 
     expect(shell.style.display).toBe("none");
   });
 
-  it("HeroSection left bio column uses initial={false} to avoid delaying LCP", () => {
+  it("HeroSection left bio column uses initial={false} and compact subtitle size strictly smaller than #ps-summary", () => {
     const heroSrc = readFile("src/components/HeroSection.tsx");
     expect(heroSrc).not.toContain("initial={{ opacity: 0, y: 25 }}");
     expect(heroSrc).toContain("initial={false}");
+    expect(heroSrc).toContain("text-sm sm:text-base text-muted-foreground mt-6 leading-relaxed max-w-2xl");
   });
 
   it("ContactSection displays concise non-truncated location across ES/EN/VA", async () => {
