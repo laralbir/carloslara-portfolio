@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Terminal, FastForward, Cpu } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -11,6 +11,12 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onWelcomeComplete 
   const [exitAnimation, setExitAnimation] = useState(false);
   const [typedText, setTypedText] = useState("");
   const { t } = useLanguage();
+  const [adoptsExternalShell] = useState<boolean>(() => {
+    if (typeof document === "undefined") return false;
+    const shell = document.getElementById("prepaint-shell");
+    return Boolean(shell && shell.style.display !== "none");
+  });
+  const doneTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const domainUrl = "https://carloslara.dev";
 
@@ -20,42 +26,84 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onWelcomeComplete 
     t("welcome.msg3") || "SDD & Harness Engineering · 0 Reverts",
   ];
 
+  // Keep #ps-pill rotating across messages while leaving #ps-summary untouched (preserves 0.8s LCP)
   useEffect(() => {
+    if (!adoptsExternalShell || typeof document === "undefined") return;
+    const pill = document.getElementById("ps-pill");
+    if (pill) {
+      pill.textContent = welcomeMessages[phase % welcomeMessages.length];
+    }
+  }, [adoptsExternalShell, phase, welcomeMessages]);
+
+  useEffect(() => {
+    const dismissExternalShell = (delayMs: number) => {
+      const shell = typeof document !== "undefined" ? document.getElementById("prepaint-shell") : null;
+      if (shell) {
+        shell.style.opacity = "0";
+        shell.style.transform = "translateY(-16px) scale(0.98)";
+        shell.style.pointerEvents = "none";
+      }
+      if (doneTimerRef.current) clearTimeout(doneTimerRef.current);
+      doneTimerRef.current = setTimeout(() => {
+        if (shell) shell.style.display = "none";
+        onWelcomeComplete();
+      }, delayMs);
+    };
+
     const p1 = setTimeout(() => setPhase(1), 600);
     const p2 = setTimeout(() => setPhase(2), 1400);
     const p3 = setTimeout(() => setPhase(3), 2200);
     const finish = setTimeout(() => {
-      setExitAnimation(true);
-      setTimeout(onWelcomeComplete, 800);
+      if (adoptsExternalShell) {
+        dismissExternalShell(800);
+      } else {
+        setExitAnimation(true);
+        doneTimerRef.current = setTimeout(onWelcomeComplete, 800);
+      }
     }, 4500);
+
+    const externalSkipBtn =
+      adoptsExternalShell && typeof document !== "undefined"
+        ? document.getElementById("ps-skip")
+        : null;
+    const onExternalSkip = () => {
+      clearTimeout(finish);
+      dismissExternalShell(400);
+    };
+    externalSkipBtn?.addEventListener("click", onExternalSkip);
 
     return () => {
       clearTimeout(p1);
       clearTimeout(p2);
       clearTimeout(p3);
       clearTimeout(finish);
+      if (doneTimerRef.current) clearTimeout(doneTimerRef.current);
+      externalSkipBtn?.removeEventListener("click", onExternalSkip);
     };
-  }, [onWelcomeComplete]);
+  }, [adoptsExternalShell, onWelcomeComplete]);
 
   useEffect(() => {
-    if (phase >= 2) {
-      let i = 0;
-      const timer = setInterval(() => {
-        if (i <= domainUrl.length) {
-          setTypedText(domainUrl.substring(0, i));
-          i++;
-        } else {
-          clearInterval(timer);
-        }
-      }, 35);
-      return () => clearInterval(timer);
-    }
-  }, [phase]);
+    if (adoptsExternalShell || phase < 2) return;
+    let i = 0;
+    const timer = setInterval(() => {
+      if (i <= domainUrl.length) {
+        setTypedText(domainUrl.substring(0, i));
+        i++;
+      } else {
+        clearInterval(timer);
+      }
+    }, 35);
+    return () => clearInterval(timer);
+  }, [adoptsExternalShell, phase]);
 
   const handleSkip = () => {
     setExitAnimation(true);
-    setTimeout(onWelcomeComplete, 400);
+    doneTimerRef.current = setTimeout(onWelcomeComplete, 400);
   };
+
+  if (adoptsExternalShell) {
+    return null;
+  }
 
   return (
     <div className="fixed inset-0 z-[110] overflow-hidden bg-background flex items-center justify-center p-4">
@@ -75,7 +123,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onWelcomeComplete 
         <div className="absolute bottom-1/3 right-1/4 w-80 h-80 rounded-full blur-[100px] bg-cyan-500/20 animate-pulse-subtle" />
       </div>
 
-      {/* Rendered immediately opaque for seamless zero-flicker handoff from .prepaint-shell */}
+      {/* Rendered immediately opaque for standalone fallback */}
       <div
         className={`w-full max-w-2xl mx-auto text-center px-4 transition-all duration-500 ${
           exitAnimation

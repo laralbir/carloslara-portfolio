@@ -11,6 +11,7 @@ import { ProjectsSection } from "../src/components/ProjectsSection";
 import { HeroSection } from "../src/components/HeroSection";
 import { OffTopicSection } from "../src/components/offtopic/OffTopicSection";
 import { WelcomeScreen } from "../src/components/WelcomeScreen";
+import { ContactSection } from "../src/components/ContactSection";
 
 const rootDir = path.resolve(__dirname, "..");
 
@@ -247,28 +248,41 @@ describe("PageSpeed Insights A11y, Agentic Navigation & Performance Guards", () 
     expect(eduSrc).toContain("whitespace-nowrap");
   });
 
-  it("index.html embeds critical pre-paint shell inside #root without duplicate <h1> or breaking <noscript>", () => {
+  it("index.html renders #prepaint-shell as a sibling BEFORE empty #root without duplicate <h1> or breaking <noscript>", () => {
     const html = readFile("index.html");
     expect(html).toContain('<style id="critical-shell-css">');
-    expect(html).toContain('class="prepaint-shell"');
+    expect(html).toContain('<div id="prepaint-shell" class="prepaint-shell">');
+    expect(html).toContain('id="ps-skip"');
     expect(html).toContain('id="ps-pill"');
+    expect(html).toContain('id="ps-summary"');
     expect(html).toContain('id="ps-foot"');
+    expect(html).toContain('<div id="root"></div>');
 
-    // No <h1> inside critical #root shell
-    const rootDivMatch = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<script>/);
-    expect(rootDivMatch).not.toBeNull();
-    expect(rootDivMatch![1]).not.toContain("<h1");
-    expect(rootDivMatch![1]).toContain("Carlos Lara Albir");
+    const shellPos = html.indexOf('<div id="prepaint-shell"');
+    const rootPos = html.indexOf('<div id="root"></div>');
+    expect(shellPos).toBeGreaterThan(-1);
+    expect(rootPos).toBeGreaterThan(shellPos);
+
+    const shellSlice = html.slice(shellPos, rootPos);
+    expect(shellSlice).not.toContain("<h1");
+    expect(shellSlice).toContain("Carlos Lara Albir");
 
     const noscriptMatch = html.match(/<noscript>([\s\S]*?)<\/noscript>/);
     expect(noscriptMatch).not.toBeNull();
     expect(noscriptMatch![1]).toContain("<main");
   });
 
-  it("WelcomeScreen runs without framer-motion and starts immediately opaque for zero-flicker hydration", async () => {
+  it("main.tsx waits for pending print-media async CSS before mounting React to prevent top:7045 layout jump", () => {
+    const mainSrc = readFile("src/main.tsx");
+    expect(mainSrc).toContain("waitForAppStyles");
+    expect(mainSrc).toContain('media="print"');
+  });
+
+  it("WelcomeScreen adopts existing sibling #prepaint-shell when present and renders standalone JSX when absent", async () => {
     const welcomeSrc = readFile("src/components/WelcomeScreen.tsx");
     expect(welcomeSrc).not.toContain("framer-motion");
 
+    // 1. Standalone JSX mode (no #prepaint-shell)
     const root = createRoot(container);
     await act(async () => {
       root.render(
@@ -283,6 +297,79 @@ describe("PageSpeed Insights A11y, Agentic Navigation & Performance Guards", () 
     const innerCard = container.querySelector(".opacity-100");
     expect(innerCard).not.toBeNull();
     expect(container.textContent).toContain("https://carloslara.dev");
+
+    await act(async () => {
+      root.unmount();
+    });
+
+    // 2. Sibling #prepaint-shell adoption mode
+    const shell = document.createElement("div");
+    shell.id = "prepaint-shell";
+    const skipBtn = document.createElement("button");
+    skipBtn.id = "ps-skip";
+    shell.appendChild(skipBtn);
+    const pill = document.createElement("div");
+    pill.id = "ps-pill";
+    shell.appendChild(pill);
+    document.body.prepend(shell);
+
+    let completed = false;
+    const root2 = createRoot(container);
+    await act(async () => {
+      root2.render(
+        <ThemeProvider>
+          <LanguageProvider>
+            <WelcomeScreen onWelcomeComplete={() => { completed = true; }} />
+          </LanguageProvider>
+        </ThemeProvider>
+      );
+    });
+
+    // Does not render a duplicate overlay inside React container
+    expect(container.children.length).toBe(0);
+
+    await act(async () => {
+      skipBtn.click();
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 450));
+    });
+    expect(completed).toBe(true);
+    expect(shell.style.display).toBe("none");
+  });
+
+  it("HeroSection left bio column uses initial={false} to avoid delaying LCP", () => {
+    const heroSrc = readFile("src/components/HeroSection.tsx");
+    expect(heroSrc).not.toContain("initial={{ opacity: 0, y: 25 }}");
+    expect(heroSrc).toContain("initial={false}");
+  });
+
+  it("ContactSection displays concise non-truncated location across ES/EN/VA", async () => {
+    for (const [file, expected] of [
+      ["src/i18n/es.json", "Valencia, España"],
+      ["src/i18n/en.json", "Valencia, Spain"],
+      ["src/i18n/va.json", "València, Espanya"],
+    ] as const) {
+      const json = JSON.parse(readFile(file));
+      expect(json.contact.locationValue).toBe(expected);
+    }
+
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <ThemeProvider>
+          <LanguageProvider>
+            <ContactSection />
+          </LanguageProvider>
+        </ThemeProvider>
+      );
+    });
+
+    const locationEl = Array.from(container.querySelectorAll("div")).find(
+      (el) => el.textContent?.trim() === "Valencia, España"
+    );
+    expect(locationEl).toBeDefined();
+    expect(locationEl?.className).not.toContain("truncate");
   });
 
   it("HeroSection and OffTopicSection code-split heavy easter egg components via React.lazy", () => {

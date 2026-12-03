@@ -163,7 +163,7 @@ export const HeroSection: React.FC = () => {
           {/* Left Column: Bio & CTAs */}
           <motion.div
             className="flex-1 text-center lg:text-left max-w-2xl mx-auto lg:mx-0"
-            initial={{ opacity: 0, y: 25 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >

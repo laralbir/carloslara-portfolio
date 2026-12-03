@@ -221,43 +221,39 @@
   <style id="critical-shell-css">
     body{margin:0;background:#f8fafc;color:#0f172a;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     html.dark body{background:#060913;color:#e2e8f0}
-    .prepaint-shell{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;background:#f8fafc;color:#0f172a;--ps-primary:#007065;--ps-cyan:#0e7490;--ps-card:rgba(255,255,255,0.85);--ps-border:#cbd5e1;--ps-muted:#475569}
+    .prepaint-shell{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;background:#f8fafc;color:#0f172a;--ps-primary:#007065;--ps-cyan:#0e7490;--ps-card:rgba(255,255,255,0.85);--ps-border:#cbd5e1;--ps-muted:#475569;transition:opacity .5s ease,transform .5s ease}
     html.dark .prepaint-shell{background:#060913;color:#e2e8f0;--ps-primary:#00ccb6;--ps-cyan:#22d3ee;--ps-card:rgba(15,23,42,0.85);--ps-border:#334155;--ps-muted:#94a3b8}
+    .prepaint-skip{position:absolute;top:1.5rem;right:1.5rem;z-index:20;display:inline-flex;align-items:center;gap:.375rem;padding:.375rem .75rem;border-radius:9999px;border:1px solid var(--ps-border);background:var(--ps-card);color:var(--ps-muted);font:500 .75rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer}
     .prepaint-inner{width:100%;max-width:42rem;margin:0 auto;text-align:center;padding:0 1rem}
     .prepaint-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:9999px;border:1px solid color-mix(in srgb,var(--ps-primary) 30%,transparent);background:color-mix(in srgb,var(--ps-primary) 10%,transparent);color:var(--ps-primary);font:500 .75rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;margin-bottom:1.5rem}
     .prepaint-title{margin:0;font-weight:700;letter-spacing:-.025em;font-size:clamp(1.875rem,5vw,3.75rem);line-height:1.1}
     .prepaint-sub{margin:.75rem 0 0;color:var(--ps-primary);font:500 clamp(1.125rem,2.5vw,1.5rem)/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.025em}
+    .prepaint-summary{margin:1.25rem auto 0;max-width:42rem;font-size:clamp(1.0625rem,2.2vw,1.125rem);line-height:1.65;color:var(--ps-muted)}
     .prepaint-url{display:inline-flex;align-items:center;justify-content:center;min-width:240px;gap:.5rem;margin-top:1.5rem;padding:.625rem 1.25rem;border-radius:.75rem;border:1px solid var(--ps-border);background:var(--ps-card);color:var(--ps-cyan);font:500 .875rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 20px 25px -5px rgba(0,0,0,.1)}
     .prepaint-bar{width:6rem;height:.25rem;margin:2rem auto 0;border-radius:9999px;background:linear-gradient(90deg,var(--ps-primary),#22d3ee,var(--ps-primary))}
     .prepaint-foot{margin:.75rem 0 0;color:var(--ps-muted);font:400 .75rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
   </style>
 </head>
 <body class="bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary">
-  <!-- React Mount Point with Instant Zero-JS Pre-Paint Shell -->
-  <div id="root">
-    <div class="prepaint-shell">
-      <div class="prepaint-inner">
-        <div id="ps-pill" class="prepaint-pill">Agentic Engineering &amp; Distributed Architecture</div>
-        <p class="prepaint-title">Carlos Lara Albir</p>
-        <div class="prepaint-sub">Agentic Engineer &amp; Senior Backend Architect</div>
-        <div class="prepaint-url">https://carloslara.dev</div>
-        <div class="prepaint-bar" aria-hidden="true"></div>
-        <p id="ps-foot" class="prepaint-foot">Initializing high-availability telemetry...</p>
-      </div>
+  <!-- Instant Zero-JS Pre-Paint Shell (sibling of #root so React mount never invalidates 0.8s LCP) -->
+  <div id="prepaint-shell" class="prepaint-shell">
+    <button id="ps-skip" type="button" class="prepaint-skip" aria-label="Skip">Skip &raquo;</button>
+    <div class="prepaint-inner">
+      <div id="ps-pill" class="prepaint-pill">Agentic Engineering &amp; Distributed Architecture</div>
+      <p class="prepaint-title">Carlos Lara Albir</p>
+      <div class="prepaint-sub">Agentic Engineer &amp; Senior Backend Architect</div>
+      <p id="ps-summary" class="prepaint-summary">Over 20 years designing resilient distributed architectures and high-concurrency event-driven systems (AWS SQS/SNS, EventBridge), accelerated by agentic AI (Claude Code, Antigravity, MCP), SDD, and Harness Engineering.</p>
+      <div class="prepaint-url">https://carloslara.dev</div>
+      <div class="prepaint-bar" aria-hidden="true"></div>
+      <p id="ps-foot" class="prepaint-foot">Initializing high-availability telemetry...</p>
     </div>
   </div>
   <script>
-    (function(){try{
-      var q=window.location.search.indexOf('skipIntro')!==-1;
-      var bot=/googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|facebot|linkedinbot|twitterbot|applebot|lighthouse|chrome-lighthouse|headlesschrome|gptbot|claudebot|perplexitybot/i.test(navigator.userAgent||'');
-      var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(window.location.hash||q||bot||navigator.webdriver||rm){var s=document.querySelector('.prepaint-shell');if(s)s.style.display='none';return;}
-      var l=document.documentElement.lang||'en';
-      var pill=document.getElementById('ps-pill'),foot=document.getElementById('ps-foot');
-      if(l.indexOf('es')===0){if(pill)pill.textContent='Ingeniería Agéntica & Arquitectura Backend';if(foot)foot.textContent='Iniciando telemetría de alta disponibilidad...';}
-      else if(l.indexOf('ca')===0){if(pill)pill.textContent='Enginyeria Agèntica & Arquitectura Backend';if(foot)foot.textContent="Iniciant telemetria d'alta disponibilitat...";}
-    }catch(e){}})();
+    (function(){try{var s=document.getElementById('prepaint-shell');if(!s)return;var q=location.search.indexOf('skipIntro')!==-1,b=/googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|facebot|linkedinbot|twitterbot|applebot|lighthouse|chrome-lighthouse|headlesschrome|gptbot|claudebot|perplexitybot/i.test(navigator.userAgent||''),r=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(location.hash||q||b||navigator.webdriver||r){s.style.display='none';return;}var l=document.documentElement.lang||'en',p=document.getElementById('ps-pill'),m=document.getElementById('ps-summary'),f=document.getElementById('ps-foot'),k=document.getElementById('ps-skip');if(l.indexOf('es')===0){if(p)p.textContent='Ingeniería Agéntica & Arquitectura Backend';if(m)m.textContent='Más de 20 años diseñando arquitecturas distribuidas resilientes y sistemas event-driven de alta concurrencia (AWS SQS/SNS, EventBridge), acelerados con IA agéntica (Claude Code, Antigravity, MCP), SDD y Harness Engineering.';if(f)f.textContent='Iniciando telemetría de alta disponibilidad...';if(k){k.textContent='Saltar »';k.setAttribute('aria-label','Saltar');}}else if(l.indexOf('ca')===0){if(p)p.textContent='Enginyeria Agèntica & Arquitectura Backend';if(m)m.textContent="Més de 20 anys dissenyant arquitectures distribuïdes resilients i sistemes event-driven d'alta concurrència (AWS SQS/SNS, EventBridge), accelerats amb IA agèntica (Claude Code, Antigravity, MCP), SDD i Harness Engineering.";if(f)f.textContent="Iniciant telemetria d'alta disponibilitat...";if(k){k.textContent='Saltar »';k.setAttribute('aria-label','Saltar');}}}catch(e){}})();
   </script>
+
+  <!-- React Mount Point -->
+  <div id="root"></div>
 
   <!-- Semantic fallback for search & AI crawlers without JS execution -->
   <noscript>

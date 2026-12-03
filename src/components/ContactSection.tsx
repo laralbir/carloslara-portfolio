@@ -134,7 +134,7 @@ export const ContactSection: React.FC = () => {
                 <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
                 <span>{t("contact.locationCard") || "Ubicación"}</span>
               </div>
-              <div className="text-sm sm:text-base font-bold text-foreground truncate">
+              <div className="text-sm sm:text-base font-bold text-foreground">
                 {t("contact.locationValue") || "Valencia, España"}
               </div>
             </div>
