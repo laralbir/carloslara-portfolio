@@ -158,6 +158,7 @@ describe("React Portfolio Components", () => {
     expect(container.textContent).toContain("Cosas Interesantes");
     expect(container.textContent).toContain("Japan Travel Tools");
     expect(container.textContent).toContain("Ámbar");
+    expect(container.textContent).toContain("warules-mcp");
     expect(container.textContent).toContain("Ext2Drive");
     expect(container.textContent).toContain("img2asciiIM");
     expect(container.textContent).toContain("MD GitHub Navigator");
@@ -166,7 +167,7 @@ describe("React Portfolio Components", () => {
     expect(container.textContent).not.toContain("Conciliador de Disponibilidad");
     expect(container.textContent).not.toContain("AgroAI");
 
-    // Accessible carousel region, controls, track, 6 slides (with Japan first & Ámbar second), 4 reachable markers, and live status region
+    // Accessible carousel region, controls, track, 7 slides (Japan 1st, Ámbar 2nd, warules-mcp 3rd), 5 reachable markers, and live status region
     const carouselRegion = container.querySelector("[data-testid='projects-carousel']") as HTMLElement | null;
     expect(carouselRegion).not.toBeNull();
     expect(carouselRegion?.getAttribute("role")).toBe("region");
@@ -181,14 +182,17 @@ describe("React Portfolio Components", () => {
     expect(track).not.toBeNull();
 
     const slides = container.querySelectorAll("[aria-roledescription='slide']");
-    expect(slides.length).toBe(6);
+    expect(slides.length).toBe(7);
     expect(slides[0].textContent).toContain("Japan Travel Tools");
     expect(slides[1].textContent).toContain("Ámbar");
+    expect(slides[2].textContent).toContain("warules-mcp");
+    expect(slides[2].textContent).toContain("MCP");
+    expect(slides[2].querySelector("a[href='https://github.com/laralbir/warules-mcp']")).not.toBeNull();
 
     const markersNav = container.querySelector("[data-testid='projects-carousel-markers']") as HTMLElement | null;
     expect(markersNav).not.toBeNull();
     const markers = Array.from(markersNav?.querySelectorAll("button") || []);
-    expect(markers.length).toBe(4);
+    expect(markers.length).toBe(5);
     expect(markers[0].getAttribute("aria-current")).toBe("true");
 
     const inactiveDotSpan = markers[1].querySelector("span");
@@ -207,7 +211,7 @@ describe("React Portfolio Components", () => {
     expect(markers[1].getAttribute("aria-current")).toBe("true");
     expect(markers[0].getAttribute("aria-current")).not.toBe("true");
 
-    // Navigate Previous twice from index 1 -> wraps smoothly to index 3 (last reachable desktop step)
+    // Navigate Previous twice from index 1 -> wraps smoothly to index 4 (last reachable desktop step)
     await act(async () => {
       prevBtn?.click();
     });
@@ -215,7 +219,7 @@ describe("React Portfolio Components", () => {
     await act(async () => {
       prevBtn?.click();
     });
-    expect(markers[3].getAttribute("aria-current")).toBe("true");
+    expect(markers[4].getAttribute("aria-current")).toBe("true");
 
     // Clicking on a project detail button opens the expanded modal via Portal in document.body with high z-index
     const projectCards = Array.from(container.querySelectorAll("article"));

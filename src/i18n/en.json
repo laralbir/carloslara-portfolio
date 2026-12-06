@@ -239,6 +239,13 @@
       "solution": "100% offline native Android app (zero INTERNET permission) in Kotlin and Jetpack Compose built under SDD + TDD. Converts gallery, camera, or Google Drive images into compact ASCII and Unicode Braille art tuned to each app's exact character and layout limits.",
       "impact": "Enables sending images as plain text on flights and restricted networks, powered by a pure-Kotlin engine verified with JVM, Turbine, and Robolectric tests."
     },
+    "personal8": {
+      "title": "warules-mcp — World Archery Rules MCP Server",
+      "tag": "MCP Server, Agentic AI & Python",
+      "problem": "Searching across 785 official World Archery and RFETA documents (rulebooks, interpretations, bylaws, and regulations) for judges, coaches, and archers is slow and error-prone without cross-referenced context or native AI agent access.",
+      "solution": "Model Context Protocol (MCP) server in Python (stdio & streamable-http) for Claude Desktop, Cursor, and AI agents, backed by an incremental PDF pipeline (PyMuPDF), 3-layer hybrid search (exact structural lookup, < 50 ms SQLite FTS5 with ES↔EN glossary, optional sqlite-vec RRF), and a zero-backend sqlite-wasm web searcher on GitHub Pages built under strict SDD & TDD.",
+      "impact": "785 official documents indexed (WA + RFETA, 2026-08-15 corpus), sub-50 ms MCP retrieval with linked interpretations, and zero-cost static web search."
+    },
     "tag": "PERSONAL PROJECTS & OPEN SOURCE",
     "titlePrefix": "Interesting Things ",
     "titleHighlight": "I've Built",

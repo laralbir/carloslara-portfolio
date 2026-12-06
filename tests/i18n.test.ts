@@ -73,6 +73,16 @@ describe('i18n Engine & Language Control', () => {
     expect(t('projects.personal7.title', 'en')).toContain('img2asciiIM');
     expect(t('projects.personal7.title', 'va')).toContain('img2asciiIM');
 
+    expect(t('projects.personal8.title', 'es')).toContain('warules-mcp');
+    expect(t('projects.personal8.title', 'es')).toContain('MCP');
+    expect(t('projects.personal8.tag', 'es')).toContain('MCP');
+    expect(t('projects.personal8.title', 'en')).toContain('warules-mcp');
+    expect(t('projects.personal8.title', 'en')).toContain('MCP');
+    expect(t('projects.personal8.tag', 'en')).toContain('MCP');
+    expect(t('projects.personal8.title', 'va')).toContain('warules-mcp');
+    expect(t('projects.personal8.title', 'va')).toContain('MCP');
+    expect(t('projects.personal8.tag', 'va')).toContain('MCP');
+
     expect(t('projects.case1.title', 'es')).toBe('projects.case1.title');
     expect(t('projects.case3.title', 'es')).toBe('projects.case3.title');
   });

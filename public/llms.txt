@@ -28,6 +28,7 @@
 
 ## Featured Open-Source Repositories
 - [Japan Travel Tools](https://github.com/laralbir/japan-travel-tools): Offline-first native Android & Gemini AI / ML Kit OCR travel suite (Kotlin, Jetpack Compose).
+- [warules-mcp](https://github.com/laralbir/warules-mcp): Model Context Protocol (MCP) server (`stdio` / `streamable-http`), hybrid `SQLite FTS5` search engine, and static `sqlite-wasm` web app indexing 785 official World Archery & RFETA rule documents (Python 3.11, SDD & TDD).
 - [Ext2Drive](https://github.com/laralbir/ext2drive): Smart SD card & USB OTG parallel backup utility to Google Drive (Kotlin, Jetpack Compose, Apache 2.0).
 - [img2asciiIM](https://github.com/laralbir/img2asciiIM): 100% offline image-to-ASCII/Braille encoder tuned for WhatsApp, Telegram, and Instagram DM (Kotlin, Jetpack Compose).
 - [MD GitHub Navigator](https://github.com/laralbir/md-gh-navigator): AI-orchestrated native Android Markdown & Mermaid eReader for GitHub repositories.

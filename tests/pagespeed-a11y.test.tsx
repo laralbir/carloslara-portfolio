@@ -96,7 +96,7 @@ describe("PageSpeed Insights A11y, Agentic Navigation & Performance Guards", () 
     });
 
     const articles = Array.from(container.querySelectorAll("article"));
-    expect(articles.length).toBe(6);
+    expect(articles.length).toBe(7);
 
     for (const article of articles) {
       expect(article.getAttribute("role")).toBeNull();
@@ -229,7 +229,7 @@ describe("PageSpeed Insights A11y, Agentic Navigation & Performance Guards", () 
     });
 
     const articles = Array.from(container.querySelectorAll("article"));
-    expect(articles.length).toBe(6);
+    expect(articles.length).toBe(7);
 
     for (const article of articles) {
       const spans = Array.from(article.querySelectorAll("span"));

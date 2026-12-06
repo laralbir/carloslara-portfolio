@@ -95,17 +95,22 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 - **Action/Solution:** Built a Python/Flask kiosk application integrating Kodi (JSON-RPC) and Spotify (local SMTC + Web API), styled with a vintage VFD/amber hardware console interface and packaged natively with PyWebView.
 - **Quantified Result/Impact:** Delivered a zero-distraction vintage HiFi station featuring live telemetry, digital VU metering, and dual-source playback control without relying on a primary desktop monitor.
 
-### 3. Ext2Drive — Smart SD / USB OTG Backups to Google Drive
+### 3. warules-mcp — World Archery Rules MCP Server
+- **Context/Problem:** Searching across 785 official World Archery and RFETA documents (rulebooks, interpretations, bylaws, and regulations) for judges, coaches, and archers is slow and error-prone without cross-referenced context or native AI agent access.
+- **Action/Solution:** Engineered a Python Model Context Protocol (MCP) server (`stdio` and `streamable-http`) with an incremental PDF pipeline (`PyMuPDF`), 3-layer hybrid search (exact structural lookup, `< 50 ms` `SQLite FTS5` with ES↔EN glossary, optional `sqlite-vec` RRF), and a zero-backend `sqlite-wasm` static web searcher on GitHub Pages under strict SDD and TDD.
+- **Quantified Result/Impact:** 785 official documents indexed (WA + RFETA, `2026-08-15` corpus), sub-50 ms MCP retrieval with linked interpretations, and live static web search ([github.com/laralbir/warules-mcp](https://github.com/laralbir/warules-mcp)).
+
+### 4. Ext2Drive — Smart SD / USB OTG Backups to Google Drive
 - **Context/Problem:** Backing up camera SD cards (Nikon, GoPro, Insta360) and USB OTG drives while traveling typically requires a laptop and error-prone manual copies.
 - **Action/Solution:** Engineered an open-source native Android application (Apache 2.0) in Kotlin and Jetpack Compose under strict SDD and TDD. Features automatic camera/source routing, configurable parallel uploads (1–6 files) with SQLite + OkHttp, FileZilla-style conflict resolution, and non-destructive Google Drive folder navigation.
 - **Quantified Result/Impact:** PC-free field backups with automatic camera detection, live telemetry, instant abort, and signed GitHub Releases ([github.com/laralbir/ext2drive](https://github.com/laralbir/ext2drive)).
 
-### 4. img2asciiIM — Offline Image to ASCII / Braille for Messaging
+### 5. img2asciiIM — Offline Image to ASCII / Braille for Messaging
 - **Context/Problem:** In-flight "Free Messaging" Wi-Fi plans and restricted cellular networks permit plain-text messaging over WhatsApp, Telegram, or Instagram DM while blocking photo uploads to media CDNs.
 - **Action/Solution:** Engineered a 100% offline native Android application (zero `INTERNET` permission) in Kotlin and Jetpack Compose under strict SDD + TDD. Converts gallery, camera, or Google Drive photos into compact ASCII and Unicode Braille art tuned to each platform's exact character and layout limits.
 - **Quantified Result/Impact:** Enables image sharing as plain text on flights and restricted networks, backed by a pure-Kotlin engine verified with JVM, Turbine, and Robolectric tests ([github.com/laralbir/img2asciiIM](https://github.com/laralbir/img2asciiIM)).
 
-### 5. MD GitHub Navigator — AI-Orchestrated GitHub Markdown eReader
+### 6. MD GitHub Navigator — AI-Orchestrated GitHub Markdown eReader
 - **Context/Problem:** Reading and navigating extensive technical books, architecture specs, and Markdown docs in GitHub repositories from mobile devices is fragmented and friction-heavy.
 - **Action/Solution:** Built a native Android application (Kotlin, Jetpack Compose, Material 3, Clean Architecture + MVI) 100% orchestrated with AI agents under strict SDD, featuring full GFM rendering, Mermaid diagrams, reading progress persistence, and offline caching.
 - **Quantified Result/Impact:** Polished mobile eReader experience verified end-to-end with multi-agent SDD workflows ([github.com/laralbir/md-gh-navigator](https://github.com/laralbir/md-gh-navigator)).

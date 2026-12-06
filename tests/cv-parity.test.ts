@@ -37,16 +37,18 @@ describe("CV & LLM Profiles Parity and Keyword Alignment", () => {
     const avantioSection = cvMd.split("### Senior Backend Developer")[1]?.split("### Backend Programmer")[0] || "";
     expect(avantioSection).toContain("Harness Engineering");
 
-    // Featured projects order matches carousel: Japan Travel Tools -> Ámbar -> Ext2Drive -> img2asciiIM -> MD GitHub Navigator
+    // Featured projects order matches carousel: Japan Travel Tools -> Ámbar -> warules-mcp -> Ext2Drive -> img2asciiIM -> MD GitHub Navigator
     const idxJapan = cvMd.indexOf("Japan Travel Tools");
     const idxAmbar = cvMd.indexOf("Ámbar");
+    const idxWarules = cvMd.indexOf("warules-mcp");
     const idxExt2Drive = cvMd.indexOf("Ext2Drive");
     const idxImg2Ascii = cvMd.indexOf("img2asciiIM");
     const idxMdNav = cvMd.indexOf("MD GitHub Navigator");
 
     expect(idxJapan).toBeGreaterThan(-1);
     expect(idxAmbar).toBeGreaterThan(idxJapan);
-    expect(idxExt2Drive).toBeGreaterThan(idxAmbar);
+    expect(idxWarules).toBeGreaterThan(idxAmbar);
+    expect(idxExt2Drive).toBeGreaterThan(idxWarules);
     expect(idxImg2Ascii).toBeGreaterThan(idxExt2Drive);
     expect(idxMdNav).toBeGreaterThan(idxImg2Ascii);
   });
@@ -62,6 +64,7 @@ describe("CV & LLM Profiles Parity and Keyword Alignment", () => {
     expect(llmsTxt).toContain("Python");
 
     expect(llmsTxt).toContain("https://github.com/laralbir/japan-travel-tools");
+    expect(llmsTxt).toContain("https://github.com/laralbir/warules-mcp");
     expect(llmsTxt).toContain("https://github.com/laralbir/ext2drive");
     expect(llmsTxt).toContain("https://github.com/laralbir/img2asciiIM");
     expect(llmsTxt).toContain("https://github.com/laralbir/md-gh-navigator");

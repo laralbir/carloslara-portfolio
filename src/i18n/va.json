@@ -239,6 +239,13 @@
       "solution": "App Android nativa 100% offline (sense permís INTERNET) en Kotlin i Jetpack Compose sota SDD + TDD. Convertix fotos de galeria, càmera o Google Drive en art ASCII i Braille Unicode optimitzat als límits exactes de cada plataforma.",
       "impact": "Permet enviar imatges com a text pla en vols i xarxes restringides, amb motor pur Kotlin verificat amb JVM, Turbine i Robolectric."
     },
+    "personal8": {
+      "title": "warules-mcp — Servidor MCP de Normativa World Archery",
+      "tag": "MCP Server, IA Agèntica & Python",
+      "problem": "Consultar 785 documents oficials de World Archery i la RFETA (reglaments, interpretacions, bylaws i annexos) per a jutges, entrenadors i esportistes resulta lent i propens a ambigüitats sense context creuat ni accés des d'agents d'IA.",
+      "solution": "Servidor Model Context Protocol (MCP) en Python (stdio i streamable-http) per a Claude Desktop, Cursor i agents agèntics, amb pipeline incremental de PDFs (PyMuPDF), cerca híbrida en 3 capes (lookup estructural, SQLite FTS5 < 50 ms amb glossari ES↔EN i sqlite-vec opcional) i cercador web estàtic en GitHub Pages amb sqlite-wasm sota SDD i TDD.",
+      "impact": "785 documents oficials indexats (WA + RFETA, corpus 2026-08-15), consultes MCP en < 50 ms amb interpretacions vinculades i cercador web sense cost de servidor."
+    },
     "tag": "PROJECTES PROPIS & OPEN SOURCE",
     "titlePrefix": "Coses Interessants ",
     "titleHighlight": "que He Construït",

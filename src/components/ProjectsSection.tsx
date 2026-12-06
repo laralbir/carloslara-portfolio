@@ -22,6 +22,7 @@ interface ProjectItem {
   solutionKey: string;
   impactKey: string;
   githubUrl?: string;
+  demoUrl?: string;
   tags: string[];
   featured?: boolean;
 }
@@ -81,6 +82,18 @@ export const ProjectsSection: React.FC = () => {
       impactKey: "projects.personal3.impact",
       githubUrl: "https://github.com/laralbir",
       tags: ["Python / Flask", "PyWebView", "Kodi JSON-RPC", "Spotify API", "VU-Meter"],
+      featured: true,
+    },
+    {
+      id: "personal8",
+      titleKey: "projects.personal8.title",
+      tagKey: "projects.personal8.tag",
+      problemKey: "projects.personal8.problem",
+      solutionKey: "projects.personal8.solution",
+      impactKey: "projects.personal8.impact",
+      githubUrl: "https://github.com/laralbir/warules-mcp",
+      demoUrl: "https://laralbir.github.io/warules-mcp/",
+      tags: ["MCP Server", "Python 3.11", "SQLite FTS5", "sqlite-wasm", "SDD & TDD"],
       featured: true,
     },
     {
@@ -541,7 +554,18 @@ export const ProjectsSection: React.FC = () => {
                       ))}
                     </div>
 
-                    <div className="flex justify-end gap-3 pt-4 border-t border-border/40">
+                    <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-border/40">
+                      {selectedProject.demoUrl && (
+                        <a
+                          href={selectedProject.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-2 rounded-xl text-xs font-semibold font-mono border border-primary/40 text-primary hover:bg-primary/10 transition-all flex items-center gap-2"
+                        >
+                          <span>Web Demo</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                       {selectedProject.githubUrl && (
                         <a
                           href={selectedProject.githubUrl}
