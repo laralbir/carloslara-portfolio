@@ -347,7 +347,9 @@
     },
     "tag": "TRAJECTÒRIA & BATALLES GUANYADES",
     "titlePrefix": "20+ Anys de Backend ",
-    "titleHighlight": "en Producció Real"
+    "titleHighlight": "en Producció Real",
+    "showMore": "Veure més",
+    "showLess": "Veure menys"
   },
   "skills": {
     "title": "Competències Tècniques Clau",

@@ -347,7 +347,9 @@
     },
     "tag": "TRAYECTORIA & BATALLAS GANADAS",
     "titlePrefix": "20+ Años de Backend ",
-    "titleHighlight": "en Producción Real"
+    "titleHighlight": "en Producción Real",
+    "showMore": "Ver más",
+    "showLess": "Ver menos"
   },
   "skills": {
     "title": "Competencias Técnicas Clave",

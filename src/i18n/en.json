@@ -347,7 +347,9 @@
     },
     "tag": "CAREER & AUDITED BATTLES",
     "titlePrefix": "20+ Years of Backend ",
-    "titleHighlight": "in Real Production"
+    "titleHighlight": "in Real Production",
+    "showMore": "Show more",
+    "showLess": "Show less"
   },
   "skills": {
     "title": "Core Technical Competencies",
