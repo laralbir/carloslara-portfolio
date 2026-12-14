@@ -14,6 +14,7 @@ import { ContactSection } from "../src/components/ContactSection";
 import { ProjectsSection } from "../src/components/ProjectsSection";
 import { AboutSection } from "../src/components/AboutSection";
 import { EducationSection } from "../src/components/EducationSection";
+import { ExperienceTimeline } from "../src/components/ExperienceTimeline";
 import { OffTopicSection } from "../src/components/offtopic/OffTopicSection";
 import App from "../src/App";
 
@@ -630,5 +631,95 @@ describe("Design Audit Fixes (Wave 1 TDD Suite)", () => {
     expect(dialog?.className).toContain("p-6");
     expect(dialog?.className).toContain("sm:p-8");
     expect(dialog?.className).toContain("max-h-[90vh]");
+  });
+
+  it("ExperienceTimeline renders collapsed cards with company, role, tags, and expands/collapses details on click", async () => {
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MotionConfig reducedMotion="always">
+          <ThemeProvider>
+            <LanguageProvider>
+              <ExperienceTimeline />
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionConfig>
+      );
+    });
+
+    const toggleButtons = Array.from(
+      container.querySelectorAll("#experience button[type='button'][aria-expanded]")
+    ) as HTMLButtonElement[];
+    expect(toggleButtons.length).toBe(5);
+
+    for (const btn of toggleButtons) {
+      expect(btn.getAttribute("aria-expanded")).toBe("false");
+    }
+
+    const avantioBtn = toggleButtons[0];
+    expect(avantioBtn.textContent).toContain("Avantio");
+    expect(avantioBtn.textContent).toContain("Node.js");
+    expect(avantioBtn.textContent).toContain("TypeScript");
+    expect(avantioBtn.textContent).toContain("MCP");
+    expect(avantioBtn.textContent).toContain("Ver más");
+
+    const panelId = avantioBtn.getAttribute("aria-controls") || "";
+    expect(panelId).toBe("exp-panel-avantio");
+    const panel = container.querySelector(`#${panelId}`) as HTMLElement | null;
+    expect(panel).not.toBeNull();
+    expect(panel?.getAttribute("aria-hidden")).toBe("true");
+    expect(panel?.className).toContain("grid-rows-[0fr]");
+
+    await act(async () => {
+      avantioBtn.click();
+    });
+
+    expect(avantioBtn.getAttribute("aria-expanded")).toBe("true");
+    expect(avantioBtn.textContent).toContain("Ver menos");
+    expect(panel?.getAttribute("aria-hidden")).toBe("false");
+    expect(panel?.className).toContain("grid-rows-[1fr]");
+
+    await act(async () => {
+      avantioBtn.click();
+    });
+
+    expect(avantioBtn.getAttribute("aria-expanded")).toBe("false");
+    expect(avantioBtn.textContent).toContain("Ver más");
+    expect(panel?.getAttribute("aria-hidden")).toBe("true");
+    expect(panel?.className).toContain("grid-rows-[0fr]");
+  });
+
+  it("ExperienceTimeline Binn entry includes Cordova, osCommerce, PrestaShop, Magento, and WordPress in UI and CV files", async () => {
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MotionConfig reducedMotion="always">
+          <ThemeProvider>
+            <LanguageProvider>
+              <ExperienceTimeline />
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionConfig>
+      );
+    });
+
+    const binnBtn = container.querySelector(
+      "#experience button[aria-controls='exp-panel-binn']"
+    ) as HTMLButtonElement | null;
+    const binnPanel = container.querySelector("#exp-panel-binn") as HTMLElement | null;
+    expect(binnBtn).not.toBeNull();
+    expect(binnPanel).not.toBeNull();
+
+    for (const term of ["Cordova", "osCommerce", "PrestaShop", "Magento", "WordPress"]) {
+      expect(binnBtn?.textContent).toContain(term);
+      expect(binnPanel?.textContent).toContain(term);
+    }
+
+    const cvMd = readFile("public/cv.md");
+    const llmsFull = readFile("public/llms-full.txt");
+    for (const term of ["Cordova", "osCommerce", "PrestaShop", "Magento", "WordPress"]) {
+      expect(cvMd).toContain(term);
+    }
+    expect(llmsFull).toBe(cvMd);
   });
 });

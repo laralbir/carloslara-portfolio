@@ -317,7 +317,10 @@
       "company": "Binn",
       "period": "2014 – 2015",
       "points": [
-        "Designed REST APIs for mobile applications and managed cloud infrastructure on AWS."
+        "Designed REST APIs for mobile applications and managed cloud infrastructure on AWS.",
+        "Developed hybrid smartphone applications using Apache Cordova.",
+        "Built custom e-commerce integrations with osCommerce, PrestaShop, and Magento.",
+        "Implemented custom WordPress plugins and production websites."
       ]
     },
     "early": {
@@ -347,7 +350,9 @@
     },
     "tag": "CAREER & AUDITED BATTLES",
     "titlePrefix": "20+ Years of Backend ",
-    "titleHighlight": "in Real Production"
+    "titleHighlight": "in Real Production",
+    "showMore": "Show more",
+    "showLess": "Show less"
   },
   "skills": {
     "title": "Core Technical Competencies",

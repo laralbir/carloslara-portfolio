@@ -75,6 +75,8 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 ### Backend & Cloud Systems Analyst
 **Binn** · *2014 – 2015* | Valencia, Spain
 - Designed and documented RESTful APIs for mobile client applications and managed cloud environments on Amazon Web Services (AWS).
+- Developed hybrid smartphone applications with Apache Cordova.
+- Built custom e-commerce integrations across osCommerce, PrestaShop, and Magento, and implemented bespoke WordPress plugins and websites.
 
 ### Early Engineering & Systems Administration
 **Servicios Taurinos Serolo S.L. & FBCV** · *2006 – 2010* | Spain
