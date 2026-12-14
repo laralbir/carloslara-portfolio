@@ -88,26 +88,9 @@ export const ContactSection: React.FC = () => {
           {/* Email Card with 1-Click Copy */}
           <div className="p-4 sm:p-5 rounded-2xl bg-card/80 border border-border/80 backdrop-blur-md shadow-lg hover:border-primary/40 transition-all flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span className="text-xs font-mono uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>{t("contact.emailCard") || "Email"}</span>
-                </span>
-                <button
-                  id="copy-email-btn"
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="min-h-11 px-3 rounded-lg border border-border/60 hover:border-primary/40 text-muted-foreground hover:text-foreground text-xs font-mono inline-flex items-center gap-1.5 transition-all cursor-pointer"
-                  title={t("contact.emailCopy") || "Copiar"}
-                  aria-label={t("contact.emailCopy") || "Copiar email"}
-                >
-                  {copied ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
-                  )}
-                  <span>{copied ? (t("contact.emailCopied") || "Copiado") : (t("contact.emailCopy") || "Copiar")}</span>
-                </button>
+              <div className="flex items-center gap-1.5 mb-2.5 text-xs font-mono uppercase text-muted-foreground font-semibold">
+                <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span>{t("contact.emailCard") || "Email"}</span>
               </div>
               <a
                 href={`mailto:${emailAddress}`}
@@ -116,9 +99,26 @@ export const ContactSection: React.FC = () => {
                 {emailAddress}
               </a>
             </div>
-            <p className="text-xs text-muted-foreground mt-3 pt-2.5 border-t border-border/40">
-              {t("contact.emailResponse") || "Bandeja personal directa"}
-            </p>
+            <div className="mt-3 pt-2.5 border-t border-border/40 flex items-center justify-between gap-2 min-h-[28px]">
+              <span className="text-xs text-muted-foreground truncate">
+                {t("contact.emailResponse") || "Bandeja personal directa"}
+              </span>
+              <button
+                id="copy-email-btn"
+                type="button"
+                onClick={handleCopyEmail}
+                className="px-2.5 py-1 rounded-md border border-border/60 hover:border-primary/40 text-muted-foreground hover:text-foreground text-xs font-mono inline-flex items-center gap-1 shrink-0 transition-all cursor-pointer"
+                title={t("contact.emailCopy") || "Copiar"}
+                aria-label={t("contact.emailCopy") || "Copiar email"}
+              >
+                {copied ? (
+                  <Check className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
+                ) : (
+                  <Copy className="w-3 h-3" />
+                )}
+                <span>{copied ? (t("contact.emailCopied") || "Copiado") : (t("contact.emailCopy") || "Copiar")}</span>
+              </button>
+            </div>
           </div>
 
           {/* LinkedIn Card */}
@@ -140,8 +140,8 @@ export const ContactSection: React.FC = () => {
                 </span>
               </a>
             </div>
-            <p className="text-xs text-muted-foreground mt-3 pt-2.5 border-t border-border/40 truncate">
-              {tr("contact.linkedinDesc")}
+            <p className="text-xs text-muted-foreground mt-3 pt-2.5 border-t border-border/40 min-h-[28px] flex items-center">
+              <span className="truncate">{tr("contact.linkedinDesc")}</span>
             </p>
           </div>
 
@@ -164,8 +164,8 @@ export const ContactSection: React.FC = () => {
                 </span>
               </a>
             </div>
-            <p className="text-xs text-muted-foreground mt-3 pt-2.5 border-t border-border/40 truncate">
-              {tr("contact.githubDesc")}
+            <p className="text-xs text-muted-foreground mt-3 pt-2.5 border-t border-border/40 min-h-[28px] flex items-center">
+              <span className="truncate">{tr("contact.githubDesc")}</span>
             </p>
           </div>
 
@@ -180,8 +180,8 @@ export const ContactSection: React.FC = () => {
                 {t("contact.locationValue") || "Valencia, España"}
               </div>
             </div>
-            <p className="text-xs text-muted-foreground mt-3 pt-2.5 border-t border-border/40 truncate">
-              {tr("contact.locationDesc")}
+            <p className="text-xs text-muted-foreground mt-3 pt-2.5 border-t border-border/40 min-h-[28px] flex items-center">
+              <span className="truncate">{tr("contact.locationDesc")}</span>
             </p>
           </div>
         </div>

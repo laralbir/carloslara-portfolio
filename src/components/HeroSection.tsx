@@ -465,6 +465,8 @@ export const HeroSection: React.FC = () => {
         isOpen={isPhotoModalOpen}
         onClose={() => setIsPhotoModalOpen(false)}
         titleId="photo-modal-title"
+        maxWidthClass="max-w-xl"
+        panelClassName="p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
       >
         <div className="relative text-left">
           {/* Close Button */}
@@ -472,7 +474,7 @@ export const HeroSection: React.FC = () => {
             id="photo-modal-close-btn"
             type="button"
             onClick={() => setIsPhotoModalOpen(false)}
-            className="absolute top-0 right-0 p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer"
+            className="absolute top-0 right-0 min-w-10 min-h-10 inline-flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer"
             aria-label={t("hero.photoModal.close") || "Cerrar modal"}
           >
             <X className="w-5 h-5" />

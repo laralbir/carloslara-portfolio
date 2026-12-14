@@ -271,9 +271,10 @@ export const OffTopicSection: React.FC = () => {
           onClose={() => setLightboxImg(null)}
           titleId="offtopic-lightbox-title"
           maxWidthClass="max-w-3xl"
+          panelClassName="p-2 max-h-[92vh] overflow-y-auto"
         >
           {lightboxImg && (
-            <div className="relative p-2 text-left">
+            <div className="relative text-left">
               <h3 id="offtopic-lightbox-title" className="sr-only">
                 {lightboxImg.alt}
               </h3>

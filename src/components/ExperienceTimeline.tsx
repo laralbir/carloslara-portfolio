@@ -110,10 +110,10 @@ export const ExperienceTimeline: React.FC = () => {
 
         {/* Centered Editorial Timeline */}
         <div className="max-w-5xl mx-auto relative space-y-10">
-          {/* Vertical Spine on md+ between 170px rail and content card */}
+          {/* Vertical Spine on md+ centered in the 48px middle track (160px + 16px gap + 24px center = 200px) */}
           <div
             aria-hidden="true"
-            className="hidden md:block absolute left-[186px] top-6 bottom-6 w-px bg-border/80 pointer-events-none"
+            className="hidden md:block absolute left-[200px] top-8 bottom-8 w-px bg-border/80 pointer-events-none"
           />
 
           {experiences.map((exp, idx) => {
@@ -129,9 +129,9 @@ export const ExperienceTimeline: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="relative md:grid md:grid-cols-[170px_1fr] md:gap-8 items-start text-left"
+                className="relative md:grid md:grid-cols-[160px_48px_1fr] md:gap-4 items-start text-left"
               >
-                {/* Left Rail (desktop: aligned period; mobile: clean header above card) */}
+                {/* Left Rail (desktop: aligned period with clean 24px gap; mobile: header above card) */}
                 <div className="flex items-center gap-2 mb-3 md:mb-0 md:pt-6 md:justify-end md:text-right">
                   <Calendar className="w-3.5 h-3.5 text-primary shrink-0 md:hidden" />
                   <span className="text-xs font-mono font-semibold text-foreground md:text-muted-foreground">
@@ -139,12 +139,14 @@ export const ExperienceTimeline: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Desktop Timeline Marker */}
+                {/* Middle Rail: Centered Desktop Timeline Marker */}
                 <div
                   aria-hidden="true"
-                  className="hidden md:flex absolute left-[170px] top-5 w-8 h-8 rounded-full bg-background border-2 border-primary items-center justify-center text-primary shadow-sm z-10"
+                  className="hidden md:flex justify-center pt-5 relative z-10"
                 >
-                  <Briefcase className="w-3.5 h-3.5" />
+                  <div className="w-8 h-8 rounded-full bg-background border-2 border-primary flex items-center justify-center text-primary shadow-sm">
+                    <Briefcase className="w-3.5 h-3.5" />
+                  </div>
                 </div>
 
                 {/* Card Container */}

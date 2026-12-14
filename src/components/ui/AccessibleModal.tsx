@@ -38,7 +38,7 @@ export const AccessibleModal: React.FC<AccessibleModalProps> = ({
   titleId,
   testId,
   maxWidthClass = "max-w-2xl",
-  panelClassName = "",
+  panelClassName = "p-6 sm:p-8 max-h-[90vh] overflow-y-auto",
   children,
 }) => {
   const panelRef = useRef<HTMLDivElement | null>(null);

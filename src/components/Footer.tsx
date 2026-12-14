@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="mt-24 border-t border-border/60 bg-card/40 backdrop-blur-md relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 text-left">
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
@@ -72,12 +72,12 @@ export const Footer: React.FC = () => {
             <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold mb-4">
               {t("footer.navTitle") || "Navegación"}
             </h2>
-            <ul className="space-y-1 text-sm text-muted-foreground">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-muted-foreground">
               {quickNavLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center min-h-10 py-1 hover:text-primary transition-colors"
+                    className="inline-flex items-center py-1 hover:text-primary transition-colors"
                   >
                     {link.label}
                   </a>
@@ -98,7 +98,7 @@ export const Footer: React.FC = () => {
                   href="/llms.txt"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-10 py-1 hover:text-primary transition-colors"
+                  className="inline-flex items-center gap-1.5 py-1.5 hover:text-primary transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5 text-cyan-700 dark:text-cyan-400 shrink-0" />
                   <span>/llms.txt (AI Brief)</span>
@@ -109,7 +109,7 @@ export const Footer: React.FC = () => {
                   href="/llms-full.txt"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-10 py-1 hover:text-primary transition-colors"
+                  className="inline-flex items-center gap-1.5 py-1.5 hover:text-primary transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5 text-primary shrink-0" />
                   <span>/llms-full.txt (Full Corpus)</span>
@@ -120,7 +120,7 @@ export const Footer: React.FC = () => {
                   href="/cv.md"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-10 py-1 hover:text-primary transition-colors"
+                  className="inline-flex items-center gap-1.5 py-1.5 hover:text-primary transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
                   <span>/cv.md (Markdown CV)</span>

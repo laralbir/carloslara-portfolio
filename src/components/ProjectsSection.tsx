@@ -329,7 +329,7 @@ export const ProjectsSection: React.FC = () => {
           <div
             ref={trackRef}
             data-testid="projects-carousel-track"
-            className="projects-carousel-track py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-2xl"
+            className="projects-carousel-track py-3 px-1 -mx-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-2xl"
             tabIndex={0}
             role="group"
             aria-label={tr("projects.carouselTrackAria", "Lista de proyectos propios", "Personal projects list", "Llista de projectes propis")}
@@ -357,7 +357,7 @@ export const ProjectsSection: React.FC = () => {
                   aria-label={formatPositionLabel(idx, projects.length)}
                   className="projects-carousel-slide"
                 >
-                  <article className="h-full p-6 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md hover:border-primary/60 transition-all card-hover flex flex-col justify-between text-left group relative overflow-hidden select-none shadow-md hover:shadow-xl">
+                  <article className="h-full p-6 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md hover:-translate-y-1 hover:border-primary/60 transition-all duration-300 flex flex-col justify-between text-left group relative overflow-hidden select-none shadow-md hover:shadow-xl">
                     <div>
                       {/* Category Pill & Expand Hint */}
                       <div className="flex items-start justify-between gap-2 mb-3">

@@ -603,4 +603,32 @@ describe("Design Audit Fixes (Wave 1 TDD Suite)", () => {
     expect(cvMd).toContain("degree not finalized");
     expect(llmsFull).toBe(cvMd);
   });
+
+  it("HeroSection Photo Modal renders clean dialog padding (p-6 sm:p-8) and max-h-[90vh]", async () => {
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MotionConfig reducedMotion="always">
+          <ThemeProvider>
+            <LanguageProvider>
+              <HeroSection />
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionConfig>
+      );
+    });
+
+    const avatarBtn = container.querySelector("button[aria-label*='Carlos Lara Albir']") as HTMLButtonElement | null;
+    expect(avatarBtn).not.toBeNull();
+
+    await act(async () => {
+      avatarBtn?.click();
+    });
+
+    const dialog = document.body.querySelector("[role='dialog']") as HTMLElement | null;
+    expect(dialog).not.toBeNull();
+    expect(dialog?.className).toContain("p-6");
+    expect(dialog?.className).toContain("sm:p-8");
+    expect(dialog?.className).toContain("max-h-[90vh]");
+  });
 });
