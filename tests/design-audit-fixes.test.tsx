@@ -688,4 +688,38 @@ describe("Design Audit Fixes (Wave 1 TDD Suite)", () => {
     expect(panel?.getAttribute("aria-hidden")).toBe("true");
     expect(panel?.className).toContain("grid-rows-[0fr]");
   });
+
+  it("ExperienceTimeline Binn entry includes Cordova, osCommerce, PrestaShop, Magento, and WordPress in UI and CV files", async () => {
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MotionConfig reducedMotion="always">
+          <ThemeProvider>
+            <LanguageProvider>
+              <ExperienceTimeline />
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionConfig>
+      );
+    });
+
+    const binnBtn = container.querySelector(
+      "#experience button[aria-controls='exp-panel-binn']"
+    ) as HTMLButtonElement | null;
+    const binnPanel = container.querySelector("#exp-panel-binn") as HTMLElement | null;
+    expect(binnBtn).not.toBeNull();
+    expect(binnPanel).not.toBeNull();
+
+    for (const term of ["Cordova", "osCommerce", "PrestaShop", "Magento", "WordPress"]) {
+      expect(binnBtn?.textContent).toContain(term);
+      expect(binnPanel?.textContent).toContain(term);
+    }
+
+    const cvMd = readFile("public/cv.md");
+    const llmsFull = readFile("public/llms-full.txt");
+    for (const term of ["Cordova", "osCommerce", "PrestaShop", "Magento", "WordPress"]) {
+      expect(cvMd).toContain(term);
+    }
+    expect(llmsFull).toBe(cvMd);
+  });
 });

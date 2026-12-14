@@ -317,7 +317,10 @@
       "company": "Binn",
       "period": "2014 – 2015",
       "points": [
-        "Designed REST APIs for mobile applications and managed cloud infrastructure on AWS."
+        "Designed REST APIs for mobile applications and managed cloud infrastructure on AWS.",
+        "Developed hybrid smartphone applications using Apache Cordova.",
+        "Built custom e-commerce integrations with osCommerce, PrestaShop, and Magento.",
+        "Implemented custom WordPress plugins and production websites."
       ]
     },
     "early": {

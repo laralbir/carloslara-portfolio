@@ -84,7 +84,17 @@ export const ExperienceTimeline: React.FC = () => {
     },
     {
       id: "binn",
-      technologies: ["Node.js", "REST APIs", "AWS", "Linux"],
+      technologies: [
+        "Node.js",
+        "REST APIs",
+        "AWS",
+        "Apache Cordova",
+        "PrestaShop",
+        "Magento",
+        "osCommerce",
+        "WordPress",
+        "Linux",
+      ],
     },
     {
       id: "early",

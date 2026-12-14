@@ -317,7 +317,10 @@
       "company": "Binn",
       "period": "2014 – 2015",
       "points": [
-        "Disseny d'APIs REST per a aplicacions mòbils i administració d'infraestructura al núvol amb AWS."
+        "Disseny d'APIs REST per a aplicacions mòbils i administració d'infraestructura al núvol amb AWS.",
+        "Desenvolupament d'aplicacions híbrides per a smartphone amb Apache Cordova.",
+        "Integracions e-commerce a mida amb osCommerce, PrestaShop i Magento.",
+        "Implementació de plugins a mida i llocs web corporatius sobre WordPress."
       ]
     },
     "early": {
