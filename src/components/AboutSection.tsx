@@ -192,7 +192,7 @@ export const AboutSection: React.FC = () => {
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-md"
+                      ? "bg-gradient-to-r from-teal-700 to-cyan-700 dark:from-primary dark:to-cyan-400 text-primary-foreground shadow-md"
                       : "text-muted-foreground hover:text-foreground hover:bg-card"
                   }`}
                 >
@@ -213,17 +213,19 @@ export const AboutSection: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
-              className="text-left space-y-4 max-w-prose"
+              className="text-left space-y-4"
             >
               <h3 className="text-xl font-bold text-foreground">
                 {tabContent[activeTab].title}
               </h3>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {tabContent[activeTab].p1}
-              </p>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {tabContent[activeTab].p2}
-              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {tabContent[activeTab].p1}
+                </p>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {tabContent[activeTab].p2}
+                </p>
+              </div>
             </motion.div>
           </AnimatePresence>
 
