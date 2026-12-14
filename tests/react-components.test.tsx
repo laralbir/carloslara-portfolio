@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, beforeAll } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll, vi } from "vitest";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { LanguageProvider } from "../src/context/LanguageContext";
@@ -717,11 +717,14 @@ describe("React Portfolio Components", () => {
     await act(async () => {
       arcadeToggle?.click();
     });
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 50));
-    });
+    // ZX Spectrum ASCII Arcade is lazy-loaded via React.lazy; wait deterministically instead of fixed 50ms
+    await vi.waitFor(
+      () => {
+        expect(container.querySelector("[data-testid='zx-spectrum-arcade']")).not.toBeNull();
+      },
+      { timeout: 3000 }
+    );
 
-    // ZX Spectrum ASCII Arcade is now rendered inside the terminal
     const spectrumScreen = container.querySelector("[data-testid='zx-spectrum-arcade']");
     expect(spectrumScreen).not.toBeNull();
     expect(spectrumScreen?.textContent).toMatch(/1982 Sinclair Research|ZX SPECTRUM|INVADERS|ARKANOID/i);
