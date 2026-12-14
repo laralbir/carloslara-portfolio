@@ -4,7 +4,6 @@ import {
   Bot,
   Database,
   Cloud,
-  Sparkles,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -39,7 +38,7 @@ export const SkillsSection: React.FC = () => {
     },
     {
       id: "backend",
-      icon: <Server className="w-5 h-5 text-cyan-400" />,
+      icon: <Server className="w-5 h-5 text-cyan-700 dark:text-cyan-400" />,
       titleKey: "skills.catArch",
       tagKey: "skills.tagArch",
       summaryKey: "skills.summaryArch",
@@ -53,7 +52,7 @@ export const SkillsSection: React.FC = () => {
     },
     {
       id: "data",
-      icon: <Database className="w-5 h-5 text-indigo-400" />,
+      icon: <Database className="w-5 h-5 text-indigo-700 dark:text-indigo-300" />,
       titleKey: "skills.catData",
       tagKey: "skills.tagData",
       summaryKey: "skills.summaryData",
@@ -67,7 +66,7 @@ export const SkillsSection: React.FC = () => {
     },
     {
       id: "cloud",
-      icon: <Cloud className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />,
+      icon: <Cloud className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />,
       titleKey: "skills.catCloud",
       tagKey: "skills.tagCloud",
       summaryKey: "skills.summaryCloud",
@@ -86,19 +85,14 @@ export const SkillsSection: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{t("skills.tag") || "ARSENAL TECNOLÓGICO"}</span>
-          </div>
-
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
             {t("skills.title") || "Competencias Técnicas Clave"}
-            <span className="block bg-gradient-to-r from-primary via-cyan-400 to-emerald-400 bg-clip-text text-transparent mt-0.5">
+            <span className="block mt-0.5 bg-gradient-to-r from-teal-700 via-cyan-600 to-emerald-600 dark:from-teal-300 dark:via-cyan-300 dark:to-emerald-300 bg-clip-text text-transparent">
               {t("skills.titleHighlight") || "Herramientas de Maestría"}
             </span>
           </h2>
 
-          <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-prose mx-auto">
             {t("skills.subtitle") ||
               "Stack esencial forjado en 20+ años de arquitecturas críticas e ingeniería agéntica."}
           </p>
@@ -118,7 +112,7 @@ export const SkillsSection: React.FC = () => {
                     {cat.icon}
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold block">
+                    <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold block">
                       {t(cat.tagKey) || cat.id}
                     </span>
                     <h3 className="text-base sm:text-lg font-bold text-foreground group-hover:text-primary transition-colors">
@@ -128,7 +122,7 @@ export const SkillsSection: React.FC = () => {
                 </div>
 
                 {/* Synthesis summary */}
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-3.5">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-3.5 max-w-prose">
                   {t(cat.summaryKey)}
                 </p>
               </div>
@@ -138,7 +132,7 @@ export const SkillsSection: React.FC = () => {
                 {cat.primaryPills.map((pill) => (
                   <span
                     key={pill}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-primary/10 border border-primary/25 text-foreground hover:border-primary/50 transition-all"
+                    className="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-primary/10 border border-primary/25 text-foreground hover:border-primary/50 transition-all"
                   >
                     {pill}
                   </span>
@@ -146,7 +140,7 @@ export const SkillsSection: React.FC = () => {
                 {cat.secondaryPills.map((pill) => (
                   <span
                     key={pill}
-                    className="px-2 py-1 rounded-lg text-[11px] font-mono bg-background/80 border border-border/50 text-muted-foreground"
+                    className="px-2 py-1 rounded-lg text-xs font-mono bg-background/80 border border-border/50 text-muted-foreground"
                   >
                     {pill}
                   </span>

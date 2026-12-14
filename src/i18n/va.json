@@ -6,7 +6,8 @@
     "projects": "Projectes",
     "experience": "Trajectòria",
     "skills": "Stack",
-    "education": "Background",
+    "education": "Formació",
+    "roleTag": "Arquitecte Backend & IA",
     "offtopic": "Aficions",
     "contact": "Contacte",
     "themeLight": "Clar",
@@ -21,7 +22,9 @@
   "a11y": {
     "skipToContent": "Saltar al contingut principal",
     "toggleContrast": "Alternar mode alt contrast (Accessibilitat / Daltonisme)",
-    "contrastActive": "Mode alt contrast activat"
+    "contrastActive": "Mode alt contrast activat",
+    "contrastShort": "Contrast",
+    "contrastShortOn": "Contrast ON"
   },
   "hero": {
     "badge": "Buscant el meu pròxim gran repte · Senior / Staff / Tech Lead",
@@ -31,7 +34,12 @@
     "subtitle": "Més de 20 anys dissenyant arquitectures distribuïdes i sistemes d'alta concurrència que no cauen amb trànsit real (Event-Driven amb AWS SQS, SNS i EventBridge, microserveis en Node.js/TypeScript i sincronització OTA de missió crítica). Hui multiplique eixa experiència amb enginyeria agèntica i IA: Claude Code a la consola, servidors MCP propis, SDD i Harness Engineering.",
     "ctaProjects": "Fes-li una ullada als projectes",
     "ctaContact": "Fem un café?",
-    "ctaCv": "Veure Perfil / CV ↗",
+    "ctaCv": "CV (Markdown) ↗",
+    "terminalTabs": {
+      "mcp": "mcp.trace",
+      "eda": "eda.sqs",
+      "sdd": "sdd.gate"
+    },
     "statusBadge": "Disponible per a rols Senior / Staff",
     "metricYears": "Anys en Producció",
     "metricPrs": "PRs Merged",
@@ -86,7 +94,7 @@
     "badgeVerified": "100% Verificat",
     "message": "Aquest web no el vaig picar a mà línia a línia: el vaig dissenyar i programar amb agents autònoms (Claude Code + Antigravity) aplicant Spec-Driven Development i Harness Engineering (guardarraïls, tests TDD i bucles de verificació automàtics).",
     "infoBtn": "Com es va fer (SDD + Harness)",
-    "action": "Festeja les specs i commits en GitHub ➔",
+    "action": "Consulta les specs i commits en GitHub ➔",
     "modalTitle": "Com s'ha parit aquest web amb IA, SDD & Harness Engineering",
     "modalDesc": "Amb Spec-Driven Development (SDD) i Harness Engineering, el codi no és el punt de partida: és el resultat verificat d'especificacions clares, guardarraïls automàtics i feedback continu.",
     "modalStep1": "01. Anàlisi: Qui soc, números reals sense fum, què busque i especificacions clares.",
@@ -110,7 +118,7 @@
   "strengths": {
     "tag": "Pilars Tècnics",
     "title": "Àrees de Força & Especialització",
-    "subtitle": "El que de veritat domine després de més de 20 anys a la trinchera: arquitectures que no cauen, codi net i productivitat exponencial amb IA.",
+    "subtitle": "El que de veritat domine després de més de 20 anys a la trinxera: arquitectures que no cauen, codi net i productivitat exponencial amb IA.",
     "pillar1": {
       "level": "Nivell Staff / Lead",
       "years": "+10 anys d'experiència",
@@ -156,15 +164,15 @@
       "skill5": "Business Intelligence (BI)"
     },
     "tabs": {
-      "visionTab": "🎯 Visió & Trajectòria",
+      "visionTab": "Visió & Trajectòria",
       "visionTitle": "Unint 20 anys d'artesania backend amb l'era agèntica",
       "visionP1": "Porte programant i alçant arquitectures des d'abans que existira el núvol com el coneixem hui. He vist modes nàixer i morir, però els fonaments romanen: desacoblament, idempotència, resiliència i claredat de domini.",
       "visionP2": "Hui no lluite contra les eines d'Intel·ligència Artificial: les integre en el cor del meu flux diari a través de Claude Code i el protocol MCP, aconseguint un ritme de lliurament de 10x sense sacrificar ni un bri de rigor tècnic.",
-      "archTab": "⚡ Filosofia d'Arquitectura",
+      "archTab": "Filosofia d'Arquitectura",
       "archTitle": "Arquitectures que escalen sota foc real",
       "archP1": "El meu enfocament es basa en Clean Architecture i Event-Driven Design. Cada servei posseïx responsabilitats atòmiques, comunica esdeveniments asíncrons mitjançant AWS EventBridge o SQS, i garantix que un pic inesperat mai tombe el core del negoci.",
       "archP2": "Des de bases de dades SQL relacionals altament normalitzades fins a NoSQL optimitzat per a alta lectura, seleccione l'eina precisa per a cada necessitat de negoci.",
-      "sddTab": "🛠️ SDD & Harness Engineering",
+      "sddTab": "SDD & Harness Engineering",
       "sddTitle": "SDD & Harness Engineering: Zero al·lucinacions, 100% verificat",
       "sddP1": "Sota SDD i Harness Engineering, el codi és el resultat final d'especificacions clares i un entorn de control (regles de repositori, TDD i anàlisi estàtica) que guia l'agent sense marge d'error.",
       "sddP2": "Cada pull request supera proves automatitzades TDD (Red -> Green -> Refactor), guardarraïls Opengrep i validació de rendiment abans d'arribar a producció.",
@@ -250,8 +258,11 @@
     "titlePrefix": "Coses Interessants ",
     "titleHighlight": "que He Construït",
     "featured": "★ Destacat",
-    "auditedImpact": "Impacte Auditat:",
+    "auditedImpact": "Resultat:",
     "viewDetails": "Veure fitxa detallada",
+    "viewDetailsAria": "Veure fitxa detallada de {title}",
+    "viewGithubAria": "Veure codi de {title} a GitHub",
+    "githubTitle": "Veure repositori a GitHub",
     "viewRepo": "Veure Repositori GitHub",
     "modalProblem": "EL PROBLEMA DE NEGOCI:",
     "modalSolution": "LA SOLUCIÓ TÈCNICA:",
@@ -445,24 +456,27 @@
       "badge": "Precisió Mil·limètrica & Control Mental",
       "desc": "Esportista en actiu, Entrenador i Jutge Nacional de tir amb arc certificat pel Consejo Superior de Deportes (CSD). Vaig guiar el meu equip al títol de Campió Universitari d'Espanya. Cada tir exigix el mateix que un bon desplegament: respiració, postura mil·limètrica, focus absolut i serenitat total sota màxima pressió.",
       "photoCaption": "Diana oficial FITA a 50m amb fletxes en agrupació tancada. Concentració i tècnica mil·limètrica.",
-      "photoAlt": "Diana oficial de tir amb arc amb fletxes al centre"
+      "photoAlt": "Diana oficial de tir amb arc amb fletxes al centre",
+      "playBtn": "Obrir diana interactiva 50m"
     },
     "hifi": {
       "title": "HiFi & Audiòfil Multiformat",
       "badge": "Vinil · Casset · CD · Lossless Stream",
       "desc": "Amant del so d'alta fidelitat en tots els formats físics i digitals: l'encant analògic i la calidesa del vinil a 33 RPM, la mecànica nostàlgica de les cintes de casset, la fidelitat neta del Compact Disc i l'streaming Hi-Res sense pèrdues (FLAC/DSD). D'eixa devoció acústica va nàixer el meu projecte d'estació tàctil HiFi Ámbar.",
       "photoCaption": "Pletina vintage Pioneer CT-F650 amb vúmetres fluorescents en banc de calibratge.",
-      "photoAlt": "Pletina vintage Pioneer CT-F650 sobre banc de treball amb ferramentes"
+      "photoAlt": "Pletina vintage Pioneer CT-F650 sobre banc de treball amb ferramentes",
+      "playBtn": "Girar vinil HiFi"
     },
     "moto": {
       "title": "Mototurisme & Viatges en Moto",
       "badge": "Quilòmetres, Ports de Muntanya & Aventura",
       "desc": "Viatges en moto de mitjana i llarga distància per carretera i muntanya. Traçar corbes amb fluïdesa, planificar itineraris tècnics al detall i mantindre concentració constant durant centenars de quilòmetres. La mateixa resiliència que en producció: anticipació, atenció a l'entorn i gaudi del camí.",
       "photoCaption": "Moto tourer d'aventura després d'una exigent jornada coronant ports de muntanya.",
-      "photoAlt": "Moto de viatge amb casc Shoei i guants sobre el depòsit"
+      "photoAlt": "Moto de viatge amb casc Shoei i guants sobre el depòsit",
+      "playBtn": "Accelerar ruta en moto"
     },
     "titlePrefix": "Aficions & Passions ",
-    "titleHighlight": "que Motlen el Meu Caràcter",
+    "titleHighlight": "que Modelen el Meu Caràcter",
     "returnToPhoto": "Tornar a la fotografia real",
     "zoomPhoto": "Ampliar fotografia a pantalla completa",
     "closeZoom": "Tancar ampliació",
@@ -505,15 +519,18 @@
     "cvMarkdown": "CV Markdown (IA/ATS) ↗",
     "location": "Torrent, València, Espanya (o en qualsevol racó del món en remot)",
     "tag": "CONTACTE DIRECTE",
-    "titlePrefix": "¿Ens",
+    "titlePrefix": "Ens",
     "titleHighlight": "coneixem?",
     "emailCard": "Correu Electrònic",
     "emailCopy": "Copiar",
     "emailResponse": "Bústia personal directa",
     "linkedinCard": "Perfil Professional",
+    "linkedinDesc": "Perfil professional, recomanacions i trajectòria",
     "githubCard": "Repositoris & Codi Obert",
+    "githubDesc": "Repositoris, specs SDD i codi open-source",
     "locationCard": "Ubicació & Disponibilitat",
     "locationValue": "València, Espanya",
+    "locationDesc": "Remot global / Híbrid València",
     "formTitle": "Envia'm un Missatge",
     "formSubtitle": "Tens una vacant tècnica, un projecte exigent o vols contrastar visions d'arquitectura? Escriu-me i connectem.",
     "nameLabel": "El teu Nom / Empresa",
@@ -526,6 +543,8 @@
     "submittingBtn": "Enviant...",
     "emailCopiedToast": "Email copiat al porta-retalls! 📋",
     "emailCopiedToastDesc": "info@carloslara.dev a punt per a apegar.",
+    "emailCopyErrorToast": "No s'ha pogut copiar automàticament",
+    "emailCopyErrorToastDesc": "Copia manualment: info@carloslara.dev",
     "incompleteToast": "Camps incomplets",
     "incompleteToastDesc": "Per favor, introduïx el teu email i un breu missatge.",
     "successToast": "Missatge registrat! 🚀",
@@ -546,13 +565,24 @@
     "titleHighlight": "Resultat Final",
     "titleSuffix": ", no el Punt de Partida",
     "subtitle": "Agents autònoms (Claude Code, Antigravity) guiats per SDD i Harness Engineering (guardarraïls, TDD i feedback continu) per a entregar codi 100% verificat.",
+    "guardrailsOn": "Guardarraïls Harness: ON",
+    "exploreSection": "Explorar fase del pipeline",
+    "builtWithMeta": "Aquest portfolio seguix exactament aquestes 4 fases versionades en Git",
+    "openModalBtn": "Veure detall complet",
+    "closeModalAria": "Tancar modal",
     "step1": {
       "phase": "FASE 01",
       "role": "@analyst",
       "gate": "Gate 1 · Anàlisi",
       "title": "Elicitació de Requisits",
       "desc": "Objectius de negoci, mètriques auditades i casos d'ús abans d'escriure codi.",
-      "highlight": "Zero ambigüitat"
+      "highlight": "Zero ambigüitat",
+      "d1Label": "Abast i Mètriques",
+      "d1Detail": "KPIs auditats i límits operatius explícits abans de dissenyar.",
+      "d2Label": "Contractes de Domini",
+      "d2Detail": "Casos d'ús i restriccions SLA documentades sense ambigüitat.",
+      "d3Label": "Criteri d'Eixida",
+      "d3Detail": "Especificació aprovada i validada abans de passar a arquitectura."
     },
     "step2": {
       "phase": "FASE 02",
@@ -560,7 +590,13 @@
       "gate": "Gate 2 · Arquitectura",
       "title": "Disseny Tècnic & ADRs",
       "desc": "Patrons nets (EDA, Hexagonal), interfícies i stack justificat sense improvisar.",
-      "highlight": "ADRs documentades"
+      "highlight": "ADRs documentades",
+      "d1Label": "Arquitectura",
+      "d1Detail": "Patrons Event-Driven i Hexagonal desacoblats amb límits clars.",
+      "d2Label": "Decisions ADR",
+      "d2Detail": "Stack i compromisos tècnics justificats i versionats al repo.",
+      "d3Label": "Contractes i i18n",
+      "d3Detail": "Interfícies tipades i paritat garantida abans del repartiment de tasques."
     },
     "step3": {
       "phase": "FASE 03",
@@ -568,7 +604,13 @@
       "gate": "Gate 3 · Backlog Atòmic",
       "title": "Tasques Atòmiques & DoD",
       "desc": "Desglossament en tasques independents amb Criteris d'Acceptació i DoD verificable.",
-      "highlight": "DoD verificable"
+      "highlight": "DoD verificable",
+      "d1Label": "Vertical Slices",
+      "d1Detail": "Paquets de treball menuts, aïllats i llestos per a TDD estricte.",
+      "d2Label": "Criteris AC",
+      "d2Detail": "Condicions Given / When / Then verificables per cada unitat.",
+      "d3Label": "Definition of Done",
+      "d3Detail": "Checklist determinista que bloqueja codi incomplet o sense cobertura."
     },
     "step4": {
       "phase": "FASE 04",
@@ -576,7 +618,13 @@
       "gate": "Gate 4 · Harness & Prod ⚡",
       "title": "TDD & Harness Engineering",
       "desc": "Tests Vitest previs, guardarraïls Opengrep i hooks CI automàtics amb 0 reverts.",
-      "highlight": "0 Reverts auditats"
+      "highlight": "0 Reverts auditats",
+      "d1Label": "Cicle TDD Estricte",
+      "d1Detail": "Red → Green → Refactor amb Vitest abans de tocar lògica productiva.",
+      "d2Label": "Guardarraïls Harness",
+      "d2Detail": "Regles de repo, Opengrep i feedback automàtic validant cada canvi.",
+      "d3Label": "Entrega Contínua",
+      "d3Detail": "Build verificat i 0 reverts auditats en desplegar a producció."
     },
     "banner": {
       "tag": "ARTEFACTE DE REFERÈNCIA",

@@ -7,6 +7,7 @@
     "experience": "Experience",
     "skills": "Stack",
     "education": "Background",
+    "roleTag": "Backend & AI Architect",
     "offtopic": "Off-Topic",
     "contact": "Contact",
     "themeLight": "Light",
@@ -21,7 +22,9 @@
   "a11y": {
     "skipToContent": "Skip to main content",
     "toggleContrast": "Toggle high contrast mode (Accessibility / Daltonism)",
-    "contrastActive": "High contrast mode enabled"
+    "contrastActive": "High contrast mode enabled",
+    "contrastShort": "Contrast",
+    "contrastShortOn": "Contrast ON"
   },
   "hero": {
     "badge": "Looking for my next big challenge · Senior / Staff / Tech Lead",
@@ -31,7 +34,12 @@
     "subtitle": "Over 20 years designing resilient distributed architectures and high-concurrency systems that withstand real production load (Event-Driven with AWS SQS, SNS, and EventBridge, Node.js/TypeScript microservices, and mission-critical OTA synchronization). Today I multiply that track record with agentic AI: Claude Code in the terminal, custom MCP servers, SDD, and Harness Engineering.",
     "ctaProjects": "Check out my work & numbers",
     "ctaContact": "Let's chat",
-    "ctaCv": "View LinkedIn / CV ↗",
+    "ctaCv": "CV (Markdown) ↗",
+    "terminalTabs": {
+      "mcp": "mcp.trace",
+      "eda": "eda.sqs",
+      "sdd": "sdd.gate"
+    },
     "statusBadge": "Available for Senior / Staff roles",
     "metricYears": "Years in Production",
     "metricPrs": "PRs Merged",
@@ -156,15 +164,15 @@
       "skill5": "Business Intelligence (BI)"
     },
     "tabs": {
-      "visionTab": "🎯 Vision & Career",
+      "visionTab": "Vision & Career",
       "visionTitle": "Bridging 20 Years of Backend Craftsmanship with the Agentic Era",
       "visionP1": "I have been programming and building architectures since before the cloud existed as we know it today. I have seen trends come and go, but the fundamentals remain: decoupling, idempotency, resilience, and domain clarity.",
       "visionP2": "Today I don't fight against AI tools: I integrate them into the heart of my daily workflow via Claude Code and the MCP protocol, achieving 10x delivery speed without sacrificing a shred of technical rigor.",
-      "archTab": "⚡ Architecture Philosophy",
+      "archTab": "Architecture Philosophy",
       "archTitle": "Architectures That Scale Under Real Fire",
       "archP1": "My approach is built on Clean Architecture and Event-Driven Design. Each service owns atomic responsibilities, communicates asynchronous events via AWS EventBridge or SQS, and ensures unexpected traffic spikes never take down business operations.",
       "archP2": "From highly normalized relational SQL databases to read-optimized NoSQL, I select the precise tool tailored to each business requirement.",
-      "sddTab": "🛠️ SDD & Harness Engineering",
+      "sddTab": "SDD & Harness Engineering",
       "sddTitle": "SDD & Harness Engineering: Zero Hallucinations, 100% Verified",
       "sddP1": "Under SDD and Harness Engineering, code is the verified output of clear specifications combined with deterministic repository rules, TDD suites, and static guardrails that keep AI agents on track.",
       "sddP2": "Every pull request clears automated TDD unit tests (Red -> Green -> Refactor), Opengrep guardrails, and performance audits before reaching production.",
@@ -250,8 +258,11 @@
     "titlePrefix": "Interesting Things ",
     "titleHighlight": "I've Built",
     "featured": "★ Featured",
-    "auditedImpact": "Audited Impact:",
+    "auditedImpact": "Outcome:",
     "viewDetails": "View detailed specs",
+    "viewDetailsAria": "View details for {title}",
+    "viewGithubAria": "View {title} source code on GitHub",
+    "githubTitle": "View GitHub repository",
     "viewRepo": "View GitHub Repository",
     "modalProblem": "THE BUSINESS PROBLEM:",
     "modalSolution": "THE TECHNICAL SOLUTION:",
@@ -445,21 +456,24 @@
       "badge": "Laser Precision & Mental Focus",
       "desc": "Active competitor, certified National Archery Coach and Judge by the Spanish Sports Council (CSD). Coached my squad to the Spanish University Championship title. Every shot demands what high-concurrency systems require: breathing control, micrometric stance, laser focus, and absolute serenity under peak pressure.",
       "photoCaption": "Official 50m target with tight arrow grouping in the center. Laser focus and technical composure.",
-      "photoAlt": "Official archery target with arrows grouped in the bullseye"
+      "photoAlt": "Official archery target with arrows grouped in the bullseye",
+      "playBtn": "Launch 50m interactive target"
     },
     "hifi": {
       "title": "HiFi & Multi-format Audiophile",
       "badge": "Vinyl · Cassette · CD · Lossless Stream",
       "desc": "Audiophile embracing all physical and digital audio formats: the warm, organic analog ritual of 33 RPM vinyl, the nostalgic mechanics of cassette tapes, the crystalline accuracy of Compact Discs, and uncompressed Hi-Res streaming (FLAC/DSD). This acoustic devotion led directly to engineering the Ámbar touchscreen HiFi station.",
       "photoCaption": "Vintage Pioneer CT-F650 cassette deck with fluorescent meters on workbench undergoing calibration.",
-      "photoAlt": "Vintage Pioneer CT-F650 stereo cassette player on workbench with tools"
+      "photoAlt": "Vintage Pioneer CT-F650 stereo cassette player on workbench with tools",
+      "playBtn": "Spin analog vinyl player"
     },
     "moto": {
       "title": "Motorcycle Touring & Travel",
       "badge": "Long Distance, Mountain Passes & Freedom",
       "desc": "Medium and long-distance motorcycle road trips. Carving mountain passes, meticulously planning technical routes, and sustaining deep concentration across hundreds of miles. Built on the same engineering principles: anticipation, environmental awareness, and embracing the journey.",
       "photoCaption": "Adventure touring motorbike after a demanding route conquering high mountain passes.",
-      "photoAlt": "Touring motorcycle with Shoei helmet and gloves resting on fuel tank"
+      "photoAlt": "Touring motorcycle with Shoei helmet and gloves resting on fuel tank",
+      "playBtn": "Rev mountain pass throttle"
     },
     "titlePrefix": "Hobbies & Passions ",
     "titleHighlight": "Shaping My Character",
@@ -511,9 +525,12 @@
     "emailCopy": "Copy",
     "emailResponse": "Direct personal inbox",
     "linkedinCard": "Professional Profile",
+    "linkedinDesc": "Professional profile, endorsements & career history",
     "githubCard": "Open Source & Repositories",
+    "githubDesc": "Repositories, SDD specs & open-source code",
     "locationCard": "Location & Availability",
     "locationValue": "Valencia, Spain",
+    "locationDesc": "Global Remote / Hybrid Valencia",
     "formTitle": "Send Me a Message",
     "formSubtitle": "Have a technical vacancy, a demanding project, or want to discuss architecture approaches? Drop me a line and let's connect.",
     "nameLabel": "Your Name / Company",
@@ -526,6 +543,8 @@
     "submittingBtn": "Sending...",
     "emailCopiedToast": "Email copied to clipboard! 📋",
     "emailCopiedToastDesc": "info@carloslara.dev ready to paste.",
+    "emailCopyErrorToast": "Could not copy automatically",
+    "emailCopyErrorToastDesc": "Please copy manually: info@carloslara.dev",
     "incompleteToast": "Incomplete fields",
     "incompleteToastDesc": "Please provide your email and a brief message.",
     "successToast": "Message recorded! 🚀",
@@ -546,13 +565,24 @@
     "titleHighlight": "Final Outcome",
     "titleSuffix": ", not the Starting Point",
     "subtitle": "Autonomous agents (Claude Code, Antigravity) guided by SDD and Harness Engineering (guardrails, TDD, and feedback loops) for 100% verified code.",
+    "guardrailsOn": "Harness Guardrails: ON",
+    "exploreSection": "Explore pipeline phase",
+    "builtWithMeta": "This portfolio follows these exact 4 Git-versioned phases",
+    "openModalBtn": "View full details",
+    "closeModalAria": "Close modal",
     "step1": {
       "phase": "PHASE 01",
       "role": "@analyst",
       "gate": "Gate 1 · Analysis",
       "title": "Requirements Elicitation",
       "desc": "Business goals, audited metrics, and use cases specified before writing any code.",
-      "highlight": "Zero ambiguity"
+      "highlight": "Zero ambiguity",
+      "d1Label": "Scope & Metrics",
+      "d1Detail": "Audited KPIs and explicit operational boundaries before designing.",
+      "d2Label": "Domain Contracts",
+      "d2Detail": "Use cases and SLA constraints documented without ambiguity.",
+      "d3Label": "Exit Criteria",
+      "d3Detail": "Specification approved and validated before moving to architecture."
     },
     "step2": {
       "phase": "PHASE 02",
@@ -560,7 +590,13 @@
       "gate": "Gate 2 · Architecture",
       "title": "Technical Design & ADRs",
       "desc": "Clean patterns (EDA, Hexagonal), contracts, and justified stack decisions.",
-      "highlight": "Documented ADRs"
+      "highlight": "Documented ADRs",
+      "d1Label": "Architecture",
+      "d1Detail": "Decoupled Event-Driven and Hexagonal patterns with clear boundaries.",
+      "d2Label": "ADR Decisions",
+      "d2Detail": "Tech stack and trade-offs justified and versioned in the repo.",
+      "d3Label": "Contracts & i18n",
+      "d3Detail": "Typed interfaces and guaranteed parity before task breakdown."
     },
     "step3": {
       "phase": "PHASE 03",
@@ -568,7 +604,13 @@
       "gate": "Gate 3 · Atomic Backlog",
       "title": "Atomic Tasks & DoD",
       "desc": "Isolated work packages with Acceptance Criteria and verifiable Definition of Done.",
-      "highlight": "Verifiable DoD"
+      "highlight": "Verifiable DoD",
+      "d1Label": "Vertical Slices",
+      "d1Detail": "Small, isolated work packages ready for strict TDD.",
+      "d2Label": "Acceptance Criteria",
+      "d2Detail": "Verifiable Given / When / Then conditions per unit.",
+      "d3Label": "Definition of Done",
+      "d3Detail": "Deterministic checklist blocking incomplete or uncovered code."
     },
     "step4": {
       "phase": "PHASE 04",
@@ -576,7 +618,13 @@
       "gate": "Gate 4 · Harness & Prod ⚡",
       "title": "TDD & Harness Engineering",
       "desc": "Vitest-first TDD, Opengrep guardrails, and automated CI hooks with 0 reverts.",
-      "highlight": "0 Audited reverts"
+      "highlight": "0 Audited reverts",
+      "d1Label": "Strict TDD Loop",
+      "d1Detail": "Red → Green → Refactor with Vitest before touching production logic.",
+      "d2Label": "Harness Guardrails",
+      "d2Detail": "Repo rules, Opengrep, and automated feedback validating every change.",
+      "d3Label": "Continuous Delivery",
+      "d3Detail": "Verified build and 0 audited reverts when deploying to production."
     },
     "banner": {
       "tag": "REFERENCE ARTIFACT",

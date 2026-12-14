@@ -14,6 +14,11 @@
   --color-primary-foreground: hsl(var(--primary-foreground));
 
   --color-card: hsl(var(--card));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
@@ -83,6 +88,8 @@
     --primary: 174 100% 22%;
     --primary-foreground: 0 0% 100%;
     --border: 214 32% 91%;
+    --muted: 210 30% 94%;
+    --muted-foreground: 215 19% 38%;
 
     &:has(> head > meta[name="color-scheme"][content*="dark"]) {
       color-scheme: only dark;
@@ -100,6 +107,8 @@
     --primary: 172 100% 40%;
     --primary-foreground: 222 47% 8%;
     --border: 217 33% 20%;
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 70%;
 
     --color-background: hsl(var(--background));
     --color-foreground: hsl(var(--foreground));
@@ -107,6 +116,8 @@
     --color-primary: hsl(var(--primary));
     --color-primary-foreground: hsl(var(--primary-foreground));
     --color-border: hsl(var(--border));
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
     color: hsl(var(--foreground));
   }
 
@@ -131,6 +142,8 @@
     --primary: 48 100% 50%; /* High visibility pure gold #FFD700 */
     --primary-foreground: 0 0% 0%;
     --border: 0 0% 85%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 92%;
   }
 
   /* High Contrast Light Mode */
@@ -143,6 +156,8 @@
     --primary: 220 100% 35%; /* High-contrast royal blue #0044cc */
     --primary-foreground: 0 0% 100%;
     --border: 0 0% 15%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 15%;
   }
 
   * {
@@ -156,8 +171,17 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    font-family: var(--font-sans);
     transition: background-color 0.3s ease, color 0.3s ease;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 }
 

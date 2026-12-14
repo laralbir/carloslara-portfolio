@@ -1,9 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ExternalLink,
-  Sparkles,
   ArrowRight,
   ArrowUpRight,
   ChevronLeft,
@@ -12,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
+import { AccessibleModal } from "./ui/AccessibleModal";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface ProjectItem {
@@ -35,7 +33,7 @@ function getVisibleSlidesCount(): number {
 }
 
 export const ProjectsSection: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState<number>(() => getVisibleSlidesCount());
@@ -44,22 +42,16 @@ export const ProjectsSection: React.FC = () => {
   const pendingTargetRef = useRef<number | null>(null);
   const lastAnnouncedRef = useRef<number>(0);
 
-  // Close modal on Escape key and lock body scroll
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProject(null);
-    };
-    if (selectedProject) {
-      window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [selectedProject]);
+  const tr = useCallback(
+    (key: string, esFallback: string, enFallback: string, vaFallback?: string) => {
+      const val = t(key);
+      if (val && val !== key) return val;
+      if (language === "en") return enFallback;
+      if (language === "va") return vaFallback || esFallback;
+      return esFallback;
+    },
+    [t, language]
+  );
 
   const projects: ProjectItem[] = [
     {
@@ -80,9 +72,7 @@ export const ProjectsSection: React.FC = () => {
       problemKey: "projects.personal3.problem",
       solutionKey: "projects.personal3.solution",
       impactKey: "projects.personal3.impact",
-      githubUrl: "https://github.com/laralbir",
       tags: ["Python / Flask", "PyWebView", "Kodi JSON-RPC", "Spotify API", "VU-Meter"],
-      featured: true,
     },
     {
       id: "personal8",
@@ -105,7 +95,6 @@ export const ProjectsSection: React.FC = () => {
       impactKey: "projects.personal6.impact",
       githubUrl: "https://github.com/laralbir/ext2drive",
       tags: ["Android Kotlin", "Jetpack Compose", "Google Drive API", "USB OTG / SD", "SDD & TDD"],
-      featured: true,
     },
     {
       id: "personal7",
@@ -116,7 +105,6 @@ export const ProjectsSection: React.FC = () => {
       impactKey: "projects.personal7.impact",
       githubUrl: "https://github.com/laralbir/img2asciiIM",
       tags: ["Android Kotlin", "Jetpack Compose", "Offline-First", "Braille & ASCII", "SDD & TDD"],
-      featured: true,
     },
     {
       id: "personal4",
@@ -127,7 +115,6 @@ export const ProjectsSection: React.FC = () => {
       impactKey: "projects.personal4.impact",
       githubUrl: "https://github.com/laralbir/md-gh-navigator",
       tags: ["Android Kotlin", "Jetpack Compose", "Antigravity Agents", "Mermaid", "SDD"],
-      featured: true,
     },
     {
       id: "personal2",
@@ -136,7 +123,6 @@ export const ProjectsSection: React.FC = () => {
       problemKey: "projects.personal2.problem",
       solutionKey: "projects.personal2.solution",
       impactKey: "projects.personal2.impact",
-      githubUrl: "https://github.com/laralbir",
       tags: ["Reverse Engineering", "Embedded Linux", "SquashFS", "Claude Code"],
     },
   ];
@@ -186,13 +172,12 @@ export const ProjectsSection: React.FC = () => {
 
   const formatPositionLabel = useCallback(
     (index: number, total: number) => {
-      const template = t("projects.carouselSlideLabel");
-      const base = template && template !== "projects.carouselSlideLabel" ? template : "{current} de {total}";
+      const base = tr("projects.carouselSlideLabel", "{current} de {total}", "{current} of {total}", "{current} de {total}");
       return base
         .replace("{current}", String(index + 1))
         .replace("{total}", String(total));
     },
-    [t]
+    [tr]
   );
 
   const scrollToSlide = useCallback(
@@ -281,24 +266,29 @@ export const ProjectsSection: React.FC = () => {
     };
   }, [getNearestSlideIndex, formatPositionLabel, projects, stepCount, t]);
 
+  const sliceRangeLabel =
+    visibleCount > 1
+      ? `${activeIndex + 1}–${Math.min(activeIndex + visibleCount, projects.length)} / ${projects.length}`
+      : `${activeIndex + 1} / ${projects.length}`;
+
   return (
     <section id="projects" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{t("projects.tag") || "PROYECTOS PROPIOS & OPEN SOURCE"}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-            {t("projects.titlePrefix") || "Cosas Interesantes "}
-            <span className="bg-gradient-to-r from-primary via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-              {t("projects.titleHighlight") || "que He Construido"}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+            {tr("projects.titlePrefix", "Cosas Interesantes ", "Interesting Things ", "Coses Interessants ")}
+            <span className="bg-gradient-to-r from-teal-700 via-cyan-600 to-emerald-600 dark:from-teal-300 dark:via-cyan-300 dark:to-emerald-300 bg-clip-text text-transparent">
+              {tr("projects.titleHighlight", "que He Construido", "I've Built", "que He Construït")}
             </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            {t("projects.subtitle") ||
-              "Proyectos propios de Android, IA agéntica, hardware y sistemas embebidos en código abierto."}
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            {tr(
+              "projects.subtitle",
+              "Proyectos propios de Android, IA agéntica, hardware y sistemas embebidos en código abierto.",
+              "Open-source personal projects spanning native Android, agentic AI, embedded reverse engineering, and custom hardware.",
+              "Projectes propis d'Android, IA agèntica, hardware i sistemes encastats en codi obert."
+            )}
           </p>
         </div>
 
@@ -307,13 +297,13 @@ export const ProjectsSection: React.FC = () => {
           data-testid="projects-carousel"
           role="region"
           aria-roledescription="carousel"
-          aria-label={t("projects.carouselAria") || "Carrusel de proyectos propios"}
+          aria-label={tr("projects.carouselAria", "Carrusel de proyectos propios", "Personal projects carousel", "Carrusel de projectes propis")}
           className="relative"
         >
           {/* Previous / Next Controls placed before the track in DOM order */}
           <div className="flex items-center justify-between gap-4 mb-4">
             <span className="text-xs font-mono text-muted-foreground px-3 py-1 rounded-full bg-card/70 border border-border/60">
-              {activeIndex + 1} / {stepCount}
+              {sliceRangeLabel}
             </span>
 
             <div className="flex items-center gap-2">
@@ -321,8 +311,8 @@ export const ProjectsSection: React.FC = () => {
                 type="button"
                 data-direction="previous"
                 onClick={() => scrollToSlide(activeIndex - 1)}
-                aria-label={t("projects.carouselPrev") || "Proyecto anterior"}
-                className="w-10 h-10 rounded-full bg-card/90 border border-border/80 hover:border-primary/60 text-foreground hover:text-primary flex items-center justify-center shadow-sm transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                aria-label={tr("projects.carouselPrev", "Proyecto anterior", "Previous project", "Projecte anterior")}
+                className="w-11 h-11 rounded-full bg-card/90 border border-border/80 hover:border-primary/60 text-foreground hover:text-primary flex items-center justify-center shadow-sm transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -330,8 +320,8 @@ export const ProjectsSection: React.FC = () => {
                 type="button"
                 data-direction="next"
                 onClick={() => scrollToSlide(activeIndex + 1)}
-                aria-label={t("projects.carouselNext") || "Siguiente proyecto"}
-                className="w-10 h-10 rounded-full bg-card/90 border border-border/80 hover:border-primary/60 text-foreground hover:text-primary flex items-center justify-center shadow-sm transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                aria-label={tr("projects.carouselNext", "Siguiente proyecto", "Next project", "Projecte següent")}
+                className="w-11 h-11 rounded-full bg-card/90 border border-border/80 hover:border-primary/60 text-foreground hover:text-primary flex items-center justify-center shadow-sm transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -345,106 +335,120 @@ export const ProjectsSection: React.FC = () => {
             className="projects-carousel-track py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-2xl"
             tabIndex={0}
             role="group"
-            aria-label={t("projects.carouselTrackAria") || "Lista de proyectos propios"}
+            aria-label={tr("projects.carouselTrackAria", "Lista de proyectos propios", "Personal projects list", "Llista de projectes propis")}
           >
-            {projects.map((proj, idx) => (
-              <div
-                key={proj.id}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={formatPositionLabel(idx, projects.length)}
-                className="projects-carousel-slide"
-              >
-                <article
-                  className="h-full p-6 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md hover:border-primary/60 transition-all card-hover flex flex-col justify-between text-left group relative overflow-hidden select-none shadow-md hover:shadow-xl"
+            {projects.map((proj, idx) => {
+              const titleText = t(proj.titleKey);
+              const viewDetailsAria = tr(
+                "projects.viewDetailsAria",
+                "Ver ficha detallada de {title}",
+                "View detailed specs for {title}",
+                "Veure fitxa detallada de {title}"
+              ).replace("{title}", titleText);
+              const viewGithubAria = tr(
+                "projects.viewGithubAria",
+                "Ver código de {title} en GitHub",
+                "View {title} source code on GitHub",
+                "Veure codi de {title} a GitHub"
+              ).replace("{title}", titleText);
+
+              return (
+                <div
+                  key={proj.id}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={formatPositionLabel(idx, projects.length)}
+                  className="projects-carousel-slide"
                 >
-                  <div>
-                    {/* Category Pill & Expand Hint */}
-                    <div className="flex items-start justify-between gap-2 mb-3">
-                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                        {proj.featured && (
-                          <span className="inline-flex items-center text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-semibold whitespace-nowrap shrink-0">
-                            {t("projects.featured") || "★ Destacado"}
+                  <article className="h-full p-6 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md hover:border-primary/60 transition-all card-hover flex flex-col justify-between text-left group relative overflow-hidden select-none shadow-md hover:shadow-xl">
+                    <div>
+                      {/* Category Pill & Expand Hint */}
+                      <div className="flex items-start justify-between gap-2 mb-3">
+                        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                          {proj.featured && (
+                            <span className="inline-flex items-center text-xs font-mono px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-semibold whitespace-nowrap shrink-0">
+                              {tr("projects.featured", "★ Destacado", "★ Featured", "★ Destacat")}
+                            </span>
+                          )}
+                          <span className="inline-flex items-center text-xs font-mono px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium whitespace-nowrap max-w-full truncate">
+                            {t(proj.tagKey)}
+                          </span>
+                        </div>
+                        <span className="p-1 rounded-full text-muted-foreground group-hover:text-primary transition-colors shrink-0">
+                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </span>
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors mb-3">
+                        {titleText}
+                      </h3>
+
+                      {/* Concise Summary (Problem & Scope) */}
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-4 max-w-prose line-clamp-3">
+                        {t(proj.problemKey)}
+                      </p>
+
+                      {/* Tinted Emerald Audited Impact Callout */}
+                      <div className="project-impact-box p-3.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-600/20 dark:bg-emerald-950/40 dark:border-emerald-500/30 mb-4">
+                        <div className="text-xs font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold mb-1 flex items-center gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{tr("projects.auditedImpact", "Impacto Auditado:", "Audited Impact:", "Impacte Auditat:")}</span>
+                        </div>
+                        <p className="text-xs text-emerald-800 dark:text-emerald-300 font-medium leading-relaxed line-clamp-2">
+                          {t(proj.impactKey)}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Footer with Tags and Buttons */}
+                    <div>
+                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/40 mb-4">
+                        {proj.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2 py-0.5 rounded-md text-xs font-mono bg-background/80 border border-border/50 text-muted-foreground"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                        {proj.tags.length > 3 && (
+                          <span className="px-2 py-0.5 rounded-md text-xs font-mono text-muted-foreground bg-muted/40">
+                            +{proj.tags.length - 3}
                           </span>
                         )}
-                        <span className="inline-flex items-center text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium whitespace-nowrap max-w-full truncate">
-                          {t(proj.tagKey)}
-                        </span>
                       </div>
-                      <span className="p-1 rounded-full text-muted-foreground group-hover:text-primary transition-colors shrink-0">
-                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </span>
-                    </div>
 
-                    {/* Title */}
-                    <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors mb-3 line-clamp-2">
-                      {t(proj.titleKey)}
-                    </h3>
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(proj)}
+                          aria-label={viewDetailsAria}
+                          className="min-h-11 text-xs font-semibold text-primary group-hover:text-primary/80 flex items-center gap-1.5 transition-colors cursor-pointer after:content-[''] after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-md"
+                        >
+                          <span>{tr("projects.viewDetails", "Ver ficha detallada", "View detailed specs", "Veure fitxa detallada")}</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                        </button>
 
-                    {/* Concise Summary (Problem & Scope) */}
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4">
-                      {t(proj.problemKey)}
-                    </p>
-
-                    {/* Audited Impact Callout */}
-                    <div className="project-impact-box p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 dark:bg-emerald-950/40 dark:border-emerald-500/30 mb-4">
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold mb-1 flex items-center gap-1">
-                        <CheckCircle className="w-3.5 h-3.5 shrink-0" />
-                        <span>{t("projects.auditedImpact") || "Impacto Auditado:"}</span>
+                        {proj.githubUrl && (
+                          <a
+                            href={proj.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="relative z-10 min-h-11 px-3 py-2 rounded-lg bg-card border border-border/60 hover:border-primary/50 text-muted-foreground hover:text-foreground transition-all inline-flex items-center gap-1.5 text-xs font-mono"
+                            aria-label={viewGithubAria}
+                            title={tr("projects.githubTitle", "Ver repositorio en GitHub", "View repository on GitHub", "Veure repositori a GitHub")}
+                          >
+                            <GithubIcon className="w-3.5 h-3.5" />
+                            <span>GitHub</span>
+                          </a>
+                        )}
                       </div>
-                      <p className="text-xs text-emerald-900 dark:text-emerald-200 font-medium line-clamp-2">
-                        {t(proj.impactKey)}
-                      </p>
                     </div>
-                  </div>
-
-                  {/* Footer with Tags and Buttons */}
-                  <div>
-                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/40 mb-4">
-                      {proj.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-background/80 border border-border/50 text-muted-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      {proj.tags.length > 3 && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono text-muted-foreground bg-muted/40">
-                          +{proj.tags.length - 3}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProject(proj)}
-                        aria-label={`Ver ficha detallada de ${t(proj.titleKey)}`}
-                        className="text-xs font-semibold text-primary group-hover:text-primary/80 flex items-center gap-1 transition-colors cursor-pointer after:content-[''] after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-md"
-                      >
-                        <span>{t("projects.viewDetails") || "Ver ficha detallada"}</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                      </button>
-
-                      {proj.githubUrl && (
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="relative z-10 p-1.5 rounded-lg bg-card border border-border/60 hover:border-primary/50 text-muted-foreground hover:text-foreground transition-all flex items-center gap-1 text-[11px] font-mono"
-                          aria-label={`Ver código de ${t(proj.titleKey)} en GitHub`}
-                          title="Ver repositorio en GitHub"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>GitHub</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              </div>
-            ))}
+                  </article>
+                </div>
+              );
+            })}
           </div>
 
           {/* Visually hidden polite live region updated after user navigation/scroll settles */}
@@ -452,19 +456,15 @@ export const ProjectsSection: React.FC = () => {
             {statusAnnouncement}
           </p>
 
-          {/* Direct Slide Marker Buttons (>=28x28px hit target, width+color active state) */}
+          {/* Direct Slide Marker Buttons (44x44px hit target, width+color active state) */}
           <nav
             data-testid="projects-carousel-markers"
-            aria-label={t("projects.carouselMarkersAria") || "Seleccionar proyecto"}
+            aria-label={tr("projects.carouselMarkersAria", "Seleccionar proyecto", "Choose a project", "Seleccionar projecte")}
             className="mt-6 flex items-center justify-center gap-1.5"
           >
             {projects.slice(0, stepCount).map((proj, idx) => {
               const isActive = idx === activeIndex;
-              const goToTemplate = t("projects.carouselGoTo");
-              const goToBase =
-                goToTemplate && goToTemplate !== "projects.carouselGoTo"
-                  ? goToTemplate
-                  : "Ir a {title}";
+              const goToBase = tr("projects.carouselGoTo", "Ir a {title}", "Go to {title}", "Anar a {title}");
               return (
                 <button
                   key={proj.id}
@@ -472,7 +472,7 @@ export const ProjectsSection: React.FC = () => {
                   onClick={() => scrollToSlide(idx)}
                   aria-current={isActive ? "true" : undefined}
                   aria-label={goToBase.replace("{title}", t(proj.titleKey))}
-                  className="min-w-[28px] min-h-[28px] inline-flex items-center justify-center rounded-full cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="min-w-11 min-h-11 inline-flex items-center justify-center rounded-full cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span
                     className={`block h-2.5 rounded-full transition-all duration-300 ${
@@ -487,110 +487,102 @@ export const ProjectsSection: React.FC = () => {
           </nav>
         </div>
 
-        {/* Project Detail Modal rendered in top-level Portal to avoid section z-index stacking context overlap */}
-        {typeof document !== "undefined" &&
-          createPortal(
-            <AnimatePresence>
-              {selectedProject && (
-                <div
-                  data-testid="project-detail-modal"
-                  role="dialog"
-                  aria-modal="true"
-                  className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md cursor-pointer"
-                  onClick={() => setSelectedProject(null)}
-                >
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                    transition={{ duration: 0.25 }}
-                    onClick={(e) => e.stopPropagation()}
-                    className="bg-card border border-border rounded-2xl p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative text-left cursor-default"
-                  >
-                    <button
-                      onClick={() => setSelectedProject(null)}
-                      className="absolute top-5 right-5 p-2 rounded-full hover:bg-background/80 text-muted-foreground hover:text-foreground cursor-pointer"
-                      aria-label={t("projects.modalCloseAria") || "Cerrar modal"}
-                    >
-                      <X className="w-5 h-5" />
-                    </button>
+        {/* Project Detail Modal via AccessibleModal */}
+        <AccessibleModal
+          isOpen={Boolean(selectedProject)}
+          onClose={() => setSelectedProject(null)}
+          titleId="project-modal-title"
+          testId="project-detail-modal"
+          maxWidthClass="max-w-2xl"
+          panelClassName="p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
+        >
+          {selectedProject && (
+            <div className="relative text-left">
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                className="absolute -top-2 -right-2 min-w-11 min-h-11 inline-flex items-center justify-center rounded-full hover:bg-background/80 text-muted-foreground hover:text-foreground cursor-pointer"
+                aria-label={tr("projects.modalCloseAria", "Cerrar modal", "Close modal", "Tancar modal")}
+              >
+                <X className="w-5 h-5" />
+              </button>
 
-                    <div className="text-xs font-mono text-primary font-semibold mb-2">
-                      {t(selectedProject.tagKey)}
-                    </div>
-                    <h3 className="text-2xl font-bold text-foreground mb-4">
-                      {t(selectedProject.titleKey)}
-                    </h3>
+              <div className="text-xs font-mono text-primary font-semibold mb-2 pr-10">
+                {t(selectedProject.tagKey)}
+              </div>
+              <h3 id="project-modal-title" className="text-2xl font-bold text-foreground mb-4 pr-10">
+                {t(selectedProject.titleKey)}
+              </h3>
 
-                    <div className="space-y-4 text-sm leading-relaxed mb-6">
-                      <div>
-                        <h4 className="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold mb-1">
-                          {t("projects.modalProblem") || "EL PROBLEMA DE NEGOCIO:"}
-                        </h4>
-                        <p className="text-muted-foreground">{t(selectedProject.problemKey)}</p>
-                      </div>
-                      <div>
-                        <h4 className="font-mono text-xs text-cyan-700 dark:text-cyan-400 font-semibold mb-1">
-                          {t("projects.modalSolution") || "LA SOLUCIÓN TÉCNICA:"}
-                        </h4>
-                        <p className="text-muted-foreground">{t(selectedProject.solutionKey)}</p>
-                      </div>
-                      <div className="project-impact-box p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 dark:bg-emerald-950/40 dark:border-emerald-500/30">
-                        <h4 className="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold mb-1">
-                          {t("projects.modalImpact") || "EL RESULTADO / MÉTRICA:"}
-                        </h4>
-                        <p className="text-emerald-900 dark:text-emerald-200 font-medium">{t(selectedProject.impactKey)}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {selectedProject.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-1 rounded-md text-xs font-mono bg-background border border-border text-foreground"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-border/40">
-                      {selectedProject.demoUrl && (
-                        <a
-                          href={selectedProject.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-xl text-xs font-semibold font-mono border border-primary/40 text-primary hover:bg-primary/10 transition-all flex items-center gap-2"
-                        >
-                          <span>Web Demo</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      )}
-                      {selectedProject.githubUrl && (
-                        <a
-                          href={selectedProject.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-xl text-xs font-semibold font-mono bg-primary text-primary-foreground hover:bg-primary/90 transition-all flex items-center gap-2"
-                        >
-                          <GithubIcon className="w-4 h-4" />
-                          <span>{t("projects.viewRepo") || "Ver Repositorio GitHub"}</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      )}
-                      <button
-                        onClick={() => setSelectedProject(null)}
-                        className="px-4 py-2 rounded-xl text-xs font-semibold border border-border hover:bg-card text-foreground cursor-pointer"
-                      >
-                        {t("projects.modalClose") || "Cerrar"}
-                      </button>
-                    </div>
-                  </motion.div>
+              <div className="space-y-4 text-sm leading-relaxed mb-6 max-w-prose">
+                <div>
+                  <h4 className="font-mono text-xs text-amber-700 dark:text-amber-400 font-semibold mb-1">
+                    {tr("projects.modalProblem", "EL PROBLEMA DE NEGOCIO:", "THE BUSINESS PROBLEM:", "EL PROBLEMA DE NEGOCI:")}
+                  </h4>
+                  <p className="text-muted-foreground">{t(selectedProject.problemKey)}</p>
                 </div>
-              )}
-            </AnimatePresence>,
-            document.body
+                <div>
+                  <h4 className="font-mono text-xs text-cyan-700 dark:text-cyan-400 font-semibold mb-1">
+                    {tr("projects.modalSolution", "LA SOLUCIÓN TÉCNICA:", "THE TECHNICAL SOLUTION:", "LA SOLUCIÓ TÈCNICA:")}
+                  </h4>
+                  <p className="text-muted-foreground">{t(selectedProject.solutionKey)}</p>
+                </div>
+                <div className="project-impact-box p-3.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-600/20 dark:bg-emerald-950/40 dark:border-emerald-500/30">
+                  <h4 className="font-mono text-xs text-emerald-700 dark:text-emerald-400 font-bold mb-1">
+                    {tr("projects.modalImpact", "EL RESULTADO / MÉTRICA:", "THE RESULT / METRIC:", "EL RESULTAT / MÈTRICA:")}
+                  </h4>
+                  <p className="text-emerald-800 dark:text-emerald-300 font-medium">
+                    {t(selectedProject.impactKey)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 mb-6">
+                {selectedProject.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-1 rounded-md text-xs font-mono bg-background border border-border text-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-border/40">
+                {selectedProject.demoUrl && (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-11 px-4 py-2 rounded-xl text-xs font-semibold font-mono border border-primary/40 text-primary hover:bg-primary/10 transition-all inline-flex items-center gap-2"
+                  >
+                    <span>Web Demo</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                {selectedProject.githubUrl && (
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-11 px-4 py-2 rounded-xl text-xs font-semibold font-mono bg-primary text-primary-foreground hover:bg-primary/90 transition-all inline-flex items-center gap-2"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                    <span>{tr("projects.viewRepo", "Ver Repositorio GitHub", "View GitHub Repository", "Veure Repositori GitHub")}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  className="min-h-11 px-4 py-2 rounded-xl text-xs font-semibold border border-border hover:bg-card text-foreground cursor-pointer"
+                >
+                  {tr("projects.modalClose", "Cerrar", "Close", "Tancar")}
+                </button>
+              </div>
+            </div>
           )}
+        </AccessibleModal>
       </div>
     </section>
   );

@@ -6,7 +6,8 @@
     "projects": "Proyectos",
     "experience": "Trayectoria",
     "skills": "Stack",
-    "education": "Background",
+    "education": "Formación",
+    "roleTag": "Arquitecto Backend & IA",
     "offtopic": "Aficiones",
     "contact": "Contacto",
     "themeLight": "Claro",
@@ -21,7 +22,9 @@
   "a11y": {
     "skipToContent": "Saltar al contenido principal",
     "toggleContrast": "Alternar modo alto contraste (Accesibilidad / Daltonismo)",
-    "contrastActive": "Modo alto contraste activado"
+    "contrastActive": "Modo alto contraste activado",
+    "contrastShort": "Contraste",
+    "contrastShortOn": "Contraste ON"
   },
   "hero": {
     "badge": "Buscando mi próximo gran reto · Senior / Staff / Tech Lead",
@@ -31,7 +34,12 @@
     "subtitle": "Más de 20 años diseñando arquitecturas distribuidas de alta concurrencia que no se caen con tráfico real (Event-Driven con AWS SQS, SNS y EventBridge, microservicios en Node.js/TypeScript y sincronización OTA de misión crítica). Hoy multiplico esa experiencia con ingeniería agéntica e IA: Claude Code en la terminal, servidores MCP propios, SDD y Harness Engineering.",
     "ctaProjects": "Échale un ojo a mis proyectos",
     "ctaContact": "¿Nos tomamos un café?",
-    "ctaCv": "Ver Perfil / CV ↗",
+    "ctaCv": "CV (Markdown) ↗",
+    "terminalTabs": {
+      "mcp": "mcp.trace",
+      "eda": "eda.sqs",
+      "sdd": "sdd.gate"
+    },
     "statusBadge": "Disponible para roles Senior / Staff",
     "metricYears": "Años en Producción",
     "metricPrs": "PRs Merged",
@@ -156,15 +164,15 @@
       "skill5": "Business Intelligence (BI)"
     },
     "tabs": {
-      "visionTab": "🎯 Visión & Trayectoria",
+      "visionTab": "Visión & Trayectoria",
       "visionTitle": "Uniendo 20 años de artesanía backend con la era agéntica",
       "visionP1": "Llevo programando y levantando arquitecturas desde antes de que existiera la nube como la conocemos hoy. He visto modas nacer y morir, pero los fundamentos permanecen: desacoplamiento, idempotencia, resiliencia y claridad de dominio.",
       "visionP2": "Hoy no peleo contra las herramientas de Inteligencia Artificial: las integro en el corazón de mi flujo diario a través de Claude Code y el protocolo MCP, logrando un ritmo de entrega de 10x sin sacrificar ni un ápice de rigor técnico.",
-      "archTab": "⚡ Filosofía de Arquitectura",
+      "archTab": "Filosofía de Arquitectura",
       "archTitle": "Arquitecturas que escalan bajo fuego real",
       "archP1": "Mi enfoque se basa en Clean Architecture y Event-Driven Design. Cada servicio posee responsabilidades atómicas, comunica eventos asíncronos mediante AWS EventBridge o SQS, y garantiza que un pico inesperado nunca tumbe el core del negocio.",
       "archP2": "Desde bases de datos SQL relacionales altamente normalizadas hasta NoSQL optimizado para alta lectura, selecciono la herramienta precisa para cada necesidad de negocio.",
-      "sddTab": "🛠️ SDD & Harness Engineering",
+      "sddTab": "SDD & Harness Engineering",
       "sddTitle": "SDD & Harness Engineering: Cero alucinaciones, 100% verificado",
       "sddP1": "Bajo SDD y Harness Engineering, el código es el resultado final de especificaciones claras y un entorno de control (reglas de repositorio, TDD y análisis estático) que guía al agente sin margen de error.",
       "sddP2": "Cada pull request supera pruebas automatizadas TDD (Red -> Green -> Refactor), guardarraíles Opengrep y validación de rendimiento antes de llegar a producción.",
@@ -250,8 +258,11 @@
     "titlePrefix": "Cosas Interesantes ",
     "titleHighlight": "que He Construido",
     "featured": "★ Destacado",
-    "auditedImpact": "Impacto Auditado:",
+    "auditedImpact": "Resultado:",
     "viewDetails": "Ver ficha detallada",
+    "viewDetailsAria": "Ver ficha detallada de {title}",
+    "viewGithubAria": "Ver código de {title} en GitHub",
+    "githubTitle": "Ver repositorio en GitHub",
     "viewRepo": "Ver Repositorio GitHub",
     "modalProblem": "EL PROBLEMA DE NEGOCIO:",
     "modalSolution": "LA SOLUCIÓN TÉCNICA:",
@@ -445,21 +456,24 @@
       "badge": "Precisión Milimétrica & Control Mental",
       "desc": "Deportista en activo, Entrenador y Juez Nacional de tiro con arco certificado por el Consejo Superior de Deportes (CSD). Guié a mi equipo al título de Campeón Universitario de España. Cada tiro exige lo mismo que un buen despliegue: respiración, postura milimétrica, foco absoluto y serenidad total bajo máxima presión.",
       "photoCaption": "Diana oficial FITA a 50m con flechas en agrupación cerrada. Concentración y técnica milimétrica.",
-      "photoAlt": "Diana oficial de tiro con arco con flechas en el centro"
+      "photoAlt": "Diana oficial de tiro con arco con flechas en el centro",
+      "playBtn": "Abrir diana interactiva 50m"
     },
     "hifi": {
       "title": "HiFi & Audiofilia Multiformato",
       "badge": "Vinilo · Cassette · CD · Lossless Stream",
       "desc": "Amante del sonido de alta fidelidad en todos sus formatos físicos y digitales: el encanto analógico y la calidez del vinilo a 33 RPM, la mecánica nostálgica de las cintas de cassette, la fidelidad limpia del Compact Disc y el streaming Hi-Res sin pérdidas (FLAC/DSD). De esta devoción acústica nació mi proyecto de estación táctil HiFi Ámbar.",
       "photoCaption": "Pletina vintage Pioneer CT-F650 con vúmetros fluorescentes en banco de trabajo y calibración.",
-      "photoAlt": "Pletina vintage Pioneer CT-F650 sobre banco de trabajo con herramientas"
+      "photoAlt": "Pletina vintage Pioneer CT-F650 sobre banco de trabajo con herramientas",
+      "playBtn": "Girar vinilo HiFi"
     },
     "moto": {
       "title": "Mototurismo & Viajes en Moto",
       "badge": "Kilómetros, Puertos de Montaña & Aventura",
       "desc": "Viajes en moto de media y larga distancia por carretera y montaña. Trazar curvas con fluidez, planificar itinerarios técnicos al detalle y mantener concentración constante durante cientos de kilómetros. La misma resiliencia que en producción: anticipación, atención al entorno y disfrute del camino.",
       "photoCaption": "Moto tourer de aventura tras una jornada técnica cruzando puertos de montaña.",
-      "photoAlt": "Moto de viaje con casco Shoei y guantes sobre el depósito"
+      "photoAlt": "Moto de viaje con casco Shoei y guantes sobre el depósito",
+      "playBtn": "Acelerar ruta en moto"
     },
     "titlePrefix": "Aficiones & Pasiones ",
     "titleHighlight": "que Moldean mi Carácter",
@@ -511,9 +525,12 @@
     "emailCopy": "Copiar",
     "emailResponse": "Bandeja personal directa",
     "linkedinCard": "Perfil Profesional",
+    "linkedinDesc": "Perfil profesional, recomendaciones y trayectoria",
     "githubCard": "Repositorios & Código Abierto",
+    "githubDesc": "Repositorios, specs SDD y código open-source",
     "locationCard": "Ubicación & Disponibilidad",
     "locationValue": "Valencia, España",
+    "locationDesc": "Remoto global / Híbrido Valencia",
     "formTitle": "Envíame un Mensaje",
     "formSubtitle": "¿Tienes una vacante técnica, un proyecto exigente o quieres contrastar visiones de arquitectura? Escríbeme y conectamos.",
     "nameLabel": "Tu Nombre / Empresa",
@@ -526,6 +543,8 @@
     "submittingBtn": "Enviando...",
     "emailCopiedToast": "¡Email copiado al portapapeles! 📋",
     "emailCopiedToastDesc": "info@carloslara.dev listo para pegar.",
+    "emailCopyErrorToast": "No se pudo copiar automáticamente",
+    "emailCopyErrorToastDesc": "Copia manualmente: info@carloslara.dev",
     "incompleteToast": "Campos incompletos",
     "incompleteToastDesc": "Por favor, introduce tu email y un breve mensaje.",
     "successToast": "¡Mensaje registrado! 🚀",
@@ -546,13 +565,24 @@
     "titleHighlight": "Resultado Final",
     "titleSuffix": ", no el Punto de Partida",
     "subtitle": "Agentes autónomos (Claude Code, Antigravity) guiados por SDD y Harness Engineering (guardarraíles, TDD y feedback continuo) para entregar código 100% verificado.",
+    "guardrailsOn": "Guardarraíles Harness: ON",
+    "exploreSection": "Explorar fase del pipeline",
+    "builtWithMeta": "Este portfolio sigue exactamente estas 4 fases versionadas en Git",
+    "openModalBtn": "Ver detalle completo",
+    "closeModalAria": "Cerrar modal",
     "step1": {
       "phase": "FASE 01",
       "role": "@analyst",
       "gate": "Gate 1 · Análisis",
       "title": "Elicitación de Requisitos",
       "desc": "Objetivos de negocio, métricas auditadas y casos de uso antes de escribir código.",
-      "highlight": "Cero ambigüedad"
+      "highlight": "Cero ambigüedad",
+      "d1Label": "Alcance & Métricas",
+      "d1Detail": "KPIs auditados y límites operativos explícitos antes de diseñar.",
+      "d2Label": "Contratos de Dominio",
+      "d2Detail": "Casos de uso y restricciones SLA documentadas sin ambigüedad.",
+      "d3Label": "Criterio de Salida",
+      "d3Detail": "Especificación aprobada y validada antes de pasar a arquitectura."
     },
     "step2": {
       "phase": "FASE 02",
@@ -560,7 +590,13 @@
       "gate": "Gate 2 · Arquitectura",
       "title": "Diseño Técnico & ADRs",
       "desc": "Patrones limpios (EDA, Hexagonal), interfaces y stack justificado sin improvisar.",
-      "highlight": "ADRs documentadas"
+      "highlight": "ADRs documentadas",
+      "d1Label": "Arquitectura",
+      "d1Detail": "Patrones Event-Driven y Hexagonal desacoplados con límites claros.",
+      "d2Label": "Decisiones ADR",
+      "d2Detail": "Stack y compromisos técnicos justificados y versionados en el repo.",
+      "d3Label": "Contratos & i18n",
+      "d3Detail": "Interfaces tipadas y paridad garantizada antes del reparto de tareas."
     },
     "step3": {
       "phase": "FASE 03",
@@ -568,7 +604,13 @@
       "gate": "Gate 3 · Backlog Atómico",
       "title": "Tareas Atómicas & DoD",
       "desc": "Despiece en tareas independientes con Criterios de Aceptación y DoD verificable.",
-      "highlight": "DoD verificable"
+      "highlight": "DoD verificable",
+      "d1Label": "Vertical Slices",
+      "d1Detail": "Paquetes de trabajo pequeños, aislados y listos para TDD estricto.",
+      "d2Label": "Criterios AC",
+      "d2Detail": "Condiciones Given / When / Then verificables por cada unidad.",
+      "d3Label": "Definition of Done",
+      "d3Detail": "Checklist determinista que bloquea código incompleto o sin cobertura."
     },
     "step4": {
       "phase": "FASE 04",
@@ -576,7 +618,13 @@
       "gate": "Gate 4 · Harness & Prod ⚡",
       "title": "TDD & Harness Engineering",
       "desc": "Tests Vitest previos, guardarraíles Opengrep y hooks CI automáticos con 0 reverts.",
-      "highlight": "0 Reverts auditados"
+      "highlight": "0 Reverts auditados",
+      "d1Label": "Ciclo TDD Estricto",
+      "d1Detail": "Red → Green → Refactor con Vitest antes de tocar lógica productiva.",
+      "d2Label": "Guardarraíles Harness",
+      "d2Detail": "Reglas de repo, Opengrep y feedback automático validando cada cambio.",
+      "d3Label": "Entrega Continua",
+      "d3Detail": "Build verificado y 0 reverts auditados al desplegar en producción."
     },
     "banner": {
       "tag": "ARTEFACTO DE REFERENCIA",

@@ -580,10 +580,10 @@ describe("React Portfolio Components", () => {
     expect(grid?.className).toContain("lg:grid-cols-4");
     expect(grid?.className).toContain("sm:grid-cols-2");
 
-    // Heading title is rendered in black without text-transparent gradient
+    // Heading title uses semantic text-foreground without text-transparent gradient
     const heading = container.querySelector("#contact h2") as HTMLHeadingElement | null;
     expect(heading).not.toBeNull();
-    expect(heading?.className).toContain("text-black");
+    expect(heading?.className).toContain("text-foreground");
     expect(heading?.textContent).toMatch(/¿Nos conocemos\?|Let's get in touch|Ens coneixem\?/);
     expect(heading?.querySelector(".bg-clip-text")).toBeNull();
 
@@ -613,7 +613,7 @@ describe("React Portfolio Components", () => {
     expect(copyBtn?.textContent).toMatch(/Copiado|Copied/i);
   });
 
-  it("StarBackground renders light celestial pastel stars, meteors and atmospheric halos in light theme", async () => {
+  it("StarBackground renders luminous atmospheric halos, optional dark-only subtle stars, and zero meteors", async () => {
     const { StarBackground } = await import("../src/components/StarBackground");
     const root = createRoot(container);
     await act(async () => {
@@ -624,33 +624,21 @@ describe("React Portfolio Components", () => {
       );
     });
 
-    const bgContainer = container.querySelector("[data-testid='star-background']");
+    const bgContainer = container.querySelector("[data-testid='star-background']") as HTMLElement | null;
     expect(bgContainer).not.toBeNull();
+    expect(bgContainer?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelectorAll(".meteor").length).toBe(0);
 
-    // Check light ambient halos have lighter tones (teal-300 / cyan-300 / indigo-300) instead of dark 500 tones
-    const halos = container.querySelectorAll(".blur-3xl");
-    expect(halos.length).toBe(3);
-    expect(halos[0].className).toContain("bg-teal-300");
-    expect(halos[1].className).toContain("bg-cyan-300");
-    expect(halos[2].className).toContain("bg-indigo-300");
+    const bgHtml = bgContainer?.innerHTML || "";
+    expect(bgHtml).toMatch(/blur-3xl/);
+    expect(bgHtml).toMatch(/bg-teal-(?:300|400)/);
+    expect(bgHtml).toMatch(/bg-cyan-(?:300|400)/);
 
-    // Check stars have lighter pastel classes
-    const stars = container.querySelectorAll(".star");
-    expect(stars.length).toBeGreaterThan(0);
-    const starClasses = Array.from(stars).map((s) => s.className).join(" ");
-    expect(starClasses).toMatch(/bg-teal-400|bg-cyan-400|bg-indigo-300/);
-    expect(starClasses).not.toContain("bg-teal-600");
-    expect(starClasses).not.toContain("bg-cyan-600");
-    expect(starClasses).not.toContain("bg-indigo-600");
-
-    // Check meteors have initial opacity-0, 215deg angle and animation-fill-mode both to prevent horizontal frozen bars on load
-    const meteors = container.querySelectorAll(".meteor");
-    expect(meteors.length).toBeGreaterThan(0);
-    meteors.forEach((meteor) => {
-      expect(meteor.className).toContain("opacity-0");
-      expect(meteor.className).toContain("[transform:rotate(215deg)]");
-      expect((meteor as HTMLElement).style.animationFillMode).toBe("both");
-    });
+    // Any subtle stars must be dark-mode only (never polluting light mode)
+    const stars = Array.from(container.querySelectorAll(".star"));
+    for (const star of stars) {
+      expect(star.closest(".dark\\:block")).not.toBeNull();
+    }
   });
 
   it("MotoThrottle renders grand solid alpine mountains with green slopes and pine trees without transparencies", async () => {
