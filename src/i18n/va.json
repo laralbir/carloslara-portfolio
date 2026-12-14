@@ -388,10 +388,10 @@
     },
     "csDegree": {
       "title": "Enginyeria Informàtica",
-      "institution": "Universitat Politècnica de València (UPV)",
-      "desc": "+80% dels crèdits superats, amb focus en Enginyeria del Software i Sistemes Distribuïts.",
+      "institution": "UPV · +80% cursat",
+      "desc": "Estudis universitaris a la Universitat Politècnica de València (+80% de crèdits cursats, sense finalitzar), amb focus en Enginyeria del Software i Sistemes Distribuïts.",
       "tag": "Enginyeria del Software",
-      "badge": "UPV (+80% crèdits superats)",
+      "badge": "UPV · +80% cursat (sense finalitzar)",
       "chips": [
         "Sistemes Distribuïts",
         "Arquitectura de Software",

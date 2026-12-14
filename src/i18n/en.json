@@ -388,10 +388,10 @@
     },
     "csDegree": {
       "title": "Computer Science Engineering",
-      "institution": "Polytechnic University of Valencia (UPV)",
-      "desc": "+80% completed with specialization in Software Engineering and Distributed Systems.",
+      "institution": "UPV · 80%+ coursework",
+      "desc": "University coursework at Universitat Politècnica de València (80%+ credits completed, degree not finalized), focused on Software Engineering and Distributed Systems.",
       "tag": "Software Engineering",
-      "badge": "UPV (+80% credits completed)",
+      "badge": "UPV · 80%+ coursework (unfinished)",
       "chips": [
         "Distributed Systems",
         "Software Architecture",

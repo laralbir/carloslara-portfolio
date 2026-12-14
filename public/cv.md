@@ -119,9 +119,9 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 
 ## Education & Academic Background
 
-- **Computer Software Engineering**  
-  *Universitat Politècnica de València (UPV)*  
-  Completed +80% of degree credits; specialized in Software Engineering, Distributed Systems, and Database Theory.
+- **Computer Software Engineering (Coursework)**  
+  *Universitat Politècnica de València (UPV) — 80%+ credits completed (degree not finalized)*  
+  Focused on Software Engineering, Distributed Systems, and Database Theory.
 - **Specialization in Artificial Intelligence & Big Data (CFGS)**  
   *Official Technical Specialization (In progress, 2026)*  
   Machine learning, neural networks, deep learning models, and big data streaming pipelines.

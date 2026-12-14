@@ -22,7 +22,6 @@ interface ProjectItem {
   githubUrl?: string;
   demoUrl?: string;
   tags: string[];
-  featured?: boolean;
 }
 
 function getVisibleSlidesCount(): number {
@@ -63,7 +62,6 @@ export const ProjectsSection: React.FC = () => {
       impactKey: "projects.personal5.impact",
       githubUrl: "https://github.com/laralbir/japan-travel-tools",
       tags: ["Android Kotlin", "Jetpack Compose", "Offline-First", "Gemini AI & ML Kit OCR", "SDD & TDD"],
-      featured: true,
     },
     {
       id: "personal3",
@@ -84,7 +82,6 @@ export const ProjectsSection: React.FC = () => {
       githubUrl: "https://github.com/laralbir/warules-mcp",
       demoUrl: "https://laralbir.github.io/warules-mcp/",
       tags: ["MCP Server", "Python 3.11", "SQLite FTS5", "sqlite-wasm", "SDD & TDD"],
-      featured: true,
     },
     {
       id: "personal6",
@@ -365,11 +362,6 @@ export const ProjectsSection: React.FC = () => {
                       {/* Category Pill & Expand Hint */}
                       <div className="flex items-start justify-between gap-2 mb-3">
                         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                          {proj.featured && (
-                            <span className="inline-flex items-center text-xs font-mono px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-semibold whitespace-nowrap shrink-0">
-                              {tr("projects.featured", "★ Destacado", "★ Featured", "★ Destacat")}
-                            </span>
-                          )}
                           <span className="inline-flex items-center text-xs font-mono px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium whitespace-nowrap max-w-full truncate">
                             {t(proj.tagKey)}
                           </span>

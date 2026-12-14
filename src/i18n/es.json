@@ -388,10 +388,10 @@
     },
     "csDegree": {
       "title": "Ingeniería Informática",
-      "institution": "Universidad Politécnica de Valencia (UPV)",
-      "desc": "+80% de la carrera superada, con foco en Ingeniería del Software y Sistemas Distribuidos.",
+      "institution": "UPV · +80% cursado",
+      "desc": "Estudios universitarios en la Universitat Politècnica de València (+80% de créditos cursados, sin finalizar), con foco en Ingeniería del Software y Sistemas Distribuidos.",
       "tag": "Ingeniería del Software",
-      "badge": "UPV (+80% créditos superados)",
+      "badge": "UPV · +80% cursado (sin finalizar)",
       "chips": [
         "Sistemas Distribuidos",
         "Arquitectura de Software",

@@ -538,4 +538,69 @@ describe("Design Audit Fixes (Wave 1 TDD Suite)", () => {
     expect(dronesCard).toBeDefined();
     expect(dronesCard?.className).not.toContain("md:col-span-2");
   });
+
+  it("ProjectsSection renders zero Destacado/Featured badges on project cards", async () => {
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <MotionConfig reducedMotion="always">
+          <ThemeProvider>
+            <LanguageProvider>
+              <ProjectsSection />
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionConfig>
+      );
+    });
+
+    const articles = Array.from(container.querySelectorAll("article"));
+    expect(articles.length).toBe(7);
+    for (const article of articles) {
+      expect(article.textContent).not.toMatch(/Destacado|Featured|Destacat/i);
+    }
+  });
+
+  it("EducationSection and CV files subtly clarify UPV coursework was not finalized", async () => {
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <ThemeProvider>
+          <LanguageProvider>
+            <EducationSection />
+          </LanguageProvider>
+        </ThemeProvider>
+      );
+    });
+
+    expect(container.textContent).toContain("+80% cursado");
+    expect(container.textContent).toContain("sin finalizar");
+
+    await act(async () => {
+      root.unmount();
+    });
+
+    localStorage.setItem("user_lang", "en");
+    document.body.innerHTML = "";
+    container = document.createElement("div");
+    document.body.appendChild(container);
+
+    const rootEn = createRoot(container);
+    await act(async () => {
+      rootEn.render(
+        <ThemeProvider>
+          <LanguageProvider>
+            <EducationSection />
+          </LanguageProvider>
+        </ThemeProvider>
+      );
+    });
+
+    expect(container.textContent).toContain("80%+ coursework");
+    expect(container.textContent).toContain("not finalized");
+
+    const cvMd = readFile("public/cv.md");
+    const llmsFull = readFile("public/llms-full.txt");
+    expect(cvMd).toContain("degree not finalized");
+    expect(llmsFull).toBe(cvMd);
+  });
 });
