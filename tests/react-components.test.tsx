@@ -113,6 +113,9 @@ describe("React Portfolio Components", () => {
     expect(container.textContent).toContain("Desarrollo de Aplicaciones Informáticas");
     expect(container.textContent).toContain("Tiro con Arco");
     expect(container.textContent).toContain("Campeones Universitarios de España");
+    expect(container.textContent).toContain("A1/A3");
+    expect(container.textContent).toContain("12 dic 2026");
+    expect(container.textContent).toContain("12 de diciembre de 2026");
   });
 
   it("SkillsSection renders essential core pillars and high-impact technologies", async () => {
@@ -366,6 +369,7 @@ describe("React Portfolio Components", () => {
     expect(document.body.textContent).toContain("FASE 02");
     expect(document.body.textContent).toContain("FASE 03");
     expect(document.body.textContent).toContain("FASE 04");
+    expect(document.body.querySelector(".border-l-4")).toBeNull();
 
     // Click close button (rendered in document.body portal)
     const closeBtn = document.querySelector("button[aria-label='Cerrar modal']") as HTMLButtonElement | null;
@@ -413,6 +417,7 @@ describe("React Portfolio Components", () => {
     expect(blueprint).not.toBeNull();
     expect(blueprint?.className).not.toContain("dark ");
     expect(blueprint?.querySelector("pre")).toBeNull();
+    expect(blueprint?.querySelector(".h-1.w-full")).toBeNull();
     expect(blueprint?.textContent).toContain("specs/01-analisis/SPEC-01.md");
     expect(blueprint?.textContent).toContain("Alcance & Métricas");
 

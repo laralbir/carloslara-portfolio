@@ -416,6 +416,19 @@
         "Consistencia Técnica"
       ]
     },
+    "drones": {
+      "title": "Certificado Oficial de Piloto de Drones (UAS) A1/A3",
+      "institution": "AESA / EASA · 12 dic 2026",
+      "desc": "Certificación oficial europea de piloto a distancia en Categoría Abierta (subcategorías A1 y A3), obtenida el 12 de diciembre de 2026 bajo normativa EASA/AESA sobre seguridad aérea, meteorología y gestión operativa de riesgos.",
+      "tag": "Aeronáutica & UAS",
+      "badge": "AESA / EASA · 12 dic 2026",
+      "chips": [
+        "Categoría Abierta A1/A3",
+        "Normativa EASA / AESA",
+        "Seguridad Operacional",
+        "Espacio Aéreo UAS"
+      ]
+    },
     "tag": "Formación & Disciplina",
     "titleHighlight": "Curiosidad Continua & Rendimiento"
   },

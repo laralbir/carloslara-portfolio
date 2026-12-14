@@ -131,6 +131,9 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 - **National Archery Coach & Judge**  
   *Certified by the Higher Sports Council (Consejo Superior de Deportes - CSD)*  
   Coached squad to the Spanish University Championship title. Applies sports discipline, micrometric precision, laser focus, and emotional self-regulation under peak pressure to distributed systems engineering.
+- **Official European Drone Pilot Certificate (UAS) A1/A3**  
+  *AESA / EASA — Obtained December 12, 2026*  
+  Certified remote pilot in Open Category (A1/A3) under European aviation safety, airspace, and operational risk management standards.
 
 ---
 

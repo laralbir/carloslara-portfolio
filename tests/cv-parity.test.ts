@@ -51,6 +51,9 @@ describe("CV & LLM Profiles Parity and Keyword Alignment", () => {
     expect(idxExt2Drive).toBeGreaterThan(idxWarules);
     expect(idxImg2Ascii).toBeGreaterThan(idxExt2Drive);
     expect(idxMdNav).toBeGreaterThan(idxImg2Ascii);
+
+    expect(cvMd).toContain("A1/A3");
+    expect(cvMd).toContain("December 12, 2026");
   });
 
   it("keeps llms.txt accurate and links public open-source repositories", () => {

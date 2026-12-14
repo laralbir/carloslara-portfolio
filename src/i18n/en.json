@@ -416,6 +416,19 @@
         "Technical Consistency"
       ]
     },
+    "drones": {
+      "title": "Official Drone Pilot Certificate (UAS) A1/A3",
+      "institution": "AESA / EASA · Dec 12, 2026",
+      "desc": "Official European remote pilot certification in Open Category (subcategories A1 and A3), obtained on December 12, 2026 under EASA/AESA aviation safety, meteorology, and operational risk regulations.",
+      "tag": "Aviation & UAS",
+      "badge": "AESA / EASA · Dec 12, 2026",
+      "chips": [
+        "Open Category A1/A3",
+        "EASA / AESA Regulations",
+        "Operational Safety",
+        "UAS Airspace"
+      ]
+    },
     "tag": "Education & Discipline",
     "titleHighlight": "Continuous Curiosity & High Performance"
   },

@@ -24,7 +24,6 @@ interface PhaseStep {
   desc: string;
   artifact: string;
   highlight: string;
-  topAccent: string;
   badgeStyle: string;
   nodeStyle: string;
   deliverables: DeliverableRow[];
@@ -46,7 +45,6 @@ export const SddSection: React.FC = () => {
         "Objetivos de negocio, métricas auditadas y casos de uso antes de escribir código.",
       artifact: "specs/01-analisis/SPEC-01.md",
       highlight: t("sdd.step1.highlight") || "Cero ambigüedad",
-      topAccent: "from-teal-500 to-cyan-400",
       badgeStyle: "bg-teal-500/10 border-teal-500/35 text-teal-700 dark:text-teal-300",
       nodeStyle: "border-teal-500/60 bg-teal-500/15 text-teal-700 dark:text-teal-300",
       deliverables: [
@@ -75,7 +73,6 @@ export const SddSection: React.FC = () => {
         "Patrones limpios (EDA, Hexagonal), interfaces y stack justificado sin improvisar.",
       artifact: "specs/02-plan/PLAN-01.md",
       highlight: t("sdd.step2.highlight") || "ADRs documentadas",
-      topAccent: "from-cyan-500 to-blue-400",
       badgeStyle: "bg-cyan-500/10 border-cyan-500/35 text-cyan-700 dark:text-cyan-300",
       nodeStyle: "border-cyan-500/60 bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
       deliverables: [
@@ -104,7 +101,6 @@ export const SddSection: React.FC = () => {
         "Despiece en tareas independientes con Criterios de Aceptación y DoD verificable.",
       artifact: "specs/03-task/TASK-01.md",
       highlight: t("sdd.step3.highlight") || "DoD verificable",
-      topAccent: "from-amber-500 to-orange-400",
       badgeStyle: "bg-amber-500/10 border-amber-500/35 text-amber-700 dark:text-amber-300",
       nodeStyle: "border-amber-500/60 bg-amber-500/15 text-amber-700 dark:text-amber-300",
       deliverables: [
@@ -133,7 +129,6 @@ export const SddSection: React.FC = () => {
         "Tests Vitest previos, guardarraíles Opengrep y hooks CI automáticos con 0 reverts.",
       artifact: "tests/*.test.ts & src/",
       highlight: t("sdd.step4.highlight") || "0 Reverts auditados",
-      topAccent: "from-emerald-500 to-teal-400",
       badgeStyle: "bg-emerald-500/10 border-emerald-500/35 text-emerald-700 dark:text-emerald-300",
       nodeStyle: "border-emerald-500/60 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
       deliverables: [
@@ -255,9 +250,6 @@ export const SddSection: React.FC = () => {
               data-testid="sdd-blueprint-sheet"
               className="w-full bg-card/85 backdrop-blur-md border border-border/80 rounded-2xl shadow-xl overflow-hidden flex flex-col justify-between text-left relative"
             >
-              {/* Top phase accent gradient bar */}
-              <div className={`h-1 w-full bg-gradient-to-r ${current.topAccent}`} />
-
               {/* Subtle architectural watermark phase number */}
               <span
                 aria-hidden="true"

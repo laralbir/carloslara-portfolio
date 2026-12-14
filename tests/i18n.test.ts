@@ -85,6 +85,13 @@ describe('i18n Engine & Language Control', () => {
 
     expect(t('projects.case1.title', 'es')).toBe('projects.case1.title');
     expect(t('projects.case3.title', 'es')).toBe('projects.case3.title');
+
+    expect(t('education.drones.title', 'es')).toContain('A1/A3');
+    expect(t('education.drones.institution', 'es')).toContain('2026');
+    expect(t('education.drones.title', 'en')).toContain('A1/A3');
+    expect(t('education.drones.institution', 'en')).toContain('2026');
+    expect(t('education.drones.title', 'va')).toContain('A1/A3');
+    expect(t('education.drones.institution', 'va')).toContain('2026');
   });
 
   it('guarantees 100% key parity and zero missing translations across es, en, and va', async () => {

@@ -54,7 +54,7 @@ export const AiCalloutBanner: React.FC = () => {
       aria-label="Agentic AI Development Disclosure"
       className="relative z-20 px-4 sm:px-6 lg:px-8 py-6 mt-2 sm:-mt-6 mb-4 max-w-7xl mx-auto w-full"
     >
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-card/95 via-primary/[0.07] to-cyan-500/[0.08] dark:from-card/90 dark:via-primary/[0.12] dark:to-cyan-950/40 border border-primary/30 shadow-xl backdrop-blur-xl p-5 sm:p-7 transition-all hover:border-primary/50">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-card/95 via-primary/[0.07] to-cyan-500/[0.08] dark:from-card/90 dark:via-primary/[0.12] dark:to-cyan-950/40 border border-border/80 shadow-xl backdrop-blur-xl p-5 sm:p-7 transition-all hover:border-primary/40">
         {/* Subtle decorative glow accents without negative overflow margins */}
         <div className="absolute top-0 right-0 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-cyan-400/10 blur-3xl pointer-events-none" />
@@ -194,22 +194,22 @@ export const AiCalloutBanner: React.FC = () => {
 
               {/* 4 Steps Breakdown */}
               <div className="mt-6 space-y-3 font-mono text-xs">
-                <div className="p-3.5 rounded-xl bg-background/70 border-l-4 border-l-primary border border-border/40 text-foreground">
+                <div className="p-3.5 rounded-xl bg-background/70 border border-border/60 text-foreground">
                   <span className="font-bold text-primary mr-1.5">[FASE 01]</span>
                   {t("aiCallout.modalStep1") ||
                     "01. Análisis: Quién soy, números reales sin humo, qué busco y especificaciones claras."}
                 </div>
-                <div className="p-3.5 rounded-xl bg-background/70 border-l-4 border-l-cyan-400 border border-border/40 text-foreground">
+                <div className="p-3.5 rounded-xl bg-background/70 border border-border/60 text-foreground">
                   <span className="font-bold text-cyan-400 mr-1.5">[FASE 02]</span>
                   {t("aiCallout.modalStep2") ||
                     "02. Plan: Arquitectura técnica, i18n, estilos sin librerías pesadas y despliegue continuo en GitHub Pages."}
                 </div>
-                <div className="p-3.5 rounded-xl bg-background/70 border-l-4 border-l-amber-400 border border-border/40 text-foreground">
+                <div className="p-3.5 rounded-xl bg-background/70 border border-border/60 text-foreground">
                   <span className="font-bold text-amber-400 mr-1.5">[FASE 03]</span>
                   {t("aiCallout.modalStep3") ||
                     "03. Task: Despiece en tareas pequeñas con Definition of Done (DoD) estricto."}
                 </div>
-                <div className="p-3.5 rounded-xl bg-background/70 border-l-4 border-l-emerald-400 border border-border/40 text-foreground">
+                <div className="p-3.5 rounded-xl bg-background/70 border border-border/60 text-foreground">
                   <span className="font-bold text-emerald-400 mr-1.5">[FASE 04]</span>
                   {t("aiCallout.modalStep4") ||
                     "04. Implement: Código limpio, tests automáticos, 100/100 en Lighthouse y push continuo."}

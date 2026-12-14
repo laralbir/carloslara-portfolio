@@ -7,6 +7,7 @@ import {
   Code2,
   CheckCircle2,
   Sparkles,
+  Plane,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -65,6 +66,16 @@ export const EducationSection: React.FC = () => {
       badgeKey: "education.archery.badge",
       chipsKey: "education.archery.chips",
     },
+    {
+      id: "drones",
+      icon: <Plane className="w-5 h-5 text-sky-500 dark:text-sky-400" />,
+      titleKey: "education.drones.title",
+      institutionKey: "education.drones.institution",
+      descKey: "education.drones.desc",
+      tagKey: "education.drones.tag",
+      badgeKey: "education.drones.badge",
+      chipsKey: "education.drones.chips",
+    },
   ];
 
   return (
@@ -97,7 +108,9 @@ export const EducationSection: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className="p-4 sm:p-6 md:p-8 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md shadow-lg hover:border-primary/40 transition-all card-hover flex flex-col justify-between text-left group"
+                className={`p-4 sm:p-6 md:p-8 rounded-2xl bg-card/70 border border-border/80 backdrop-blur-md shadow-lg hover:border-primary/40 transition-all card-hover flex flex-col justify-between text-left group ${
+                  item.id === "drones" ? "md:col-span-2" : ""
+                }`}
               >
                 <div>
                   {/* Header Tag & Institution Badge */}
