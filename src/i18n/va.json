@@ -1,4 +1,4 @@
-{
+ {
   "nav": {
     "home": "Inici",
     "strengths": "Fortaleses",
@@ -392,16 +392,17 @@
       ]
     },
     "csDegree": {
-      "title": "Enginyeria Informàtica",
+      "title": "Enginyeria Tècnica en Informàtica de Sistemes",
       "institution": "UPV · +80% cursat",
-      "desc": "Estudis universitaris a la Universitat Politècnica de València (+80% de crèdits cursats, sense finalitzar), amb focus en Enginyeria del Software i Sistemes Distribuïts.",
-      "tag": "Enginyeria del Software",
+      "desc": "Estudis universitaris a la Universitat Politècnica de València (Pla ITIS · +80% de crèdits cursats, sense finalitzar), completant l'especialitat en Tecnologies Web sobre una base de sistemes operatius, xarxes, arquitectura de computadors i sistemes distribuïts.",
+      "tag": "Informàtica de Sistemes · Especialitat Web",
       "badge": "UPV · +80% cursat (sense finalitzar)",
       "chips": [
-        "Sistemes Distribuïts",
-        "Arquitectura de Software",
-        "Algorísmia",
-        "Estructures de Dades"
+        "Tecnologies Web (Completada)",
+        "Sistemes Operatius",
+        "Xarxes & Telemàtica",
+        "Arquitectura de Computadors",
+        "Sistemes Distribuïts"
       ]
     },
     "daiDegree": {
@@ -643,5 +644,106 @@
     "msg1": "Enginyeria Agèntica & Arquitectura Backend",
     "msg2": "20+ Anys de Sistemes Crítics d'Alta Disponibilitat",
     "msg3": "SDD & Harness Engineering · 0 Reverts"
+  },
+  "timeline": {
+    "titlePrefix": "Trajectòria ",
+    "titleHighlight": "& Formació",
+    "subtitle": "Línia temporal unificada de la meua evolució tècnica, experiència en producció i formació acadèmica i esportiva, ordenada des de l'actualitat fins als inicis.",
+    "filterAria": "Filtrar fites de la línia temporal",
+    "filterAll": "Tot",
+    "filterExperience": "Trajectòria",
+    "filterEducation": "Formació",
+    "legendExperience": "Experiència Professional",
+    "legendEducation": "Formació & Certificacions",
+    "scrollHint": "Fes clic en qualsevol fita per veure'n el detall · Desplaça per recórrer 2026 → 2003",
+    "scrollPrevAria": "Desplaçar línia temporal a l'esquerra",
+    "scrollNextAria": "Desplaçar línia temporal a la dreta",
+    "trackAria": "Línia temporal cronològica unificada de trajectòria professional i formació",
+    "detailPrev": "Anterior",
+    "detailNext": "Següent",
+    "detailCollapse": "Veure menys",
+    "detailExpand": "Veure més",
+    "badgeExperience": "Experiència Professional",
+    "badgeEducation": "Formació & Certificació",
+    "techLabel": "Stack & Eines",
+    "skillsLabel": "Competències Clau",
+    "highlightsLabel": "Fites Destacades",
+    "openDetailAria": "Ampliar detall de {title} ({year})",
+    "archeryCoachTitle": "Tir amb Arc: Entrenador Nacional",
+    "archeryJudgeTitle": "Tir amb Arc: Jutge Nacional",
+    "items": {
+      "avantio": {
+        "chevronLabel": "2018",
+        "periodFull": "2018 – Actualitat",
+        "shortTitle": "Avantio",
+        "shortDesc": "2018–Act. Senior Backend & Referent OTA. EDA amb AWS SQS/SNS, OPS i IA agèntica amb MCP."
+      },
+      "drones": {
+        "chevronLabel": "2026",
+        "periodFull": "12 des 2026 · AESA / EASA",
+        "shortTitle": "Pilot Drons A1/A3",
+        "shortDesc": "12 des 2026. Certificat europeu de pilot UAS Categoria Oberta A1/A3 sota normativa EASA/AESA."
+      },
+      "aiDegree": {
+        "chevronLabel": "2026",
+        "periodFull": "En curs (2026) · Oficial",
+        "shortTitle": "IA i Big Data (CFGS)",
+        "shortDesc": "En curs. Especialització oficial en machine learning, deep learning, xarxes neuronals i streaming."
+      },
+      "orca": {
+        "chevronLabel": "2016",
+        "periodFull": "2016 – 2018",
+        "shortTitle": "Orca Sistemas",
+        "shortDesc": "2016–2018. Nucli POSCRM, modelatge analític, BI i optimització avançada en SQL Server i MySQL."
+      },
+      "blue": {
+        "chevronLabel": "2015",
+        "periodFull": "2015 – 2016",
+        "shortTitle": "Blue Solutions",
+        "shortDesc": "2015–2016. Fundador & Full-Stack. Programari PLM industrial a mida per a proveïdor Tier-1 de Ford."
+      },
+      "archeryJudge": {
+        "chevronLabel": "2015",
+        "periodFull": "Des de 2015 · Consell Superior d'Esports (CSD)",
+        "shortTitle": "Jutge Nacional · CSD",
+        "shortDesc": "Des de 2015. Jutge Nacional de Tir amb Arc certificat pel CSD; rigor reglamentari i precisió."
+      },
+      "binn": {
+        "chevronLabel": "2014",
+        "periodFull": "2014 – 2015",
+        "shortTitle": "Binn",
+        "shortDesc": "2014–2015. APIs REST, AWS, apps Cordova i integracions osCommerce, PrestaShop, Magento i WordPress."
+      },
+      "archeryCoach": {
+        "chevronLabel": "2012",
+        "periodFull": "Des de 2012 · Consell Superior d'Esports (CSD)",
+        "shortTitle": "Entrenador · CSD",
+        "shortDesc": "Des de 2012. Entrenador Nacional CSD; equip universitari Campió d'Espanya i calma sota pressió."
+      },
+      "fbcv": {
+        "chevronLabel": "2010",
+        "periodFull": "2010",
+        "shortTitle": "FBCV",
+        "shortDesc": "2010. Programari de gestió esportiva interna: llicències federatives, lligues i actes digitals."
+      },
+      "serolo": {
+        "chevronLabel": "2006",
+        "periodFull": "2006 – 2009",
+        "shortTitle": "Serolo S.L.",
+        "shortDesc": "2006–2009. Venda en línia i torns en temps real sobre SQL Server a València, Albacete i El Puerto."
+      },
+      "csDegree": {
+        "chevronLabel": "2005",
+        "periodFull": "2005 · UPV (+80% cursat, sense finalitzar)",
+        "shortTitle": "Inf. de Sistemes · UPV",
+        "shortDesc": "+80% cursat (sense finalitzar) a la UPV (ITIS), completant l'especialitat en Tecnologies Web, sistemes i xarxes."
+      },
+      "daiDegree": {
+        "chevronLabel": "2003",
+        "periodFull": "2003 – 2005 · Titulació Oficial",
+        "shortTitle": "CFGS DAI",
+        "shortDesc": "2003–2005. Tècnic Superior en Desenvolupament d'Aplicacions Informàtiques: bases de dades i sistemes."
+      }
+    }
   }
 }

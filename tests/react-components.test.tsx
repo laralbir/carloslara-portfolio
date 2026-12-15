@@ -109,7 +109,7 @@ describe("React Portfolio Components", () => {
     });
 
     expect(container.textContent).toContain("Especialización en IA y Big Data");
-    expect(container.textContent).toContain("Ingeniería Informática");
+    expect(container.textContent).toContain("Informática de Sistemas");
     expect(container.textContent).toContain("Desarrollo de Aplicaciones Informáticas");
     expect(container.textContent).toContain("Tiro con Arco");
     expect(container.textContent).toContain("Campeones Universitarios de España");

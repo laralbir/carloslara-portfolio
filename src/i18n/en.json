@@ -392,16 +392,17 @@
       ]
     },
     "csDegree": {
-      "title": "Computer Science Engineering",
+      "title": "Technical Engineering in Computer Systems",
       "institution": "UPV · 80%+ coursework",
-      "desc": "University coursework at Universitat Politècnica de València (80%+ credits completed, degree not finalized), focused on Software Engineering and Distributed Systems.",
-      "tag": "Software Engineering",
+      "desc": "University coursework at Universitat Politècnica de València (ITIS plan · 80%+ credits completed, degree not finalized), completing the Web Technologies specialization on a core of operating systems, computer networks, computer architecture, and distributed systems.",
+      "tag": "Computer Systems · Web Track",
       "badge": "UPV · 80%+ coursework (unfinished)",
       "chips": [
-        "Distributed Systems",
-        "Software Architecture",
-        "Algorithms",
-        "Data Structures"
+        "Web Technologies (Completed)",
+        "Operating Systems",
+        "Computer Networks",
+        "Computer Architecture",
+        "Distributed Systems"
       ]
     },
     "daiDegree": {
@@ -643,5 +644,106 @@
     "msg1": "Agentic Engineering & Distributed Architecture",
     "msg2": "20+ Years Mission-Critical Distributed Systems",
     "msg3": "SDD & Harness Engineering · 0 Reverts"
+  },
+  "timeline": {
+    "titlePrefix": "Career ",
+    "titleHighlight": "& Education",
+    "subtitle": "Unified chronological timeline of production experience, technical architecture, and academic & athletic credentials — from present day back to my origins.",
+    "filterAria": "Filter timeline milestones",
+    "filterAll": "All",
+    "filterExperience": "Career",
+    "filterEducation": "Education",
+    "legendExperience": "Work Experience",
+    "legendEducation": "Education & Credentials",
+    "scrollHint": "Click any milestone for full details · Scroll to explore 2026 → 2003",
+    "scrollPrevAria": "Scroll timeline left",
+    "scrollNextAria": "Scroll timeline right",
+    "trackAria": "Unified chronological timeline of career experience and education",
+    "detailPrev": "Previous",
+    "detailNext": "Next",
+    "detailCollapse": "Show less",
+    "detailExpand": "Show more",
+    "badgeExperience": "Work Experience",
+    "badgeEducation": "Education & Credential",
+    "techLabel": "Stack & Tooling",
+    "skillsLabel": "Core Competencies",
+    "highlightsLabel": "Key Highlights",
+    "openDetailAria": "Expand details for {title} ({year})",
+    "archeryCoachTitle": "Competitive Archery: National Coach",
+    "archeryJudgeTitle": "Competitive Archery: National Judge",
+    "items": {
+      "avantio": {
+        "chevronLabel": "2018",
+        "periodFull": "2018 – Present",
+        "shortTitle": "Avantio",
+        "shortDesc": "2018–Now. Senior Backend & OTA Tech Reference. AWS SQS/SNS EDA, OPS platform & MCP tooling."
+      },
+      "drones": {
+        "chevronLabel": "2026",
+        "periodFull": "Dec 12, 2026 · AESA / EASA",
+        "shortTitle": "Drone Pilot A1/A3",
+        "shortDesc": "Dec 12, 2026. Official European UAS Remote Pilot Certificate Open Category A1/A3 (EASA/AESA)."
+      },
+      "aiDegree": {
+        "chevronLabel": "2026",
+        "periodFull": "In progress (2026) · Official",
+        "shortTitle": "AI & Big Data (CFGS)",
+        "shortDesc": "In progress. Official specialization in machine learning, deep learning, neural networks & streaming."
+      },
+      "orca": {
+        "chevronLabel": "2016",
+        "periodFull": "2016 – 2018",
+        "shortTitle": "Orca Sistemas",
+        "shortDesc": "2016–2018. POSCRM core platform, Business Intelligence modeling & SQL Server / MySQL tuning."
+      },
+      "blue": {
+        "chevronLabel": "2015",
+        "periodFull": "2015 – 2016",
+        "shortTitle": "Blue Solutions",
+        "shortDesc": "2015–2016. Founder & Full-Stack Engineer. Bespoke industrial PLM for Ford Almussafes Tier-1 supplier."
+      },
+      "archeryJudge": {
+        "chevronLabel": "2015",
+        "periodFull": "Since 2015 · Higher Sports Council (CSD)",
+        "shortTitle": "National Judge · CSD",
+        "shortDesc": "Since 2015. Certified CSD National Archery Judge; regulatory precision and high-pressure composure."
+      },
+      "binn": {
+        "chevronLabel": "2014",
+        "periodFull": "2014 – 2015",
+        "shortTitle": "Binn",
+        "shortDesc": "2014–2015. REST APIs, AWS, Cordova apps & osCommerce, PrestaShop, Magento, WordPress integrations."
+      },
+      "archeryCoach": {
+        "chevronLabel": "2012",
+        "periodFull": "Since 2012 · Higher Sports Council (CSD)",
+        "shortTitle": "National Coach · CSD",
+        "shortDesc": "Since 2012. Certified CSD National Coach; led university team to Spanish Championship title."
+      },
+      "fbcv": {
+        "chevronLabel": "2010",
+        "periodFull": "2010",
+        "shortTitle": "FBCV",
+        "shortDesc": "2010. Internal sports management software for player licensing, league schedules, and digital scorecards."
+      },
+      "serolo": {
+        "chevronLabel": "2006",
+        "periodFull": "2006 – 2009",
+        "shortTitle": "Serolo S.L.",
+        "shortDesc": "2006–2009. Real-time online ticketing & electronic turnstiles on SQL Server across Spanish venues."
+      },
+      "csDegree": {
+        "chevronLabel": "2005",
+        "periodFull": "2005 · UPV (80%+ coursework, not finalized)",
+        "shortTitle": "Computer Systems · UPV",
+        "shortDesc": "80%+ credits completed (not finalized) at UPV (ITIS), completing the Web Technologies track, systems & networks."
+      },
+      "daiDegree": {
+        "chevronLabel": "2003",
+        "periodFull": "2003 – 2005 · Official Degree",
+        "shortTitle": "CFGS DAI",
+        "shortDesc": "2003–2005. Higher Technical Degree in Software Application Development: databases & systems."
+      }
+    }
   }
 }

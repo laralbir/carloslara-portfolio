@@ -392,16 +392,17 @@
       ]
     },
     "csDegree": {
-      "title": "Ingeniería Informática",
+      "title": "Ingeniería Técnica en Informática de Sistemas",
       "institution": "UPV · +80% cursado",
-      "desc": "Estudios universitarios en la Universitat Politècnica de València (+80% de créditos cursados, sin finalizar), con foco en Ingeniería del Software y Sistemas Distribuidos.",
-      "tag": "Ingeniería del Software",
+      "desc": "Estudios universitarios en la Universitat Politècnica de València (Plan ITIS · +80% de créditos cursados, sin finalizar), completando la especialidad en Tecnologías Web sobre una base de sistemas operativos, redes, arquitectura de computadores y sistemas distribuidos.",
+      "tag": "Informática de Sistemas · Especialidad Web",
       "badge": "UPV · +80% cursado (sin finalizar)",
       "chips": [
-        "Sistemas Distribuidos",
-        "Arquitectura de Software",
-        "Algoritmia",
-        "Estructuras de Datos"
+        "Tecnologías Web (Completada)",
+        "Sistemas Operativos",
+        "Redes & Telemática",
+        "Arquitectura de Computadores",
+        "Sistemas Distribuidos"
       ]
     },
     "daiDegree": {
@@ -643,5 +644,106 @@
     "msg1": "Ingeniería Agéntica & Arquitectura Backend",
     "msg2": "Más de 20 Años en Sistemas Distribuidos de Alta Concurrencia",
     "msg3": "SDD & Harness Engineering · 0 Reverts"
+  },
+  "timeline": {
+    "titlePrefix": "Trayectoria ",
+    "titleHighlight": "& Formación",
+    "subtitle": "Línea temporal unificada de mi evolución técnica, experiencia en producción y formación académica y deportiva, ordenada desde la actualidad hasta mis inicios.",
+    "filterAria": "Filtrar hitos de la línea temporal",
+    "filterAll": "Todo",
+    "filterExperience": "Trayectoria",
+    "filterEducation": "Formación",
+    "legendExperience": "Experiencia Profesional",
+    "legendEducation": "Formación & Certificaciones",
+    "scrollHint": "Haz clic en cualquier hito para ver el detalle · Desliza para recorrer 2026 → 2003",
+    "scrollPrevAria": "Desplazar línea temporal a la izquierda",
+    "scrollNextAria": "Desplazar línea temporal a la derecha",
+    "trackAria": "Línea temporal cronológica unificada de trayectoria profesional y formación",
+    "detailPrev": "Anterior",
+    "detailNext": "Siguiente",
+    "detailCollapse": "Ver menos",
+    "detailExpand": "Ver más",
+    "badgeExperience": "Experiencia Profesional",
+    "badgeEducation": "Formación & Certificación",
+    "techLabel": "Stack & Herramientas",
+    "skillsLabel": "Competencias Clave",
+    "highlightsLabel": "Hitos Destacados",
+    "openDetailAria": "Ampliar detalle de {title} ({year})",
+    "archeryCoachTitle": "Tiro con Arco: Entrenador Nacional",
+    "archeryJudgeTitle": "Tiro con Arco: Juez Nacional",
+    "items": {
+      "avantio": {
+        "chevronLabel": "2018",
+        "periodFull": "2018 – Actualidad",
+        "shortTitle": "Avantio",
+        "shortDesc": "2018–Act. Senior Backend & Referente OTA. EDA con AWS SQS/SNS, OPS e IA agéntica con MCP."
+      },
+      "drones": {
+        "chevronLabel": "2026",
+        "periodFull": "12 dic 2026 · AESA / EASA",
+        "shortTitle": "Piloto Drones A1/A3",
+        "shortDesc": "12 dic 2026. Certificado europeo de piloto UAS Categoría Abierta A1/A3 bajo normativa EASA/AESA."
+      },
+      "aiDegree": {
+        "chevronLabel": "2026",
+        "periodFull": "En curso (2026) · Oficial",
+        "shortTitle": "IA y Big Data (CFGS)",
+        "shortDesc": "En curso. Especialización oficial en machine learning, deep learning, redes neuronales y streaming."
+      },
+      "orca": {
+        "chevronLabel": "2016",
+        "periodFull": "2016 – 2018",
+        "shortTitle": "Orca Sistemas",
+        "shortDesc": "2016–2018. Núcleo POSCRM, modelado analítico, BI y optimización avanzada en SQL Server y MySQL."
+      },
+      "blue": {
+        "chevronLabel": "2015",
+        "periodFull": "2015 – 2016",
+        "shortTitle": "Blue Solutions",
+        "shortDesc": "2015–2016. Fundador & Full-Stack. Software PLM industrial a medida para proveedor Tier-1 de Ford."
+      },
+      "archeryJudge": {
+        "chevronLabel": "2015",
+        "periodFull": "Desde 2015 · Consejo Superior de Deportes (CSD)",
+        "shortTitle": "Juez Nacional · CSD",
+        "shortDesc": "Desde 2015. Juez Nacional de Tiro con Arco certificado por el CSD; rigor reglamentario y precisión."
+      },
+      "binn": {
+        "chevronLabel": "2014",
+        "periodFull": "2014 – 2015",
+        "shortTitle": "Binn",
+        "shortDesc": "2014–2015. APIs REST, AWS, apps Cordova e integraciones osCommerce, PrestaShop, Magento y WordPress."
+      },
+      "archeryCoach": {
+        "chevronLabel": "2012",
+        "periodFull": "Desde 2012 · Consejo Superior de Deportes (CSD)",
+        "shortTitle": "Entrenador · CSD",
+        "shortDesc": "Desde 2012. Entrenador Nacional CSD; equipo universitario Campeón de España y calma bajo presión."
+      },
+      "fbcv": {
+        "chevronLabel": "2010",
+        "periodFull": "2010",
+        "shortTitle": "FBCV",
+        "shortDesc": "2010. Software de gestión deportiva interna: licencias federativas, ligas y actas digitales."
+      },
+      "serolo": {
+        "chevronLabel": "2006",
+        "periodFull": "2006 – 2009",
+        "shortTitle": "Serolo S.L.",
+        "shortDesc": "2006–2009. Venta online y tornos en tiempo real sobre SQL Server en Valencia, Albacete y El Puerto."
+      },
+      "csDegree": {
+        "chevronLabel": "2005",
+        "periodFull": "2005 · UPV (+80% cursado, sin finalizar)",
+        "shortTitle": "Inf. de Sistemas · UPV",
+        "shortDesc": "+80% cursado (sin finalizar) en la UPV (ITIS), completando la especialidad en Tecnologías Web, sistemas y redes."
+      },
+      "daiDegree": {
+        "chevronLabel": "2003",
+        "periodFull": "2003 – 2005 · Titulación Oficial",
+        "shortTitle": "CFGS DAI",
+        "shortDesc": "2003–2005. Técnico Superior en Desarrollo de Aplicaciones Informáticas: bases de datos y sistemas."
+      }
+    }
   }
 }
