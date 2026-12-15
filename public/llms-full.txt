@@ -121,17 +121,17 @@ Pioneering practitioner of Agentic AI Engineering: integrating Claude Code in th
 
 ## Education & Academic Background
 
-- **Computer Software Engineering (Coursework)**  
-  *Universitat Politècnica de València (UPV) — 80%+ credits completed (degree not finalized)*  
-  Focused on Software Engineering, Distributed Systems, and Database Theory.
+- **Technical Engineering in Computer Systems (ITIS — Web Specialization Completed)**  
+  *Universitat Politècnica de València (UPV) — 2005 · 80%+ credits completed (degree not finalized)*  
+  Completed the Web Technologies specialization alongside Operating Systems, Computer Networks, Computer Architecture, and Distributed Systems.
 - **Specialization in Artificial Intelligence & Big Data (CFGS)**  
   *Official Technical Specialization (In progress, 2026)*  
   Machine learning, neural networks, deep learning models, and big data streaming pipelines.
 - **Higher Technician in Computer Applications Development (CFGS DAI)**  
-  *Official Higher Technical Degree*  
+  *Official Higher Technical Degree (2003 – 2005)*  
   Software architecture, object-oriented design, relational databases, and systems programming.
 - **National Archery Coach & Judge**  
-  *Certified by the Higher Sports Council (Consejo Superior de Deportes - CSD)*  
+  *Certified by the Higher Sports Council (Consejo Superior de Deportes - CSD) — Coach since 2012 · National Judge since 2015*  
   Coached squad to the Spanish University Championship title. Applies sports discipline, micrometric precision, laser focus, and emotional self-regulation under peak pressure to distributed systems engineering.
 - **Official European Drone Pilot Certificate (UAS) A1/A3**  
   *AESA / EASA — Obtained December 12, 2026*  

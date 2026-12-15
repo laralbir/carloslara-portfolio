@@ -6,12 +6,11 @@ import { StarBackground } from "./components/StarBackground";
 import { WelcomeScreen } from "./components/WelcomeScreen";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
+import { CareerEducationTimeline } from "./components/CareerEducationTimeline";
 import { AboutSection } from "./components/AboutSection";
 import { SddSection } from "./components/SddSection";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { SkillsSection } from "./components/SkillsSection";
-import { ExperienceTimeline } from "./components/ExperienceTimeline";
-import { EducationSection } from "./components/EducationSection";
 import { OffTopicSection } from "./components/offtopic/OffTopicSection";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
@@ -80,12 +79,11 @@ export const AppContent: React.FC = () => {
       {/* Main Sections ordered for rapid CTO/recruiter evaluation */}
       <main id="main-content">
         <HeroSection />
-        <ExperienceTimeline />
+        <CareerEducationTimeline />
         <ProjectsSection />
         <SddSection />
         <AboutSection />
         <SkillsSection />
-        <EducationSection />
         <OffTopicSection />
         <ContactSection />
       </main>

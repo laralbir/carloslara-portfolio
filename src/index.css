@@ -354,3 +354,44 @@
     scroll-snap-align: start;
   }
 }
+
+/* Unified Infographic Chevron Timeline: Horizontal Scroll + Blueprint Grid + Focus */
+.timeline-grid-canvas {
+  background-image:
+    linear-gradient(to right, hsl(var(--foreground) / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .timeline-grid-canvas {
+  background-image:
+    linear-gradient(to right, hsl(var(--border) / 0.38) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / 0.38) 1px, transparent 1px);
+}
+
+.a11y-contrast .timeline-grid-canvas,
+[data-a11y="high-contrast"] .timeline-grid-canvas {
+  background-image: none;
+}
+
+.timeline-scroll-track {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  --scrollbar-thumb: rgba(13, 148, 136, 0.45);
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-scroll-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.timeline-focus-target:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}

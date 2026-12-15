@@ -360,6 +360,7 @@ describe("Design Audit Fixes (Wave 1 TDD Suite)", () => {
       "src/components/AboutSection.tsx",
       "src/components/ProjectsSection.tsx",
       "src/components/SkillsSection.tsx",
+      "src/components/CareerEducationTimeline.tsx",
       "src/components/ExperienceTimeline.tsx",
       "src/components/EducationSection.tsx",
       "src/components/offtopic/OffTopicSection.tsx",
