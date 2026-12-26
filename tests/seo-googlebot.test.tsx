@@ -44,10 +44,13 @@ describe("Googlebot Indexing, Sitemap & Technical SEO", () => {
     delete (navigator as any).userAgent;
   });
 
-  it("provides a valid public/sitemap.xml matching robots.txt declarations", () => {
+  it("provides a valid public/sitemap.xml listing only indexable HTML pages while robots.txt announces LLM files", () => {
     const robotsTxt = readFile("public/robots.txt");
     expect(robotsTxt).toContain("Allow: /");
     expect(robotsTxt).toContain("Sitemap: https://carloslara.dev/sitemap.xml");
+    expect(robotsTxt).toContain("https://carloslara.dev/llms.txt");
+    expect(robotsTxt).toContain("https://carloslara.dev/llms-full.txt");
+    expect(robotsTxt).toContain("https://carloslara.dev/cv.md");
 
     const sitemapPath = path.join(rootDir, "public", "sitemap.xml");
     expect(fs.existsSync(sitemapPath)).toBe(true);
@@ -55,9 +58,80 @@ describe("Googlebot Indexing, Sitemap & Technical SEO", () => {
     const sitemap = fs.readFileSync(sitemapPath, "utf-8");
     expect(sitemap).toContain("http://www.sitemaps.org/schemas/sitemap/0.9");
     expect(sitemap).toContain("<loc>https://carloslara.dev/</loc>");
-    expect(sitemap).toContain("<loc>https://carloslara.dev/cv.md</loc>");
-    expect(sitemap).toContain("<loc>https://carloslara.dev/llms.txt</loc>");
-    expect(sitemap).toContain("<loc>https://carloslara.dev/llms-full.txt</loc>");
+    expect(sitemap).toContain("<loc>https://carloslara.dev/cv/</loc>");
+    expect(sitemap).not.toContain("<loc>https://carloslara.dev/cv.md</loc>");
+    expect(sitemap).not.toContain("<loc>https://carloslara.dev/llms.txt</loc>");
+    expect(sitemap).not.toContain("<loc>https://carloslara.dev/llms-full.txt</loc>");
+  });
+
+  it("provides an indexable semantic HTML CV at public/cv/index.html matching cv.md content, SEO metadata, JSON-LD, and print styling", () => {
+    const cvHtmlPath = path.join(rootDir, "public", "cv", "index.html");
+    expect(fs.existsSync(cvHtmlPath)).toBe(true);
+
+    const cvHtml = fs.readFileSync(cvHtmlPath, "utf-8");
+    expect(cvHtml).toContain("<!DOCTYPE html>");
+    expect(cvHtml).toContain('<html lang="en">');
+    expect(cvHtml).toMatch(/<title>.*Carlos Lara Albir.*(CV|Curriculum Vitae).*<\/title>/);
+    expect(cvHtml).toContain('<link rel="canonical" href="https://carloslara.dev/cv/">');
+    expect(cvHtml).toContain('<meta name="robots" content="index, follow, max-image-preview:large">');
+    expect(cvHtml).toContain('<meta name="google-site-verification" content="qJtj8Mlvr7_Lxyp9kapJML9qwNkwq5_NsWShNjVwuJ4" />');
+    expect(cvHtml).toContain('href="/cv.md"');
+    expect(cvHtml).toContain('href="/llms.txt"');
+    expect(cvHtml).toContain('href="/llms-full.txt"');
+    expect(cvHtml).toContain('href="https://carloslara.dev/"');
+    expect(cvHtml).toContain("@media print");
+
+    const ldMatch = cvHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    expect(ldMatch).not.toBeNull();
+    const jsonLd = JSON.parse(ldMatch![1]);
+    expect(jsonLd["@graph"].some((item: any) => item["@type"] === "Person")).toBe(true);
+    expect(jsonLd["@graph"].some((item: any) => item["@type"] === "ProfilePage" && item.url === "https://carloslara.dev/cv/")).toBe(true);
+
+    for (const term of [
+      "info@carloslara.dev",
+      "Avantio",
+      "Booking.com",
+      "AWS SQS",
+      "Harness Engineering",
+      "Claude Code",
+      "Google Antigravity",
+      "Orca Sistemas",
+      "Blue Solutions",
+      "Binn",
+      "Apache Cordova",
+      "osCommerce",
+      "PrestaShop",
+      "Magento",
+      "WordPress",
+      "Serolo",
+      "FBCV",
+      "Japan Travel Tools",
+      "Ámbar",
+      "warules-mcp",
+      "Ext2Drive",
+      "img2asciiIM",
+      "MD GitHub Navigator",
+      "Universitat Politècnica de València",
+      "80%+",
+      "not finalized",
+      "Web Technologies",
+      "CFGS DAI",
+      "Artificial Intelligence",
+      "Big Data",
+      "Coach since 2012",
+      "National Judge since 2015",
+      "A1/A3",
+      "December 12, 2026",
+    ]) {
+      expect(cvHtml, `public/cv/index.html missing "${term}"`).toContain(term);
+    }
+
+    const indexHtml = readFile("index.html");
+    const noscriptMatch = indexHtml.match(/<noscript>([\s\S]*?)<\/noscript>/);
+    expect(noscriptMatch?.[1]).toContain('href="/cv/"');
+
+    const footerSrc = readFile("src/components/Footer.tsx");
+    expect(footerSrc).toContain('href="/cv/"');
   });
 
   it("configures canonical URL, robots meta, og:image:alt, noscript fallback, updated JSON-LD, and removes no-store in index.html", () => {

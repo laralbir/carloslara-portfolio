@@ -95,6 +95,15 @@ export const Footer: React.FC = () => {
             <ul className="space-y-1 text-muted-foreground font-mono text-xs">
               <li>
                 <a
+                  href="/cv/"
+                  className="inline-flex items-center gap-1.5 py-1.5 hover:text-primary transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                  <span>/cv/ (HTML / Print PDF)</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="/llms.txt"
                   target="_blank"
                   rel="noopener noreferrer"
